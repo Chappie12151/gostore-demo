@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1D4A">
+<title>GoStore · Дэлхийн сонголт. GoStore-оор.</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="dark.css">
+<link rel="stylesheet" href="robot.css">
+</head>
+<body>
+<a class="skip" href="#grid">Барааны жагсаалт руу шилжих</a>
+
+<!-- Сул байрлалд дагадаг GoStore робот. Чимэглэл, дарагдахгүй. -->
+<div class="bot" id="bot" aria-hidden="true"><div class="robot-body"><span class="robot-thrust"></span><img src="../sky/img/rb-front.webp" alt="" width="460" height="417"><span class="robot-sleep"><i>z</i><i>z</i><i>z</i></span></div></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <div class="logo-box">
+      <a class="logo" href="#top" aria-label="GoStore.mn, нүүр хуудас"><img src="logo.svg" alt="GoStore.mn" width="132" height="20"></a>
+      <span class="bot-slot" id="bot-slot" aria-hidden="true"></span>
+    </div>
+
+    <div class="pop-wrap hdr-store">
+      <button class="hbtn" id="storeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="storePop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 9h-3.1a15.6 15.6 0 0 0-1.4-5.6A8 8 0 0 1 18.9 11ZM12 4c.8 1 1.7 3.1 1.8 7h-3.6C10.3 7.100 11.200 5 12 4ZM4.100 13h3.100c.1 2.100.6 4 1.400 5.600A8 8 0 0 1 4.100 13Zm3.100-2H4.100a8 8 0 0 1 4.500-5.600C7.800 7 7.300 8.900 7.200 11ZM12 20c-.8-1-1.700-3.100-1.800-7h3.600c-.1 3.900-1 6-1.800 7Zm3.400-1.400c.8-1.600 1.300-3.500 1.400-5.600h3.100a8 8 0 0 1-4.500 5.600Z"/></svg>
+        <span><small>Дэлгүүр</small><b id="storeLabel">Taobao</b></span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="pop pop-store" id="storePop" hidden></div>
+    </div>
+
+    <div class="pop-wrap hdr-cats">
+      <button class="hbtn" id="catBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="catPop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+        <b>Ангилал</b>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="pop pop-cats" id="catPop" hidden></div>
+    </div>
+
+    <form class="hsearch" id="hsearch" role="search" autocomplete="off">
+      <label class="sr" for="q">Барааны нэрээр хайх</label>
+      <input id="q" name="q" type="search" placeholder="Барааны нэрээр хайх: чихэвч, хөшиг, гутал…" enterkeyhint="search">
+      <button type="submit" aria-label="Хайх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 4.4 12.5l4 4 1.4-1.4-4-4A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg></button>
+    </form>
+
+    <nav class="hacts" aria-label="Хэрэглэгчийн цэс">
+      <button class="act" type="button" data-act="track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v9H2V6Zm13 3h4l3 3.500V15h-7V9ZM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+        <span class="lbl">Захиалга хянах</span>
+      </button>
+      <button class="act ico" type="button" data-act="user" aria-label="Хэрэглэгч">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9Zm0 2c-4.400 0-8 2.300-8 5.200V21h16v-1.800c0-2.900-3.600-5.200-8-5.200Z"/></svg>
+      </button>
+      <button class="act ico" type="button" data-act="saved" aria-label="Хадгалсан бараа">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.100-8-11a4.600 4.600 0 0 1 8-3 4.600 4.600 0 0 1 8 3c0 5.900-8 11-8 11Z"/></svg>
+        <b class="count" data-count="saved" hidden>0</b>
+      </button>
+      <button class="act ico" type="button" data-act="cart" aria-label="Сагс">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.600l2.200 10.200A2 2 0 0 0 9.800 16h7.900a2 2 0 0 0 2-1.600L21 8H7.700L7.200 5.600A2 2 0 0 0 5.200 4H3Zm6.500 14a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Zm8 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Z"/></svg>
+        <b class="count" data-count="cart" hidden>0</b>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Компакт hero -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1 id="h1">Дэлхийн сонголт. <span class="hl">GoStore-оор.</span></h1>
+        <p>Taobao-оос бараагаа сонгоод, захиалгаа нэг дор хянаарай.</p>
+        <div class="hero-act">
+          <a class="btn btn-main" href="#grid" data-go="grid">Бараа үзэх</a>
+          <button class="btn btn-ghost" type="button" data-act="cargo">Карго тооцоолох</button>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="img/bot-hi.webp" alt="GoStore-ийн робот даллаж байна" width="520" height="520">
+        <figcaption>
+          <span>Taobao</span><i aria-hidden="true"></i><span>Эрээн агуулах</span><i aria-hidden="true"></i><span>Улаанбаатар</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Гүн хөхөөс цайвар руу шилжих хэсэг: дэлгүүр сонгох, давуу тал -->
+  <section class="bridge" aria-label="Дэлгүүр ба үйлчилгээ">
+    <div class="wrap">
+      <div class="sec-head light"><h2>Дэлгүүр сонгох</h2><p>Одоогоор Taobao идэвхтэй. Бусад нь удахгүй.</p></div>
+      <ul class="stores" id="stores"></ul>
+      <ul class="perks" aria-label="GoStore-ийн онцлох">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v9H2V6Zm13 3h4l3 3.500V15h-7V9ZM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg><div><b>Өөрийн карго</b><span>Каргоо GoStore өөрөө зохион байгуулна.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v2h18V7l-9-5ZM5 11v8H3v2h18v-2h-2v-8h-2v8h-3v-8h-2v8h-2v-8H9v8H7v-8H5Z"/></svg><div><b>Эрээн дэх агуулах</b><span>Өөрийн агуулахад бараа хүлээн авна.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3V4Zm2 2v3h3V6H5Zm9-2h7v7h-7V4Zm2 2v3h3V6h-3ZM3 13h7v7H3v-7Zm2 2v3h3v-3H5Zm9-2h3v2h-3v-2Zm4 0h3v4h-3v-2h-1v-2h1v0Zm-4 4h2v3h-2v-3Zm4 1h3v2h-3v-2Z"/></svg><div><b>QPay төлбөр</b><span>Одоогоор зөвхөн QPay сонголттой.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v5.200l3.500 2.100-1 1.700L11 13V7Z"/></svg><div><b>Захиалгын явц</b><span>Бүх захиалгаа нэг дор хянана.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Ангилал ба барааны grid -->
+  <section class="shop" aria-labelledby="cat-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="cat-title">Онцлох ангиллууд</h2></div>
+      <div class="chips-wrap"><div class="chips" id="chips" role="group" aria-label="Ангилал сонгох"></div></div>
+
+      <div class="grid-head" id="grid">
+        <h2 id="grid-title">Бүх бараа</h2>
+        <span class="grid-count" id="grid-count" aria-live="polite"></span>
+      </div>
+      <p class="notice" id="notice" hidden></p>
+      <div class="grid" id="products" aria-live="polite"></div>
+      <div class="more"><button class="btn btn-line" id="more" type="button" hidden>Дахин үзүүлэх</button></div>
+
+      <p class="foot-note">Бараа, үнэ нь жишээ: 1 ¥ ≈ 510 ₮ ханшаар тооцсон. Энэ хуудсаар захиалга үүсэхгүй, төлбөр авахгүй.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Сагс / хадгалсан / дэлгэрэнгүй -->
+<dialog class="panel" id="panel" aria-labelledby="panel-title">
+  <div class="panel-in">
+    <header class="panel-head"><h2 id="panel-title"></h2><button class="x" type="button" data-close aria-label="Хаах">×</button></header>
+    <div class="panel-body" id="panel-body"></div>
+  </div>
+</dialog>
+<dialog class="modal" id="modal" aria-labelledby="modal-title">
+  <button class="x modal-x" type="button" data-close aria-label="Хаах">×</button>
+  <div id="modal-body"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="dark.js"></script>
+<script src="robot.js"></script>
+</body>
+</html>
