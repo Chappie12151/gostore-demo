@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Onest:wght@400;500;600;700;800&amp;display=swap">
 <style>
-/* Тэнгэрийн цэнхэр талбай, цагаан том GOSTORE, улбар шар нь онцлох зүйл бүрийг заана. Цэгүүд хуудсыг дагаж явна. */
+/* Цэнхэр ба хар хөх нь хүрээ, дундах хэсгүүд зөөлөн өнгөөр мэдэгдэхгүй шилжинэ. Улбар шар зөвхөн үйлдэл дээр. */
 :root{color-scheme:light;
   --sky:#1F8ACB;--sky-2:#41A8E2;--navy:#04063F;--ink:#0A0F3D;--paper:#F5F8FC;--line:#DFE6F0;--muted:#56607C;--orange:#F16522;--orange-ink:#C8490C;
   --font-word:"Anton","Arial Narrow",Impact,sans-serif;--font:"Onest","Segoe UI",Roboto,Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
-html{font-size:106.25%;scroll-behavior:smooth}
+html{font-size:106.25%;scroll-behavior:smooth;overflow-x:hidden}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.5}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
@@ -23,23 +23,31 @@ button,input{font:inherit;color:inherit}
 .wrap{width:min(100% - 48px,1240px);margin-inline:auto;position:relative;z-index:2}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 
+/* Толгой */
 .top{position:absolute;left:0;right:0;top:0;z-index:6;color:#fff}
-.top .wrap{display:flex;align-items:center;gap:30px;padding-block:22px}
+.top .wrap{display:flex;align-items:center;gap:26px;padding-block:22px}
 .logo{width:158px;flex:none}.logo svg{display:block;width:100%;height:auto}
-.nav{display:flex;gap:28px;font-weight:500;margin-left:auto}
+.nav{display:flex;gap:26px;font-weight:500;margin-left:auto}
 .nav a{padding:6px 0;border-bottom:2px solid transparent}.nav a:hover{border-color:var(--orange)}
-.cart{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1.5px solid #fff;border-radius:999px;font-weight:600}
-.cart:hover{background:#fff;color:var(--ink)}
+.iconbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1.5px solid #fff;border-radius:999px;font-weight:600;background:none;color:#fff;cursor:pointer}
+.iconbtn:hover{background:#fff;color:var(--ink)}
+.iconbtn svg{width:1.25em;height:1.25em;fill:currentColor}
 .cart i{font-style:normal;font-variant-numeric:tabular-nums;background:var(--orange);color:#1B0A02;border-radius:99px;min-width:1.5em;text-align:center;font-size:.82rem;font-weight:700;padding:1px 6px}
+.acct{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 10px);background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 24px 50px -24px rgba(4,6,63,.55);padding:8px;display:none;min-width:220px;z-index:7}
+.menu.on{display:grid}
+.menu button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:12px 14px;border-radius:12px;font-weight:600;cursor:pointer;text-align:left}
+.menu button:hover{background:var(--paper)}
+.menu .note{font-size:.78rem;color:var(--muted);padding:6px 14px 8px;border-top:1px solid var(--line);margin-top:4px}
 
+/* Нүүр */
 .hero{position:relative;color:#fff;background:radial-gradient(80% 70% at 78% 40%,var(--sky-2),transparent 70%),var(--sky);overflow:hidden}
-.hero .wrap{padding-top:104px;padding-bottom:56px}
+.hero .wrap{padding-top:112px;padding-bottom:64px}
 .word{font-family:var(--font-word);font-weight:400;line-height:.86;white-space:nowrap;font-size:22vw;user-select:none}
 .fx-on{color:transparent!important}
-.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:end;margin-top:26px}
-.hero h1{font-size:clamp(2rem,3.9vw,3.3rem);font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.hero h1{font-size:clamp(2rem,3.9vw,3.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-top:30px;text-wrap:balance}
 .hero h1 em{font-style:normal;color:#FFD9B8;box-shadow:inset 0 -.12em 0 var(--orange)}
-.search{display:flex;background:#fff;border-radius:999px;padding:7px;margin-top:26px;box-shadow:0 22px 44px -26px rgba(4,6,63,.75);max-width:640px}
+.search{display:flex;background:#fff;border-radius:999px;padding:7px;margin-top:26px;box-shadow:0 22px 44px -26px rgba(4,6,63,.75);max-width:680px}
 .search input{flex:1;min-width:0;border:0;background:none;padding:14px 20px;color:var(--ink);font-size:1.08rem;outline-offset:-2px;border-radius:999px}
 .search input::placeholder{color:#66708C;opacity:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:0;border-radius:999px;font-weight:700;cursor:pointer;background:var(--orange);color:#1B0A02}
@@ -48,60 +56,127 @@ button,input{font:inherit;color:inherit}
 .chips span{opacity:.9;margin-right:4px}
 .chips button{border:1.5px solid rgba(255,255,255,.75);background:none;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer;min-height:40px}
 .chips button:hover{background:#fff;color:var(--ink)}
-.pick{position:relative;justify-self:end;width:100%}
-.pick img{width:min(100%,400px);margin:-150px 0 -34px auto;position:relative;z-index:3;filter:drop-shadow(0 36px 30px rgba(4,6,63,.4));animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
-.pick-card{position:relative;z-index:4;background:#fff;color:var(--ink);border-radius:22px;padding:16px 16px 16px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 22px 44px -28px rgba(4,6,63,.7)}
-.pick-card small{display:block;color:var(--orange-ink);font-weight:700;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
-.pick-card b{display:block;font-size:1.05rem;line-height:1.2}
-.pick-card span{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}.pick-card span strong{color:var(--ink)}
-.pick-card .btn{margin-left:auto;min-height:46px;padding:0 20px;flex:none}
+.src-line{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:34px;font-size:.95rem;align-items:baseline}
+.src-line b{font-weight:700}
+.src-line .soon{opacity:.8}
+.src-line i{font-style:normal;color:#FFD9B8}
 
+/* Лого ба маршрут */
 .band{position:relative;background:var(--navy);color:#fff}
-.band .wrap{padding-block:92px 92px;display:grid;justify-items:center;gap:32px;text-align:center}
-.mark{width:min(100%,720px);aspect-ratio:532.78/80.82}
-.mark svg{width:100%;height:100%;display:block}
-.mark.fx-on svg{visibility:hidden}
-.band p{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;letter-spacing:-.02em}
-.band p i{font-style:normal;color:var(--orange)}
-.band p span{display:block;font-size:1rem;font-weight:400;letter-spacing:0;opacity:.78;margin-top:10px}
+.band .wrap{padding-block:84px 70px;display:grid;grid-template-columns:minmax(0,100%);justify-items:center;gap:18px;text-align:center}
+.blogo{width:min(70vw,360px);max-width:100%}.band .blogo svg{width:100%;height:auto;display:block}
+.band p.tag{max-width:100%;overflow-wrap:break-word;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:600;letter-spacing:-.02em}
+.band p.tag span{display:block;font-size:.98rem;font-weight:400;letter-spacing:0;opacity:.75;margin-top:8px}
+.routebox{width:100%;max-width:780px;height:clamp(130px,18vw,200px);position:relative;margin-top:10px}
+.rlabels{width:100%;max-width:780px;position:relative;height:44px;opacity:0;transition:opacity .8s}
+.rlabels.show{opacity:1}
+.rlabels span{position:absolute;transform:translateX(-50%);display:grid;gap:0;font-weight:700}
+.rlabels span small{font-weight:400;opacity:.7;font-size:.78rem}
+.rlabels .l1{left:7%}.rlabels .l2{left:49%}.rlabels .l3{left:91%}
 
-.sec .wrap{padding-block:84px}
-.sec.white{background:#fff}
+/* Хэсгүүдийн ерөнхий хэв */
+.sec .wrap{padding-block:80px}
 .kick{color:var(--orange-ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .kick::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange)}
-.sec h2{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
-.sec .lead{color:var(--muted);margin-top:12px;max-width:54ch;font-size:1.05rem}
+.sec h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.sec .lead{color:var(--muted);margin-top:12px;max-width:54ch;font-size:1.03rem}
 .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.more{font-weight:700;color:var(--orange-ink);border-bottom:2px solid var(--orange);padding-bottom:2px}
+.more{font-weight:700;color:var(--orange-ink);border-bottom:2px solid var(--orange);padding-bottom:2px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;font-size:1rem}
 
-.goods{margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px}
-.good{display:grid;gap:8px;align-content:start;min-width:0;position:relative}
-.good .pic{background:#EDF1F6;border-radius:20px;overflow:hidden;aspect-ratio:1}
-.good img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.good:hover img{transform:scale(1.05)}
-.good b{font-weight:600;line-height:1.25}
-.good span{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
-.good em{font-style:normal;font-weight:800;font-size:1.2rem;color:var(--ink);font-variant-numeric:tabular-nums}
-.good button{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--orange);color:#1B0A02;font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s}
-.good:hover button,.good button:focus-visible{opacity:1}
+/* Өдрийн онцлох */
+.spot{background:#FFF6E8}
+.spot .head-row{align-items:center}
+.timer{display:inline-flex;align-items:baseline;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-weight:600}
+.timer b{font-variant-numeric:tabular-nums;font-size:1.25rem;color:#FFD9B8;letter-spacing:.04em}
+.spot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center;margin-top:34px}
+.spot-img{position:relative;z-index:2}
+.spot-img img{width:min(100%,430px);margin-inline:auto;filter:drop-shadow(0 34px 28px rgba(4,6,63,.28));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.cos{display:grid;gap:18px;justify-items:start}
+.cos.right{justify-items:end}
+.co{position:relative;background:#fff;border-radius:16px;padding:12px 18px;font-weight:600;box-shadow:0 14px 30px -20px rgba(4,6,63,.4);font-size:.98rem}
+.co::before{content:"";position:absolute;top:50%;width:46px;height:2px;background:var(--orange)}
+.cos.left .co::before{right:-46px}
+.cos.right .co::before{left:-46px}
+.co small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.buycard{background:#fff;border-radius:22px;padding:22px 24px;display:grid;gap:8px;box-shadow:0 22px 44px -28px rgba(4,6,63,.5);justify-self:stretch}
+.buycard small{color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.74rem}
+.buycard h3{font-size:1.35rem;font-weight:700;letter-spacing:-.02em}
+.prow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prow s{color:var(--muted);font-variant-numeric:tabular-nums}
+.pct{background:var(--orange);color:#1B0A02;font-weight:800;border-radius:8px;padding:2px 8px;font-size:.88rem}
+.bigp{font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+.buycard .note{color:var(--muted);font-size:.88rem}
+.buycard .btn{margin-top:8px}
 
-.steps{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+/* 7 хоногийн онцлох */
+.goods{margin-top:38px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 18px}
+.good{display:grid;gap:6px;align-content:start;min-width:0;position:relative}
+.good .pic{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;aspect-ratio:1;position:relative}
+.good .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.good:hover .pic img{transform:scale(1.05)}
+.gbadge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.95);color:var(--ink);font-size:.74rem;font-weight:700;border-radius:999px;padding:5px 10px;z-index:2}
+.good b{font-weight:600;line-height:1.25;margin-top:4px}
+.good em{font-style:normal;font-weight:800;font-size:1.22rem;font-variant-numeric:tabular-nums}
+.good span{color:var(--muted);font-size:.84rem}
+.good .addb{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--orange);color:#1B0A02;font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s;z-index:2}
+.good:hover .addb,.good .addb:focus-visible{opacity:1}
+
+/* Гурван алхам */
+.steps{margin-top:38px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .steps li{background:var(--paper);border-radius:26px;overflow:hidden;display:grid}
 .steps .bot{background:#2E64B8;aspect-ratio:16/10;overflow:hidden}
 .steps .bot img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .steps .txt{padding:22px 24px 26px;display:grid;gap:6px}
 .steps i{font-style:normal;font-family:var(--font-word);font-size:2.4rem;line-height:1;color:var(--orange)}
-.steps b{font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
+.steps b{font-size:1.28rem;font-weight:700;letter-spacing:-.02em}
 .steps span{color:var(--muted)}
 
-.cats{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.cat{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#E9EDF3;display:block}
-.cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.cat:hover img{transform:scale(1.05)}
-.cat span{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700}
-.cat:hover span{background:var(--orange);color:#1B0A02}
+/* Ангилаар дэлгүүр хэс */
+.mqsec{background:#EEF6F1}
+.mq{overflow:hidden;margin-top:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;gap:14px;width:max-content;padding-block:8px;animation:mq 44s linear infinite}
+.mq-track.rev{animation-direction:reverse;animation-duration:52s}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mchip{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 20px 8px 8px;font-weight:700;border:0;cursor:pointer;box-shadow:0 10px 24px -18px rgba(4,6,63,.35);white-space:nowrap}
+.mchip img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.mchip:hover{background:var(--ink);color:#fff}
 
+/* Айл бүрт хэрэгтэй */
+.house-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:38px}
+.hcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;position:relative;display:grid;gap:8px;align-content:start;min-width:0}
+.shop{font-size:.82rem;font-weight:700;color:#000}
+.hmain .pic{aspect-ratio:4/3}
+.hcard .pic{background:#fff;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.hcard .pic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.hcard b{font-weight:700;font-size:1.15rem}
+.hcard em{font-style:normal;font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.hcard .cnote{color:var(--muted);font-size:.84rem}
+.hmain .btn{justify-self:start;margin-top:6px}
+.hside{display:grid;gap:18px}
+.hside .hcard{grid-template-columns:110px minmax(0,1fr);gap:4px 16px;align-items:center}
+.hside .pic{width:110px;height:110px;grid-row:1/5}
+.hslot{transition:opacity .45s}
+.hslot.fade{opacity:0}
+
+/* Сэдэвчилсэн хэсгүүд */
+.brandrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.brandrow span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700}
+.trio{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.shoes{background:#ECF2FA}
+.beauty{background:#FBF0F1}
+.beauty .bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:30px;align-items:center;margin-top:34px}
+.beauty .bimg img{border-radius:28px;filter:drop-shadow(0 26px 30px rgba(120,40,50,.25))}
+.beauty .trio{margin-top:0}
+.winter{background:#E8F0FA}
+.winter .wrap{padding-block:44px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.winter img{width:110px;height:110px;border-radius:50%;object-fit:cover;flex:none}
+.winter b{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-.02em;display:block}
+.winter span{color:var(--muted)}
+.winter .more{margin-left:auto}
+
+/* Карго тооцоолуур */
 .calc{background:var(--sky);color:#fff}
 .calc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .calc .kick{color:#FFD9B8}.calc .lead{color:rgba(255,255,255,.92)}
@@ -110,11 +185,10 @@ button,input{font:inherit;color:inherit}
 .calc-box input{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
 .calc-box input:focus{border-color:var(--orange);outline:0}
 .calc-out{background:var(--paper);border-radius:16px;padding:16px 18px;display:grid;gap:2px}
-.calc-out span{color:var(--muted)}.calc-out b{font-size:2.3rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--orange-ink)}
+.calc-out span{color:var(--muted)}.calc-out b{font-size:2.2rem;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--orange-ink)}
 .calc-out small{color:var(--muted)}
-.eq{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-weight:600;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:12px}
-.eq i{font-style:normal;color:var(--muted)}.eq strong{color:var(--orange-ink)}
 
+/* Хаанаас авах вэ */
 .from{margin-top:36px;border-top:2px solid var(--ink)}
 .from a,.from div.rowx{display:grid;grid-template-columns:90px minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:24px;align-items:center;padding:24px 6px;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
 .from a:hover{background:var(--paper);padding-inline:22px}
@@ -126,7 +200,8 @@ button,input{font:inherit;color:inherit}
 .tag.live{background:var(--orange);color:#1B0A02;border-color:var(--orange)}
 .rowx{opacity:.68}
 
-.track{margin-top:40px;background:#fff;border-radius:26px;padding:30px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:30px;align-items:center}
+/* Захиалга хянах */
+.track{margin-top:38px;background:#fff;border-radius:26px;padding:30px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:30px;align-items:center}
 .track .bot{border-radius:20px;overflow:hidden;background:#2E64B8;aspect-ratio:1}
 .track .bot img{width:100%;height:100%;object-fit:cover}
 .route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;gap:10px}
@@ -138,29 +213,75 @@ button,input{font:inherit;color:inherit}
 .route li.now::before{border-color:var(--orange);box-shadow:0 0 0 6px rgba(241,101,34,.2)}
 .route b{font-weight:700}.route span{color:var(--muted);font-size:.9rem}
 .track-note{grid-column:2;color:var(--muted);font-size:.92rem;margin-top:-8px}
-
-.places{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.places{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .place{background:#fff;border-radius:22px;padding:22px;display:grid;gap:6px;align-content:start}
 .place b{font-weight:700;font-size:1.1rem}.place span{color:var(--muted);font-size:.92rem}.place em{font-style:normal;font-weight:700;color:var(--orange-ink)}
 .place.soon{background:none;border:2px dashed #B9C4D8}
+
+/* Түгээмэл асуулт */
+.faq{display:grid;gap:12px;margin-top:34px;max-width:860px}
+.faq details{background:var(--paper);border-radius:18px;padding:4px 22px}
+.faq summary{font-weight:700;padding:16px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--orange-ink);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--muted);padding-bottom:18px;max-width:64ch}
 
 .foot{background:var(--navy);color:#fff}
 .foot .wrap{padding-block:56px 34px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px}
 .foot .logo{margin-bottom:14px}.foot h3{font-size:1rem;font-weight:700;margin-bottom:8px;color:#FFD9B8}
 .foot p{opacity:.84;font-size:.94rem;line-height:1.75}
 .note{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;font-size:.82rem;opacity:.72}
-#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+#toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* Дагадаг робот */
+#bot{position:fixed;right:22px;bottom:20px;width:112px;z-index:25;cursor:pointer;border:0;background:none;padding:0;transition:transform .5s}
+#bot .wob{position:relative;animation:breathe 4.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes breathe{50%{transform:translateY(-6px)}}
+#bot.moving .wob{animation:breathe 1.1s ease-in-out infinite}
+#bot img{width:100%}
+#bot .flame{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:26px;height:34px;border-radius:50% 50% 50% 50%/36% 36% 64% 64%;background:radial-gradient(50% 40% at 50% 28%,#FFE2A8,#F16522 62%,rgba(241,101,34,0) 75%);filter:blur(1px);opacity:0;transition:opacity .4s;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateX(-50%) scaleY(1.25)}}
+#bot.awake .flame{opacity:.9}
+#bot.asleep img{filter:brightness(.96) saturate(.9)}
+#bot .zzz{position:absolute;right:-4px;top:-10px;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(4,6,63,.4);opacity:0}
+#bot.asleep .zzz{opacity:1}
+#bot .zzz i{position:absolute;right:0;font-style:normal;animation:zz 3s linear infinite}
+#bot .zzz i:nth-child(2){animation-delay:1s}#bot .zzz i:nth-child(3){animation-delay:2s}
+@keyframes zz{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(-16px,-40px) scale(1.25);opacity:0}}
+#bot .box{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);width:62%;opacity:0;transition:opacity .25s}
+#bot.hasbox .box{opacity:1}
+#helper{position:fixed;inset:0;z-index:28;display:none;place-items:center;background:rgba(4,6,63,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:20px}
+#helper.on{display:grid}
+.hpanel{background:#fff;border-radius:28px;padding:30px;width:min(94vw,440px);display:grid;gap:14px;justify-items:center;text-align:center;position:relative}
+.hpanel img{width:170px;animation:breathe 3.5s ease-in-out infinite}
+.hpanel h3{font-size:1.4rem;font-weight:700;letter-spacing:-.02em}
+.hpanel .hbtns{display:grid;gap:10px;width:100%}
+.hpanel .hbtns button{border:2px solid var(--line);background:none;border-radius:14px;padding:13px;font-weight:700;cursor:pointer}
+.hpanel .hbtns button:hover{border-color:var(--orange);background:#FFF6E8}
+.hx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);font-size:1.3rem;font-weight:700;cursor:pointer}
+.flyimg{position:fixed;z-index:27;border-radius:14px;object-fit:cover;pointer-events:none}
+
 @media(max-width:980px){
-  .nav{display:none}.cart{margin-left:auto}
-  .hero-row{grid-template-columns:1fr}.pick img{margin:0 auto -30px;width:min(70vw,320px)}
-  .goods{grid-template-columns:repeat(2,minmax(0,1fr))}.good button{opacity:1}
-  .steps,.calc .wrap{grid-template-columns:1fr}.cats,.places{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{display:none}.acct{margin-left:auto}
+  .top .wrap{gap:10px}
+  .logo{width:120px}
+  .iconbtn{padding:0 13px;min-height:42px}
+  .iconbtn span{display:none}
+  .hero .wrap{padding-top:96px}
+  .src-line{gap:6px 12px;font-size:.86rem}
+  .spot-grid{grid-template-columns:1fr;gap:18px}
+  .cos{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;justify-items:start;gap:10px;padding-bottom:4px}
+  .cos .co::before{display:none}
+  .goods{grid-template-columns:repeat(2,minmax(0,1fr))}.good .addb{opacity:1}
+  .steps,.calc .wrap,.house-grid,.beauty .bgrid{grid-template-columns:1fr}
+  .trio{grid-template-columns:1fr 1fr}
   .from a,.from div.rowx{grid-template-columns:56px minmax(0,1fr) auto;gap:14px}.from .shops{grid-column:2/-1;grid-row:2}.from .code{font-size:1.6rem}.from b{font-size:1.2rem}
   .track{grid-template-columns:1fr}.track .bot{width:120px}.track-note{grid-column:1}.route{grid-template-columns:1fr 1fr;row-gap:22px}.route::before,.route::after{display:none}
-  .foot .wrap{grid-template-columns:1fr}.sec .wrap{padding-block:58px}.band .wrap{padding-block:64px}
-  .pick-card{flex-wrap:wrap}
+  .places{grid-template-columns:1fr 1fr}
+  .foot .wrap{grid-template-columns:1fr}.sec .wrap{padding-block:54px}.band .wrap{padding-block:60px 50px}
+  #bot{width:84px;right:14px;bottom:14px}
+  .winter .more{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -170,61 +291,121 @@ button,input{font:inherit;color:inherit}
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" aria-label="GOStore нүүр">__LOGO__</a>
-  <nav class="nav" aria-label="Үндсэн цэс"><a href="#picks">Онцлох</a><a href="#cats">Ангилал</a><a href="#cargo">Карго</a><a href="#track">Захиалга хянах</a></nav>
-  <a class="cart" href="#home" id="cart">Сагс <i id="count">0</i></a>
+  <nav class="nav" aria-label="Үндсэн цэс"><a href="#spot">Онцлох</a><a href="#mq">Дэлгүүр хэс</a><a href="#cargo">Карго</a><a href="#track">Захиалга хянах</a></nav>
+  <div class="acct">
+    <button class="iconbtn" id="acct-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2.2c-4.1 0-8 2.1-8 5.3V21h16v-1.5c0-3.2-3.9-5.3-8-5.3Z"/></svg><span>Профайл</span></button>
+    <div class="menu" id="acct-menu" role="menu">
+      <button type="button" data-demo>Нэвтрэх</button>
+      <button type="button" data-demo>Бүртгүүлэх</button>
+      <button type="button" data-demo>Миний захиалга</button>
+      <button type="button" data-demo>Хадгалсан бараа</button>
+      <p class="note">Нэвтрэх систем жинхэнэ сайт дээр хийгдэнэ. Энэ бол демо.</p>
+    </div>
+  </div>
+  <button class="iconbtn cart" id="cart" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.6l2.2 10.2A2 2 0 0 0 9.8 16h7.9a2 2 0 0 0 2-1.6L21 8H7.7L7.2 5.6A2 2 0 0 0 5.2 4H3Zm6.5 14a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm8 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg><span>Сагс</span><i id="count">0</i></button>
 </div></header>
 
 <main>
 <section class="hero" id="home"><div class="wrap">
   <div class="word" id="word" aria-hidden="true">GOSTORE</div>
-  <div class="hero-row">
-    <div>
-      <h1>Дэлхийн дэлгүүрүүд, <em>нэг хайлт.</em></h1>
-      <form class="search" id="search" role="search">
-        <label class="sr" for="q">Бүх дэлгүүрээс хайх</label>
-        <input id="q" type="search" placeholder="Юу хайж байна? Жишээ нь: өвлийн гутал" autocomplete="off">
-        <button class="btn" type="submit">Хайх</button>
-      </form>
-      <div class="chips"><span>Их хайдаг:</span><button type="button" data-q="өвлийн куртка">өвлийн куртка</button><button type="button" data-q="гутал">гутал</button><button type="button" data-q="чихэвч">чихэвч</button><button type="button" data-q="хүүхдийн тоглоом">хүүхдийн тоглоом</button></div>
-    </div>
-    <div class="pick">
-      <img src="__IMG_hero__" alt="Утасгүй хар чихэвч" width="447" height="520">
-      <div class="pick-card"><div><small>Өнөөдрийн онцлох</small><b>Утасгүй чихэвч</b><span>Карготой <strong>90 900 ₮</strong></span></div><button class="btn" type="button" data-add>Сагслах</button></div>
-    </div>
-  </div>
+  <h1 class="sr">GOStore. Дэлхийн дэлгүүрүүд, нэг хайлт.</h1>
+  <h1 aria-hidden="true">Дэлхийн дэлгүүрүүд, <em>нэг хайлт.</em></h1>
+  <form class="search" id="search" role="search">
+    <label class="sr" for="q">Бүх дэлгүүрээс хайх</label>
+    <input id="q" type="search" placeholder="Юу хайж байна? Жишээ нь: өвлийн гутал" autocomplete="off">
+    <button class="btn" type="submit">Хайх</button>
+  </form>
+  <div class="chips"><span>Их хайдаг:</span><button type="button" data-q="өвлийн куртка">өвлийн куртка</button><button type="button" data-q="гутал">гутал</button><button type="button" data-q="чихэвч">чихэвч</button><button type="button" data-q="хүүхдийн тоглоом">хүүхдийн тоглоом</button></div>
+  <p class="src-line"><b>Одоо нээлттэй: Taobao</b><i>·</i><span class="soon">Тун удахгүй: Amazon АНУ · Amazon Япон · Солонгос · 1688 · Pinduoduo</span></p>
 </div></section>
 
 <section class="band" aria-label="GOStore"><div class="wrap">
-  <div class="mark" id="mark">__LOGO__</div>
-  <p>Сонголт нэг дор<i>.</i><span>Төгрөгөөр төлнө. Өөрийн каргогоор авчирна. Карготой үнээ эхнээс нь харна.</span></p>
+  <div class="blogo">__LOGO__</div>
+  <p class="tag">Сонголт нэг дор.<span>Төгрөгөөр төлнө. Өөрийн каргогоор авчирна. Карготой үнээ эхнээс нь харна.</span></p>
+  <div class="routebox" id="routebox"></div>
+  <div class="rlabels" id="rlabels">
+    <span class="l1">Эрээн<small>өөрийн агуулах</small></span>
+    <span class="l2">Замын-Үүд<small>хил</small></span>
+    <span class="l3">Улаанбаатар<small>салбар, хүргэлт</small></span>
+  </div>
 </div></section>
 
-<section class="sec" id="picks"><div class="wrap">
-  <div class="head-row"><div><p class="kick">Энэ долоо хоногт</p><h2 id="picks-title">Онцлох бараа</h2><p class="lead">Үнэ бүр карготойгоо. Нэмэлт төлбөр гарч ирэхгүй.</p></div><a class="more" href="#cats">Бүх ангилал үзэх</a></div>
-  <div class="goods">__PRODUCTS__</div>
+<section class="sec spot" id="spot"><div class="wrap">
+  <div class="head-row">
+    <div><p class="kick">Өдрийн онцлох</p><h2>Өнөөдөр л энэ үнээр</h2></div>
+    <p class="timer">Дуусахад <b id="timer">--:--:--</b></p>
+  </div>
+  <div class="spot-grid">
+    <div class="cos left">
+      <div class="co">Идэвхтэй дуу тусгаарлагч<small>гадны шуугианыг хаана</small></div>
+      <div class="co">Зөөлөн чихний дэр<small>өдөржин зүүхэд эвтэйхэн</small></div>
+    </div>
+    <div class="spot-img"><img src="__IMG_hero__" alt="Утасгүй хар чихэвч" width="447" height="520" id="spot-pic"></div>
+    <div class="cos right">
+      <div class="co">28 цаг ажиллана<small>нэг цэнэглэлтээр</small></div>
+      <div class="buycard">
+        <small>Электроник · Taobao</small>
+        <h3>Утасгүй чихэвч</h3>
+        <div class="prow"><s>119 900 ₮</s><span class="pct">−24%</span></div>
+        <p class="bigp">90 900 ₮</p>
+        <p class="note">карго орсон · ойролцоогоор 0.4 кг</p>
+        <button class="btn" type="button" data-add data-img="__IMG_hero__">Сагслах</button>
+      </div>
+    </div>
+  </div>
 </div></section>
 
-<section class="sec white" id="how"><div class="wrap">
+<section class="sec" id="picks" style="background:var(--paper)"><div class="wrap">
+  <div class="head-row"><div><p class="kick">Сүүлийн 7 хоногт</p><h2>Хамгийн их захиалагдсан</h2><p class="lead">Үнэ бүр карготойгоо. Нэмэлт төлбөр гарч ирэхгүй.</p></div><button class="more" type="button" data-demo>Бүгдийг үзэх</button></div>
+  <div class="goods">__GOODS__</div>
+</div></section>
+
+<section class="sec" id="how" style="background:#fff"><div class="wrap">
   <p class="kick">Гурван алхам</p><h2>Яаж захиалах вэ</h2>
   <ol class="steps">
     <li><div class="bot"><img src="__IMG_bot-hi__" alt="GOStore-ийн робот даллаж байна" loading="lazy" width="520" height="520"></div><div class="txt"><i>1</i><b>Бараагаа сонго</b><span>Монголоор хайна. Үнэ нь төгрөгөөр, карготойгоо харагдана.</span></div></li>
-    <li><div class="bot"><img src="__IMG_bot-pay__" alt="GOStore-ийн робот инээж байна" loading="lazy" width="520" height="520"></div><div class="txt"><i>2</i><b>QPay-ээр төл</b><span>Юань солих, гадаад карт хэрэггүй. Банкны аппаараа төлнө.</span></div></li>
-    <li><div class="bot"><img src="__IMG_bot-go__" alt="GOStore-ийн робот хөдөлж байна" loading="lazy" width="520" height="520"></div><div class="txt"><i>3</i><b>Салбараас ав</b><span>Эрээнээс Улаанбаатар хүртэл явцыг нь харна. Ирмэгц мэдэгдэнэ.</span></div></li>
+    <li><div class="bot"><img src="__IMG_bot-pay__" alt="GOStore-ийн робот инээж байна" loading="lazy" width="520" height="520"></div><div class="txt"><i>2</i><b>QPay-ээр төл</b><span>Банкны аппаараа уншуулна. Юань солих, гадаад карт хэрэггүй.</span></div></li>
+    <li><div class="bot"><img src="__IMG_bot-go__" alt="GOStore-ийн робот хөдөлж байна" loading="lazy" width="520" height="520"></div><div class="txt"><i>3</i><b>Хүргэлтээр эсвэл салбараас</b><span>Захиалахдаа хаягаа өгнө: гэртээ хүргүүлэх үү, ойрын салбараас авах уу гэдгээ сонгоно.</span></div></li>
   </ol>
 </div></section>
 
-<section class="sec" id="cats"><div class="wrap">
-  <p class="kick">Үзэж сонирхох</p><h2>Ангилал</h2>
-  <div class="cats">
-    <a class="cat" href="#cats"><img src="__IMG_phones__" alt="" loading="lazy" width="900" height="600"><span>Электроник</span></a>
-    <a class="cat" href="#cats"><img src="__IMG_living__" alt="" loading="lazy" width="900" height="675"><span>Гэр ахуй</span></a>
-    <a class="cat" href="#cats"><img src="__IMG_chair__" alt="" loading="lazy" width="600" height="900"><span>Тавилга</span></a>
-    <a class="cat" href="#cats"><img src="__IMG_bag__" alt="" loading="lazy" width="600" height="900"><span>Цүнх</span></a>
-    <a class="cat" href="#cats"><img src="__IMG_lamp__" alt="" loading="lazy" width="600" height="900"><span>Гэрэлтүүлэг</span></a>
-    <a class="cat" href="#cats"><img src="__IMG_care__" alt="" loading="lazy" width="600" height="900"><span>Гоо сайхан</span></a>
-    <a class="cat" href="#cats"><img src="__IMG_watch__" alt="" loading="lazy" width="900" height="600"><span>Цаг, аксессуар</span></a>
-    <a class="cat" href="#cats"><img src="__IMG_gifts__" alt="" loading="lazy" width="900" height="600"><span>Шинэ жилийн бэлэг</span></a>
+<section class="sec mqsec" id="mq"><div class="wrap">
+  <p class="kick">Юу ч хэрэгтэй байсан</p><h2>Ангилаар дэлгүүр хэс</h2>
+</div>
+  <div class="mq"><div class="mq-track">__MQ1__</div></div>
+  <div class="mq"><div class="mq-track rev">__MQ2__</div></div>
+</section>
+
+<section class="sec" id="house" style="background:#fff"><div class="wrap">
+  <p class="kick">Айл бүрт хэрэгтэй</p><h2>Гэрийн хэрэгсэл</h2>
+  <div class="house-grid">
+    __HOUSE_MAIN__
+    <div class="hside" id="hside">__HOUSE_SIDE__</div>
   </div>
+</div></section>
+
+<section class="sec shoes" id="shoes"><div class="wrap">
+  <p class="kick">Брэндүүд орж ирж байна</p><h2>Гутал</h2>
+  <p class="lead">Хятадын томоохон брэндүүдийн гутлыг Taobao-гоос шууд. Албан ёсны дэлгүүрүүд нэмэгдэхээр энд байрлана.</p>
+  <div class="brandrow"><span>Anta</span><span>Li-Ning</span><span>FILA</span><span>Camel</span><span>Xtep</span></div>
+  <div class="trio">__SHOES__</div>
+</div></section>
+
+<section class="sec beauty" id="beauty"><div class="wrap">
+  <p class="kick">Гоо сайхан</p><h2>Арьс арчилгаа, будалт</h2>
+  <div class="bgrid">
+    <div class="bimg"><img src="__IMG_care__" alt="Арьс арчилгааны тос" loading="lazy" width="900" height="900"></div>
+    <div>
+      <div class="brandrow" style="margin-top:0"><span>Florasis</span><span>Perfect Diary</span><span>Judydoll</span><span>Colorkey</span></div>
+      <div class="trio">__BEAU__</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="winter" aria-label="Өвлийн бараа"><div class="wrap">
+  <img src="__IMG_winter__" alt="" loading="lazy" width="600" height="600">
+  <div><b>Өвөл ирлээ, бэлтгэлээ базаая.</b><span>Куртка, өвлийн гутал, халаагч, бүтээлэг — бүгд карготой үнээр.</span></div>
+  <button class="more" type="button" data-demo>Өвлийн бараа үзэх</button>
 </div></section>
 
 <section class="sec calc" id="cargo"><div class="wrap">
@@ -233,15 +414,14 @@ button,input{font:inherit;color:inherit}
     <label for="kg">Ачааны жин, кг</label>
     <input id="kg" type="number" inputmode="decimal" min="0.1" step="0.1" value="1.2">
     <div class="calc-out" aria-live="polite"><span>Эрээн → Улаанбаатар</span><b id="calc-price"></b><small id="calc-note"></small></div>
-    <div class="eq"><span>89 900 ₮</span><i>+</i><span id="eq-cargo"></span><i>=</i><strong id="eq-total"></strong></div>
   </form>
 </div></section>
 
-<section class="sec white" id="from"><div class="wrap">
+<section class="sec" id="from" style="background:#fff"><div class="wrap">
   <p class="kick">Дэлгүүрүүд</p><h2>Хаанаас авах вэ?</h2>
   <p class="lead">Дэлгүүрийн нэрийг мэдэх шаардлагагүй. Улсаа сонгоход л болно.</p>
   <div class="from">
-    <a href="#picks"><span class="code">CN</span><b>Хятадаас</b><span class="shops">Taobao · Tmall нээлттэй. 1688, Pinduoduo тун удахгүй.</span><span class="tag live">Одоо нээлттэй</span></a>
+    <a href="#picks"><span class="code">CN</span><b>Хятадаас</b><span class="shops">Taobao нээлттэй. 1688, Pinduoduo тун удахгүй.</span><span class="tag live">Одоо нээлттэй</span></a>
     <div class="rowx"><span class="code">KR</span><b>Солонгосоос</b><span class="shops">Солонгосын дэлгүүрүүд</span><span class="tag">Тун удахгүй</span></div>
     <div class="rowx"><span class="code">JP</span><b>Японоос</b><span class="shops">Amazon Japan</span><span class="tag">Тун удахгүй</span></div>
     <div class="rowx"><span class="code">US</span><b>Америкаас</b><span class="shops">Amazon</span><span class="tag">Тун удахгүй</span></div>
@@ -251,20 +431,31 @@ button,input{font:inherit;color:inherit}
 <section class="sec" id="track"><div class="wrap">
   <p class="kick">Захиалга хянах</p><h2>Бараа чинь хаана яваа вэ</h2>
   <div class="track">
-    <div class="bot"><img src="__IMG_bot-face__" alt="GOStore-ийн робот" width="520" height="520"></div>
+    <div class="bot"><img src="__IMG_bot-face__" alt="GOStore-ийн робот" loading="lazy" width="520" height="520"></div>
     <ol class="route">
       <li class="done"><b>Захиалсан</b><span>Төлбөр орсон</span></li>
       <li class="done"><b>Эрээн агуулах</b><span>Ирсэн, зураг авсан</span></li>
       <li class="now"><b>Замын-Үүд</b><span>Хил дээр яваа</span></li>
-      <li><b>Улаанбаатар</b><span>Салбараас авна</span></li>
+      <li><b>Хүргэлт / салбар</b><span>Сонгосон хаягаар</span></li>
     </ol>
-    <p class="track-note">Жишээ захиалга. Жинхэнэ сайтад алхам бүр зурагтай, цагтай харагдана.</p>
+    <p class="track-note">Жишээ захиалга. Жинхэнэ сайтад алхам бүр зурагтай, цагтай харагдана. Захиалахдаа өгсөн хаягаар чинь бараа эхнээсээ зөв салбар руу чиглэнэ.</p>
   </div>
   <div class="places">
     <div class="place"><b>Улаанбаатар агуулах</b><span>Сүхбаатар дүүрэг, 3-р хороо, 5-р хороолол, 14б байр</span><em>86079077</em></div>
     <div class="place"><b>Замын-Үүд салбар</b><span>1-р баг, 117-р байр</span><em>91117189</em></div>
     <div class="place"><b>Сайншанд салбар</b><span>Билэг дугуй сервис</span><em>88563280</em></div>
-    <div class="place soon"><b>Илүү олон авах цэг</b><span>Түншийн салбаруудаас авах боломж тун удахгүй.</span></div>
+    <div class="place soon"><b>Илүү олон авах цэг</b><span>Түншийн гэрээ хийгдэхээр сонгох хаягууд нэмэгдэнэ.</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq" style="background:#fff"><div class="wrap">
+  <p class="kick">Түгээмэл асуулт</p><h2>Эргэлзсэн зүйл байна уу?</h2>
+  <div class="faq">
+    <details><summary>Каргоны төлбөр яаж бодогддог вэ?</summary><p>Жижиг илгээмж эхэлсэн 0.5 кг тутамд 1 000 ₮. Том ачаа м³ эсвэл тонноор, аль их дүнгээр нь. Эцсийн төлбөрийг бараа ирэхэд бодит жингээр тооцно.</p></details>
+    <details><summary>Бараа хэд хоногт ирэх вэ?</summary><p>Худалдагч Эрээний агуулах руу илгээснээс хойш ихэвчлэн хэдхэн хоногт Улаанбаатарт ирнэ. Явцыг нь алхам бүрээр харна.</p></details>
+    <details><summary>Төлбөрөө яаж төлөх вэ?</summary><p>Барааны үнийг захиалахдаа QPay-ээр төгрөгөөр төлнө. Каргоны төлбөрийг бараа ирэхэд төлнө.</p></details>
+    <details><summary>Хаанаас авах вэ?</summary><p>Захиалахдаа хаягаа өгнө: гэртээ хүргүүлэх эсвэл өөрт ойрхон салбараас авна. Түншийн гэрээ хийгдэхээр авах цэгүүд олширно.</p></details>
+    <details><summary>Асуудал гарвал?</summary><p>86079077 утсаар эсвэл shop@gostore.mn хаягаар өдөр бүр 09:00–18:00 цагт холбогдоно.</p></details>
   </div>
 </div></section>
 </main>
@@ -273,34 +464,129 @@ button,input{font:inherit;color:inherit}
   <div><div class="logo">__LOGO__</div><p>Сонголт нэг дор.</p><p>GOStore.mn үйлчилгээг «Арвис транс Ки Эл Ти Си» ХХК эрхлэн явуулдаг.</p></div>
   <div><h3>Холбоо барих</h3><p>Утас: 86079077</p><p>shop@gostore.mn</p><p>Өдөр бүр 09:00–18:00</p></div>
   <div><h3>Апп</h3><p>iPhone, iPad: App Store</p><p>Android: тун удахгүй</p></div>
-  <p class="note">Демо загвар. Бараа, үнэ, ханш нь жишээ; хайлт, захиалга, төлбөр хийгдэхгүй. Солонгос, Япон, Америкийн дэлгүүрүүд болон түншийн авах цэгүүд төлөвлөгдсөн, одоогоор холбогдоогүй.</p>
+  <p class="note">Демо загвар. Бараа, үнэ, ханш, захиалгын тоо, дэлгүүрийн нэрс нь жишээ; хайлт, захиалга, төлбөр хийгдэхгүй. Брэндийн нэрс нь Taobao-гоос захиалах боломжийг харуулсан жишээ бөгөөд албан ёсны хамтын ажиллагааг илэрхийлэхгүй.</p>
 </div></footer>
+
+<button id="bot" class="asleep" type="button" aria-label="GOStore-ийн робот туслагч">
+  <span class="wob">
+    <img src="__IMG_rb-front__" alt="" width="460" height="417">
+    <span class="box" aria-hidden="true"><svg viewBox="0 0 80 54"><path d="M2 14 40 2l38 12v36L40 52 2 50Z" fill="#D8A468"/><path d="M2 14 40 26 78 14 40 2Z" fill="#E7BC82"/><path d="M33 5 71 17v8L33 13Z" fill="#F16522"/><path d="M40 26v26" stroke="#B5804A" stroke-width="2"/></svg></span>
+    <span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+    <span class="flame" aria-hidden="true"></span>
+  </span>
+</button>
+<div id="helper" role="dialog" aria-modal="true" aria-labelledby="h-title">
+  <div class="hpanel">
+    <button class="hx" type="button" id="hx" aria-label="Хаах">✕</button>
+    <img src="__IMG_rb-wave__" alt="GOStore-ийн робот даллаж байна">
+    <h3 id="h-title">Сайн уу! Юугаар туслах вэ?</h3>
+    <div class="hbtns">
+      <button type="button" data-go="search">Бараа хайх</button>
+      <button type="button" data-go="cargo">Карго тооцоолох</button>
+      <button type="button" data-go="track">Захиалгаа хянах</button>
+    </div>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
 const money = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ') + ' ₮';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let count = 0, toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2000); }
+
+/* Профайлын цэс */
+const acct = $('#acct-btn'), menu = $('#acct-menu');
+acct.addEventListener('click', e => { e.stopPropagation(); const on = menu.classList.toggle('on'); acct.setAttribute('aria-expanded', on); });
+document.addEventListener('click', e => { if (!e.target.closest('.acct')) { menu.classList.remove('on'); acct.setAttribute('aria-expanded', 'false'); } });
+
+/* Ерөнхий товчнууд */
 document.addEventListener('click', e => {
   const add = e.target.closest('[data-add]');
-  if (add) { e.preventDefault(); $('#count').textContent = ++count; toast('Сагсанд нэмлээ'); return; }
+  if (add) { e.preventDefault(); addToCart(add); return; }
   const chip = e.target.closest('[data-q]'); if (chip) { $('#q').value = chip.dataset.q; $('#q').focus(); return; }
-  if (e.target.closest('#cart')) { e.preventDefault(); toast(count ? 'Сагсанд ' + count + ' бараа байна. Демод захиалга хийгдэхгүй.' : 'Сагс хоосон байна'); }
+  if (e.target.closest('[data-demo]')) { toast('Демо хувилбарт энэ хэсэг идэвхгүй'); menu.classList.remove('on'); return; }
+  if (e.target.closest('#cart')) { toast(count ? 'Сагсанд ' + count + ' бараа байна. Демод захиалга хийгдэхгүй.' : 'Сагс хоосон байна'); }
 });
 $('#search').addEventListener('submit', e => { e.preventDefault(); toast('Демо хувилбарт хайлт идэвхгүй'); });
 
-/* Карго: жижиг илгээмж эхэлсэн 0.5 кг тутамд 1 000 ₮; 70 кг-аас дээш бол 1 300 ¥/тонн, 1¥ = 510 ₮ (жишээ ханш). */
+/* Өдрийн онцлохын цаг: шөнө дунд хүртэл */
+(function () {
+  const el = $('#timer');
+  const tick = () => { const n = new Date(), end = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); let s = Math.max(0, (end - n) / 1000 | 0); const p = v => String(v).padStart(2, '0'); el.textContent = p(s / 3600 | 0) + ':' + p(s / 60 % 60 | 0) + ':' + p(s % 60); };
+  tick(); setInterval(tick, 1000);
+})();
+
+/* Карго тооцоолуур */
 function cargo(w) { w = Number(w); if (!(w > 0)) return null; if (w >= 70) return { mnt: Math.ceil(w * 1.3 * 510), note: 'Том ачааны тариф: 1 300 ¥/тонн' }; const s = Math.max(1, Math.ceil(Number((w / 0.5).toFixed(8)))); return { mnt: s * 1000, note: s + ' × 0.5 кг × 1 000 ₮' }; }
-function calc() { const c = cargo($('#kg').value); $('#calc-price').textContent = c ? money(c.mnt) : '—'; $('#calc-note').textContent = c ? c.note : 'Жингээ оруулна уу'; $('#eq-cargo').textContent = c ? money(c.mnt) : '—'; $('#eq-total').textContent = c ? money(89900 + c.mnt) : '—'; }
+function calc() { const c = cargo($('#kg').value); $('#calc-price').textContent = c ? money(c.mnt) : '—'; $('#calc-note').textContent = c ? c.note : 'Жингээ оруулна уу'; }
 $('#calc').addEventListener('input', calc); $('#calc').addEventListener('submit', e => e.preventDefault()); calc();
 
-/* ---------- Цэгүүд: GOSTORE → лого → «Онцлох бараа». Гүйлгэх тусам хуудсыг дагаж дараагийн хэлбэрт орно. ---------- */
+/* Гэрийн хэрэгслийн эргэлт */
 (function () {
-  const cv = $('#fx'), ctx = cv.getContext('2d'), word = $('#word'), mark = $('#mark'), title = $('#picks-title');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let P = null, W = 0, H = 0, stops = [0, 1, 2], sizes = [2, 2, 2], mx = -9999, my = -9999, t0 = performance.now();
+  const pool = window.HOUSE_POOL || [], slots = [...document.querySelectorAll('.hslot')];
+  if (!pool.length || !slots.length || still) return;
+  let idx = slots.length;
+  setInterval(() => {
+    const slot = slots[idx % slots.length], item = pool[idx % pool.length]; idx++;
+    slot.classList.add('fade');
+    setTimeout(() => {
+      slot.querySelector('img').src = item.i; slot.querySelector('img').alt = item.n;
+      slot.querySelector('.shop').textContent = item.s; slot.querySelector('b').textContent = item.n;
+      slot.querySelector('em').textContent = item.p; slot.classList.remove('fade');
+    }, 450);
+  }, 3000);
+})();
+
+/* ---------- Дагадаг робот ---------- */
+const bot = $('#bot'), helper = $('#helper');
+let flying = false, wakeT;
+function wake() { if (bot.classList.contains('asleep')) bot.classList.remove('asleep'); bot.classList.add('awake'); }
+addEventListener('scroll', () => {
+  if (scrollY > 60) wake();
+  bot.classList.add('moving'); clearTimeout(wakeT); wakeT = setTimeout(() => bot.classList.remove('moving'), 280);
+}, { passive: true });
+bot.addEventListener('click', () => { if (flying) return; wake(); helper.classList.add('on'); bot.style.visibility = 'hidden'; });
+function closeHelper() { helper.classList.remove('on'); bot.style.visibility = ''; }
+$('#hx').addEventListener('click', closeHelper);
+helper.addEventListener('click', e => { if (e.target === helper) closeHelper(); });
+helper.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  closeHelper();
+  if (b.dataset.go === 'search') { scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); setTimeout(() => $('#q').focus(), still ? 0 : 600); }
+  else document.getElementById(b.dataset.go === 'cargo' ? 'cargo' : 'track').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+});
+
+/* Сагслахад: бараа роботын хайрцагт орж, робот сагс руу аваачина */
+function addToCart(btn) {
+  count++; $('#count').textContent = count;
+  if (still || flying || helper.classList.contains('on')) { toast('Сагсанд нэмлээ'); return; }
+  const card = btn.closest('.good, .buycard, .hcard') || btn.parentElement;
+  const pic = btn.dataset.img ? $('#spot-pic') : card.querySelector('img');
+  if (!pic) { toast('Сагсанд нэмлээ'); return; }
+  flying = true; wake();
+  const r = pic.getBoundingClientRect(), br = bot.getBoundingClientRect(), cr = $('#cart').getBoundingClientRect();
+  const fly = document.createElement('img'); fly.src = pic.currentSrc || pic.src; fly.className = 'flyimg';
+  Object.assign(fly.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  document.body.appendChild(fly);
+  fly.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${br.left + br.width / 2 - r.left - r.width / 2}px,${br.top + br.height / 2 - r.top - r.height / 2}px) scale(${Math.max(.12, 56 / r.width)})`, opacity: .9 }], { duration: 520, easing: 'cubic-bezier(.4,0,.8,1)' }).onfinish = () => {
+    fly.remove(); bot.classList.add('hasbox');
+    const dx = cr.left + cr.width / 2 - (br.left + br.width / 2), dy = cr.top + cr.height / 2 - (br.top + br.height / 2);
+    const trip = bot.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(.55)` }], { duration: 650, easing: 'cubic-bezier(.45,0,.55,1)', delay: 160 });
+    trip.onfinish = () => {
+      bot.classList.remove('hasbox'); toast('Сагсанд нэмлээ');
+      $('#cart').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], 320);
+      bot.animate([{ transform: `translate(${dx}px,${dy}px) scale(.55)` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.45,0,.55,1)' }).onfinish = () => { flying = false; };
+    };
+  };
+}
+
+/* ---------- Цэгүүд: GOSTORE задарч, маршрут болж бүрдэнэ ---------- */
+(function () {
+  const cv = $('#fx'), ctx = cv.getContext('2d'), word = $('#word'), rb = $('#routebox'), rl = $('#rlabels');
+  let P = null, W = 0, H = 0, stop1 = 600, sizes = [2, 2], mx = -9999, my = -9999, t0 = performance.now(), ready = false;
 
   function fitWord() {
     word.style.fontSize = ''; word.style.display = 'inline-block';
@@ -313,34 +599,32 @@ $('#calc').addEventListener('input', calc); $('#calc').addEventListener('submit'
     const x = c.getContext('2d', { willReadFrequently: true }); draw(x);
     const d = x.getImageData(0, 0, c.width, c.height).data;
     const scan = step => { const out = []; for (let yy = step / 2; yy < c.height; yy += step) for (let xx = step / 2; xx < c.width; xx += step) { const i = ((yy | 0) * c.width + (xx | 0)) * 4; if (d[i + 3] > 128) out.push([xx, yy, d[i] > 200 && d[i + 2] < 120 ? 1 : 0]); } return out; };
-    let step = 6, pts = scan(step); step = Math.max(1.6, Math.min(9, step * Math.sqrt(pts.length / target))); pts = scan(step);
+    let step = 6, pts = scan(step); step = Math.max(1.7, Math.min(9, step * Math.sqrt(pts.length / target))); pts = scan(step);
     return { pts, step };
-  }
-  function textShape(el, text, weight, family, target, center) {
-    const r = el.getBoundingClientRect(), fs = parseFloat(getComputedStyle(el).fontSize);
-    const s = sample(x => { x.font = `${weight} ${fs}px ${family}`; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; if ('letterSpacing' in x) x.letterSpacing = getComputedStyle(el).letterSpacing; const m = x.measureText(text); x.fillText(text, center ? (r.width - m.width) / 2 : 0, (r.height + m.actualBoundingBoxAscent - (m.actualBoundingBoxDescent || 0)) / 2); }, r.width, r.height, target);
-    return { r, s };
   }
   function build() {
     fitWord();
-    const sy = window.scrollY, N = innerWidth < 700 ? 2400 : 6500;
-    const a = textShape(word, 'GOSTORE', 400, 'Anton, "Arial Narrow", Impact, sans-serif', N, true);
-    const mr = mark.getBoundingClientRect(), b = sample(x => x.drawImage(logoImg, 0, 0, mr.width, mr.height), mr.width, mr.height, N);
-    const c = textShape(title, title.textContent, 700, 'Onest, "Segoe UI", Roboto, Arial, sans-serif', Math.round(N * 0.7), false);
+    const sy = scrollY, N = innerWidth < 700 ? 2300 : 6200;
+    const wr = word.getBoundingClientRect(), fs = parseFloat(getComputedStyle(word).fontSize);
+    const A = sample(x => { x.font = `400 ${fs}px Anton, "Arial Narrow", Impact, sans-serif`; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; const m = x.measureText('GOSTORE'); x.fillText('GOSTORE', (wr.width - m.width) / 2, (wr.height + m.actualBoundingBoxAscent) / 2); }, wr.width, wr.height, N);
+    const rr = rb.getBoundingClientRect();
+    const B = sample(x => {
+      const w = rr.width, h = rr.height;
+      x.lineCap = 'round'; x.lineWidth = h * 0.085; x.strokeStyle = '#fff';
+      x.beginPath(); x.moveTo(w * .07, h * .70); x.quadraticCurveTo(w * .26, h * .12, w * .49, h * .42); x.quadraticCurveTo(w * .70, h * .68, w * .93, h * .24); x.stroke();
+      x.fillStyle = '#F16522';
+      for (const [px, py] of [[.07, .70], [.49, .42], [.93, .24]]) { x.beginPath(); x.arc(w * px, h * py, h * .1, 0, 7); x.fill(); }
+    }, rr.width, rr.height, Math.round(N * 0.8));
+    if (!A.pts.length || !B.pts.length) return;
     const sh = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
-    const S = [{ pts: sh(a.s.pts), ox: a.r.left, oy: a.r.top + sy }, { pts: sh(b.pts), ox: mr.left, oy: mr.top + sy }, { pts: sh(c.s.pts), ox: c.r.left, oy: c.r.top + sy }];
-    if (!S[0].pts.length || !S[1].pts.length || !S[2].pts.length) return;
-    sizes = [a.s.step * 0.36, b.step * 0.42, c.s.step * 0.44];
-    const n = Math.max(S[0].pts.length, S[1].pts.length, S[2].pts.length); P = [];
+    sh(A.pts); sh(B.pts); sizes = [A.step * 0.36, B.step * 0.46];
+    const n = Math.max(A.pts.length, B.pts.length); P = [];
     for (let i = 0; i < n; i++) {
-      const ang = Math.random() * 6.283, rad = 0.35 + Math.random(), q = [];
-      for (let k = 0; k < 3; k++) { const p = S[k].pts[i % S[k].pts.length]; q.push(S[k].ox + p[0], S[k].oy + p[1], k === 0 ? (Math.random() < 0.05 ? 1 : 0) : k === 2 ? 1 : p[2]); }
-      P.push({ q, nx: Math.cos(ang) * rad, ny: Math.sin(ang) * rad, d: Math.random() * 0.4, ph: Math.random() * 6.283, tw: Math.random() < 0.22 });
+      const a = A.pts[i % A.pts.length], b = B.pts[i % B.pts.length], ang = Math.random() * 6.283, rad = 0.35 + Math.random();
+      P.push({ ax: wr.left + a[0], ay: wr.top + sy + a[1], bx: rr.left + b[0], by: rr.top + sy + b[1], o: b[2], nx: Math.cos(ang) * rad, ny: Math.sin(ang) * rad, d: Math.random() * 0.4, ph: Math.random() * 6.283, tw: Math.random() < 0.22 });
     }
-    const tr = title.getBoundingClientRect();
-    stops = [0, Math.max(240, mr.top + sy + mr.height / 2 - innerHeight / 2), 0];
-    stops[2] = Math.max(stops[1] + 240, tr.top + sy + tr.height / 2 - innerHeight * 0.38);
-    word.classList.add('fx-on'); mark.classList.add('fx-on'); title.classList.add('fx-on');
+    stop1 = Math.max(240, rr.top + sy + rr.height / 2 - innerHeight * 0.52);
+    word.classList.add('fx-on');
   }
   function resize() { const dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (ready) build(); }
   const ease = v => v * v * (3 - 2 * v), clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
@@ -352,36 +636,35 @@ $('#calc').addEventListener('input', calc); $('#calc').addEventListener('submit'
   }
   function frame(now) {
     if (P) {
-      const sec = (now - t0) / 1000, sy = window.scrollY, k = idle(sec);
-      const seg = sy < stops[1] ? 0 : 1, u = clamp((sy - stops[seg]) / (stops[seg + 1] - stops[seg])), atTop = seg === 0 ? 1 - u : 0;
+      const sec = (now - t0) / 1000, sy = scrollY, u = clamp(sy / stop1), k = idle(sec) * (1 - u);
+      rl.classList.toggle('show', u > 0.82);
       ctx.clearRect(0, 0, W, H);
-      const white = new Path2D(), orange = new Path2D(), a = seg * 3, b = a + 3;
+      const white = new Path2D(), orange = new Path2D();
       for (const p of P) {
-        const ti = ease(clamp((u - p.d) / 0.6)), mid = Math.sin(Math.PI * ti), q = p.q;
-        const sc = mid * 180 + k * 64 * atTop * (1 - mid), wob = sc * 0.3;
-        let x = q[a] + (q[b] - q[a]) * ti + p.nx * sc + Math.sin(sec * 0.7 + p.ph) * wob;
-        let y = q[a + 1] + (q[b + 1] - q[a + 1]) * ti - sy + p.ny * sc * 0.75 + Math.cos(sec * 0.6 + p.ph) * wob;
+        const ti = ease(clamp((u - p.d) / 0.6)), mid = Math.sin(Math.PI * ti);
+        const sc = mid * 185 + k * 64 * (1 - mid), wob = sc * 0.3;
+        let x = p.ax + (p.bx - p.ax) * ti + p.nx * sc + Math.sin(sec * 0.7 + p.ph) * wob;
+        let y = p.ay + (p.by - p.ay) * ti - sy + p.ny * sc * 0.75 + Math.cos(sec * 0.6 + p.ph) * wob;
         if (y < -8 || y > H + 8) continue;
         const dx = x - mx, dy = y - my, dd = dx * dx + dy * dy;
         if (dd < 9000) { const f = (1 - dd / 9000) * 28 / (Math.sqrt(dd) + 1); x += dx * f; y += dy * f; }
-        let s = sizes[seg] + (sizes[seg + 1] - sizes[seg]) * ti;
+        let s = sizes[0] + (sizes[1] - sizes[0]) * ti;
         if (!still) { const wave = Math.sin(x * 0.011 - sec * 1.7 + y * 0.004); if (wave > 0) s *= 1 + 0.42 * wave * wave * wave; if (p.tw) s *= 0.78 + 0.34 * Math.sin(sec * 2.4 + p.ph); }
-        const path = (ti > 0.5 ? q[b + 2] : q[a + 2]) ? orange : white;
+        const path = (ti > 0.5 && p.o) ? orange : white;
         path.moveTo(x + s, y); path.arc(x, y, s, 0, 6.2832);
       }
       ctx.fillStyle = '#fff'; ctx.fill(white); ctx.fillStyle = '#F16522'; ctx.fill(orange);
     }
     if (!still) requestAnimationFrame(frame);
   }
-  let ready = false; const logoImg = new Image();
-  const svg = mark.querySelector('svg').outerHTML.replace('<svg', '<svg width="1066" height="162"');
-  logoImg.onload = () => { const go = () => { ready = true; resize(); requestAnimationFrame(frame); }; const f = document.fonts; (f && f.load ? Promise.race([Promise.all([f.load('400 120px Anton'), f.load('700 60px Onest', 'Онцлох')]), new Promise(r => setTimeout(r, 2000))]) : Promise.resolve()).then(go, go); };
-  logoImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  const go = () => { ready = true; resize(); requestAnimationFrame(frame); };
+  const f = document.fonts;
+  (f && f.load ? Promise.race([f.load('400 120px Anton'), new Promise(r => setTimeout(r, 1800))]) : Promise.resolve()).then(go, go);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
   addEventListener('load', () => { if (ready) build(); });
   addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
   addEventListener('mouseout', () => { mx = my = -9999; });
-  if (still) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+  if (still) { build(); addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true }); requestAnimationFrame(frame); }
   fitWord();
 })();
 </script>
