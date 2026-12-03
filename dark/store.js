@@ -15,6 +15,25 @@
     p.source = 'Taobao';
     return p;
   });
+  /* Нүүрний сонголт (curation.js): нэрийн засвар, жишээ бараа, жишээ хямдрал. */
+  var CUR = g.GO_CURATION || {};
+  var KEYED = {};
+  Object.keys(CUR.names || {}).forEach(function (id) {
+    var p = PRODUCTS[id], o = CUR.names[id];
+    if (!p) return;
+    if (o.n) p.n = o.n;
+    if (o.t) p.t = o.t;
+  });
+  (CUR.extra || []).forEach(function (x) {
+    var p = { id: PRODUCTS.length, c: x.c, n: x.n, e: x.e || '', img: x.img, w: x.w, mnt: x.mnt, source: 'Taobao', demo: true };
+    PRODUCTS.push(p); KEYED[x.key] = p;
+  });
+  Object.keys(CUR.demoSales || {}).forEach(function (id) {
+    var p = PRODUCTS[id], s = CUR.demoSales[id];
+    if (!p || !(s > 0)) return;
+    p.old = p.mnt; p.sale = s; p.mnt = Math.round(p.mnt * (1 - s / 100) / 100) * 100;
+  });
+  var pick = function (ids) { return (ids || []).map(function (id) { return PRODUCTS[id]; }).filter(Boolean); };
   var byId = function (id) { return PRODUCTS[id]; };
   var catName = function (id) { var c = CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.n : ''; };
 
@@ -51,8 +70,10 @@
   function query(o) {
     o = o || {};
     var q = norm(o.q), cat = o.cat && o.cat !== 'all' ? o.cat : null;
+    var cats = o.cats && o.cats.length ? o.cats : null;
     return PRODUCTS.filter(function (p) {
       if (cat && p.c !== cat) return false;
+      if (cats && cats.indexOf(p.c) < 0) return false;
       if (!q) return true;
       return norm(p.n).indexOf(q) > -1 || norm(p.e).indexOf(q) > -1 || norm(catName(p.c)).indexOf(q) > -1;
     });
@@ -87,5 +108,5 @@
 
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US').replace(/,/g, ' ') + ' ₮'; };
 
-  g.GoStore = { CFG: CFG, cats: CATS, products: PRODUCTS, byId: byId, catName: catName, query: query, isLink: isLink, cargo: cargo, cart: Cart, saved: Saved, fmt: fmt, subscribe: function (f) { subs.push(f); } };
+  g.GoStore = { CFG: CFG, cats: CATS, products: PRODUCTS, byId: byId, pick: pick, keyed: KEYED, curation: CUR, catName: catName, query: query, isLink: isLink, cargo: cargo, cart: Cart, saved: Saved, fmt: fmt, subscribe: function (f) { subs.push(f); } };
 })(window);

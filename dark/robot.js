@@ -16,7 +16,7 @@
     var w = document.documentElement.clientWidth;
     var h = innerHeight;
     // Fly only where the content has a real outside gutter; mobile stays docked.
-    var content = document.querySelector('#grid .wrap') || document.querySelector('.hero-in');
+    var content = document.querySelector('.hero-in');
     var edge = content ? content.getBoundingClientRect().right : w;
     var gutter = w - edge;
     free = !motion.matches && w >= 1000 && gutter >= 88 && scrollY > 220;
