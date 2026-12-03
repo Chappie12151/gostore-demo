@@ -1,0 +1,11 @@
+import re,base64,os
+s=open('src.html',encoding='utf8').read()
+lg=open('/home/claude/work/site/src/logo.svg',encoding='utf8').read();lg=lg[lg.index('<svg'):];lg=re.sub(r'\s+',' ',lg).replace('#262261','#ffffff').replace('cls-','g-').replace(' id="Layer_2"','').replace(' id="Layer_1-2"','')
+s=s.replace('__LOGO__',lg)
+s=s.replace("const svg = mark.querySelector('svg').outerHTML.replace(/#262261/gi, '#ffffff');","const svg = mark.querySelector('svg').outerHTML.replace('<svg', '<svg width=\"1066\" height=\"162\"');")
+os.makedirs('dist',exist_ok=True);os.makedirs('pub',exist_ok=True)
+rel=re.sub(r'__IMG_(\w+)__',lambda m:f'img/{m.group(1)}.webp',s)
+open('dist/index.html','w',encoding='utf8').write(rel)
+os.system('rm -rf dist/img && cp -r img dist/img && rm -f dist/img/pack.webp dist/img/watch.webp')
+inl=re.sub(r'__IMG_(\w+)__',lambda m:'data:image/webp;base64,'+base64.b64encode(open(f'img/{m.group(1)}.webp','rb').read()).decode(),s)
+open('pub/index.html','w',encoding='utf8').write(inl);print(len(rel)//1024,len(inl)//1024,'KB')
