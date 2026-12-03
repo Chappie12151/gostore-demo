@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="mn" data-site="calm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOStore Намуун демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800&amp;display=swap">
+<style>
+/* Бүтэц: загвар бүр доорх хувьсагчдыг өөрийнхөөрөө тодорхойлно. */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:106.25%;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.big{font-size:125%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5;padding-bottom:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ic{width:1.35em;height:1.35em;fill:currentColor;flex:none}
+.wrap{width:min(100% - 32px,1200px);margin-inline:auto}
+h1,h2,.page-title{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--display-case);letter-spacing:var(--display-track);line-height:1.08;text-wrap:balance}
+
+.ribbon{background:var(--ribbon-bg);color:var(--ribbon-ink);font-size:.76rem;text-align:center;padding:6px 16px}
+.top{background:var(--header-bg);color:var(--header-ink);position:sticky;top:0;z-index:20;border-bottom:var(--header-line)}
+.top-row{display:flex;align-items:center;gap:14px 20px;padding-block:12px;flex-wrap:wrap}
+.logo{flex:none;width:150px}.logo svg{display:block;width:100%;height:auto}
+.search{flex:1 1 260px;display:flex;min-width:0;background:var(--field-bg);border:var(--field-line);border-radius:var(--radius-pill);overflow:hidden}
+.search input{flex:1;min-width:0;border:0;background:none;padding:12px 16px;color:var(--field-ink);outline-offset:-3px}
+.search input::placeholder{color:var(--field-ph);opacity:1}
+.search button{border:0;background:var(--brand);color:var(--on-brand);padding:0 18px;display:flex;align-items:center;gap:6px;font-weight:700}
+.nav{display:flex;gap:22px;font-weight:600;font-size:.94rem}
+.nav a{padding:8px 0;border-bottom:2px solid transparent}.nav a:hover{border-color:currentColor}
+.big-toggle{border:var(--toggle-line);background:none;border-radius:var(--radius-sm);min-width:48px;min-height:44px;font-weight:700;font-size:.8rem}
+.big-toggle b{font-size:1.25rem}.big-toggle[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.cart-link{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--radius-pill);background:var(--accent);color:var(--on-accent);font-weight:700}
+[data-count]{font-style:normal;background:var(--count-bg);color:var(--count-ink);border-radius:99px;min-width:1.5em;height:1.5em;padding:0 .35em;display:inline-grid;place-items:center;font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums}
+[data-count][hidden]{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:var(--radius-btn);font-weight:700;text-align:center}
+.btn-main{background:var(--brand);color:var(--on-brand)}
+.btn-accent{background:var(--accent);color:var(--on-accent)}
+.btn-ghost{background:none;border:1.5px solid currentColor}
+.btn-wide{width:100%}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+
+.sec{padding-block:34px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:var(--h2)}
+.sec-head a{font-weight:700;color:var(--link)}
+.hours{color:var(--muted)}
+
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-block:22px}
+.trust div{background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:16px 18px;display:grid;gap:2px}
+.trust b{font-size:1.02rem}.trust span{color:var(--muted);font-size:.88rem}
+
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:12px;display:grid;gap:10px;justify-items:center;text-align:center;font-weight:600;font-size:.92rem;min-width:0}
+.cat img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-img)}
+.cat:hover{border-color:var(--brand)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.card{background:var(--surface);border:var(--card-line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow)}
+.card-pic img{width:100%;aspect-ratio:1;object-fit:cover}
+.card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card-name{font-weight:700;line-height:1.25}
+.card-cat{color:var(--muted);font-size:.82rem}
+.card-price{font-size:1.28rem;font-weight:800;color:var(--price);font-variant-numeric:tabular-nums;margin-top:4px}
+.card-landed{font-size:.84rem;color:var(--muted)}.card-landed b{color:var(--ink);font-variant-numeric:tabular-nums}
+.btn-add{margin-top:auto;min-height:44px;background:var(--add-bg);color:var(--add-ink);border:var(--add-line)}
+.card-body .btn-add{margin-top:10px}
+
+.landed{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.landed-pic img{width:100%;border-radius:var(--radius);aspect-ratio:3/2;object-fit:cover}
+.landed-copy{display:grid;gap:16px;justify-items:start}
+.landed-copy h2{font-size:var(--h2)}.landed-copy p{color:var(--muted);max-width:48ch}
+.sum{width:100%;background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:6px 18px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border-bottom:0}.sum span{color:var(--muted)}.sum b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum-total span{color:var(--ink);font-weight:700}.sum-total b{font-size:1.3rem;color:var(--price)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps li{background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:18px;display:grid;gap:6px;align-content:start}
+.steps i{font-style:normal;font-family:var(--font-display);font-weight:var(--display-weight);font-size:2rem;line-height:1;color:var(--step-ink)}
+.steps span{color:var(--muted);font-size:.92rem}
+.branches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.branch{background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:18px;display:grid;gap:6px;align-content:start}
+.branch .ic{color:var(--brand-ink)}.branch span{color:var(--muted);font-size:.9rem}.branch em{font-style:normal;font-weight:700}
+
+.page{padding-top:24px}
+.page-title{font-size:var(--h1);margin-bottom:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.chip{flex:none;padding:10px 16px;border-radius:var(--radius-pill);background:var(--surface);border:var(--card-line);font-weight:600;font-size:.92rem;white-space:nowrap}
+.chip.on{background:var(--brand);color:var(--on-brand);border-color:transparent}
+.list-bar{display:flex;align-items:center;gap:12px;margin:14px 0 16px;color:var(--muted)}
+.list-bar span{margin-right:auto}
+select{background:var(--surface);border:var(--field-line);border-radius:var(--radius-sm);padding:10px 12px;color:var(--ink)}
+.empty{background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:40px 20px;display:grid;gap:16px;justify-items:center;text-align:center}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--link);margin-bottom:14px;min-height:44px}
+
+.pd{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:36px}
+.pd-pic{background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:18px}
+.pd-pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-img)}
+.pd-info{display:grid;gap:14px}
+.pd-info h1{font-size:var(--h1)}
+.pd-en{color:var(--muted);font-size:.9rem}
+.pd-price{font-size:2rem;font-weight:800;color:var(--price);font-variant-numeric:tabular-nums}
+.pd-price small{font-size:.86rem;font-weight:500;color:var(--muted);margin-left:8px}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.stepper{display:inline-flex;align-items:center;border:var(--field-line);border-radius:var(--radius-sm);background:var(--surface);overflow:hidden}
+.stepper button{width:46px;height:46px;border:0;background:none;font-size:1.4rem;font-weight:700}
+.stepper button:hover{background:var(--line)}
+.stepper output{min-width:2.4em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:.88rem}
+
+.cart{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.lines{display:grid;gap:12px}
+.line{background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:12px;display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center}
+.line-pic img{width:88px;height:88px;max-width:none;object-fit:cover;border-radius:var(--radius-img)}
+.line-main{display:grid;gap:6px;justify-items:start}.line-main span{color:var(--muted);font-size:.86rem}
+.line-end{display:grid;gap:8px;justify-items:end}.line-end b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.link{background:none;border:0;color:var(--link);font-weight:600;text-decoration:underline;padding:8px 0}
+.total{background:var(--surface-2);border:var(--card-line);border-radius:var(--radius);padding:20px;display:grid;gap:14px;position:sticky;top:96px}
+.total h2{font-size:1.3rem}
+
+.calc{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+.calc-form,.calc-info{background:var(--surface);border:var(--card-line);border-radius:var(--radius);padding:22px;display:grid;gap:10px}
+.calc-form label{font-weight:700}.calc-form small{font-weight:400;color:var(--muted)}
+.calc-form input,.hc-card input{width:100%;padding:13px 14px;border:var(--field-line);border-radius:var(--radius-sm);background:var(--field-bg);color:var(--field-ink);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.calc-out{margin-top:8px;padding:16px;border-radius:var(--radius-sm);background:var(--brand);color:var(--on-brand);display:grid;gap:2px}
+.calc-out b{font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.1}.calc-form .calc-out small{opacity:.9;color:inherit}
+.calc-info h2{font-size:1.3rem}.calc-info ul{display:grid;gap:10px}.calc-info li{color:var(--muted)}.calc-info li b{display:block;color:var(--ink)}
+
+.foot{background:var(--foot-bg);color:var(--foot-ink);margin-top:40px;padding-block:36px 24px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.foot-logo{width:150px;margin-bottom:10px}.foot h3{font-size:1rem;margin-bottom:8px}
+.foot p{opacity:.85;font-size:.92rem;line-height:1.7}.foot .small{font-size:.8rem;opacity:.65;max-width:34ch}
+.foot-note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:.8rem;opacity:.7}
+
+.tabbar{display:none}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:40}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;border-radius:var(--radius);background:var(--surface);color:var(--ink);padding:26px;width:min(92vw,440px)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{font-size:1.5rem;margin-bottom:10px}dialog p{color:var(--muted);margin-bottom:18px}
+
+@media(max-width:980px){
+  .nav{display:none}
+  .trust,.steps,.branches{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .landed,.pd,.cart,.calc{grid-template-columns:1fr}
+  .total{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  body{padding-bottom:76px}
+  .top-row{gap:10px 12px;padding-block:10px}
+  .logo{width:124px;margin-right:auto}
+  .search{order:5;flex-basis:100%}
+  .search button span{display:none}
+  .cart-link span{display:none}.cart-link{padding:0 14px}
+  .cats{grid-template-columns:repeat(3,1fr);gap:8px}.cat{padding:8px;font-size:.8rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card-body{padding:10px}.card-price{font-size:1.12rem}
+  .sec{padding-block:26px}
+  .line{grid-template-columns:72px minmax(0,1fr)}.line-pic img{width:72px;height:72px}
+  .line-end{grid-column:1/-1;grid-auto-flow:column;justify-content:space-between;align-items:center}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tab-bg);color:var(--tab-ink);border-top:var(--header-line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbar a{position:relative;display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:.74rem;font-weight:700;opacity:.72;border-radius:12px}
+  .tabbar a.on{opacity:1;color:var(--tab-on)}
+  .tabbar [data-count]{position:absolute;top:0;left:calc(50% + 6px)}
+  .foot{margin-bottom:0}
+}
+@media(max-width:400px){.trust,.steps,.branches,.foot-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Намуун: цөцгийн дэвсгэр, хар хөх бичиг, шүрэн товч. Зөөлөн булан, тайван зай. */
+:root{color-scheme:light;
+ --navy:#14213D;--cream:#F4EDE0;--coral:#FF6B5B;
+ --bg:var(--cream);--surface:#FFFFFF;--surface-2:#FBF6EC;--ink:var(--navy);--muted:#586279;--line:#E7DDCC;
+ --brand:var(--navy);--on-brand:var(--cream);--brand-ink:#D8483A;--accent:var(--coral);--on-accent:#2A0A06;
+ --price:#14213D;--link:#C73F31;--focus:#14213D;
+ --radius:22px;--radius-sm:14px;--radius-pill:999px;--radius-btn:999px;--radius-img:14px;--shadow:0 1px 2px rgba(20,33,61,.05),0 10px 26px -18px rgba(20,33,61,.35);--card-line:1px solid var(--line);
+ --font-display:"Rubik","Segoe UI",Roboto,Arial,sans-serif;--font-body:"Rubik","Segoe UI",Roboto,Arial,sans-serif;
+ --display-weight:400;--display-case:none;--display-track:-.02em;--h1:clamp(2rem,4.6vw,3.1rem);--h2:clamp(1.6rem,3.4vw,2.3rem);
+ --ribbon-bg:var(--navy);--ribbon-ink:var(--cream);--header-bg:rgba(244,237,224,.94);--header-ink:var(--navy);--header-line:1px solid var(--line);
+ --field-bg:#fff;--field-line:1px solid #D9CDB8;--field-ink:var(--navy);--field-ph:#6B7489;--toggle-line:1px solid #C9BCA4;
+ --count-bg:var(--navy);--count-ink:#fff;--add-bg:var(--surface-2);--add-ink:var(--navy);--add-line:1px solid var(--line);
+ --step-ink:var(--coral);--foot-bg:var(--navy);--foot-ink:var(--cream);--tab-bg:#fff;--tab-ink:var(--navy);--tab-on:#C73F31}
+.nav{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 18px;gap:18px;font-weight:500}
+.card-landed b{color:#C73F31}.sum-total b{color:#C73F31}
+.btn-add:hover{background:var(--navy);color:var(--cream)}
+.hero-calm{position:relative;color:var(--cream);overflow:hidden;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 8px),radial-gradient(46% 62% at 52% 34%,rgba(255,107,91,.9),transparent 72%),radial-gradient(38% 55% at 24% 58%,rgba(126,152,224,.55),transparent 72%),var(--navy)}
+.hc-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,360px);gap:28px;align-items:end;padding-block:clamp(40px,7vw,96px) 34px}
+.hc-copy h1{font-size:clamp(2.5rem,6.4vw,5rem);font-weight:300;line-height:1.02}
+.hc-copy p{max-width:46ch;margin-top:16px;opacity:.92}
+.hc-act{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.hc-link{font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px}
+.hc-card{background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.28);border-radius:22px;padding:20px;display:grid;gap:10px;align-self:start}
+.hc-card-top{display:flex;align-items:center;gap:8px;font-size:.86rem;opacity:.9}
+.hc-card label{font-weight:500}
+.hc-card input{background:rgba(255,255,255,.92);color:var(--navy);border:0}
+.hc-out{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;margin-top:4px}
+.hc-out b{font-size:1.9rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hc-note{font-size:.8rem;opacity:.8}
+.hc-facts{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;border-top:1px solid rgba(255,255,255,.22);padding-block:16px 22px;font-size:.82rem;opacity:.95}
+.hc-facts li{display:grid;gap:2px;color:rgba(244,237,224,.8)}.hc-facts b{color:var(--cream);font-weight:500;font-size:.92rem}
+.hc-facts li:first-child b{color:var(--coral)}
+@media(max-width:800px){.hc-in{grid-template-columns:1fr;align-items:start}.hc-facts{grid-template-columns:1fr 1fr}.hc-facts li:last-child{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+<div id="shell-top"></div>
+<main id="main"></main>
+<div id="shell-bottom"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="dlg-title">
+  <h2 id="dlg-title">Энэ бол демо загвар</h2>
+  <p>Жинхэнэ сайт дээр энэ товч QPay төлбөрийн цонхыг нээнэ. Демо хувилбарт захиалга, төлбөр хийгдэхгүй.</p>
+  <button class="btn btn-main btn-wide" type="button" data-close>Ойлголоо</button>
+</dialog>
+<script>
+window.GO_LOGO="<svg  data-name=\"Layer 2\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 532.78 80.82\"> <defs> <style> .c-1 { fill: #f16522; } .c-2 { fill: #262261; } </style> </defs> <g  data-name=\"Layer 1\"> <g> <path class=\"c-1\" d=\"M47.34.15c7.18-.57,16.11.49,22.8,3.19,1.85.75,6.05,2.42,5.65,4.85l-4.71,13.4c-1.49,2.15-2.9.63-4.67.12-13.76-4-29.65-5.41-39.2,7.4-9.9,13.27-7.34,32.75,12.61,31.27,3.1-.23,7.06-1.22,8.41-4.22.38-.84,1.86-6.2,1.77-6.83-.1-.75-.93-1.18-1.6-1.29-3.04-.5-7.54.64-10.47-.43-1.98-.72-.81-4.59-.48-6.25.28-1.43,1.85-7.91,2.52-8.67.23-.26.93-.66,1.29-.72.9-.16,2.96-.26,3.99-.31,6.83-.36,15.57-.32,22.41,0,.78.04,4.35.29,4.72.45,1.48.65.7,3.75.5,5.08-1.05,7.02-2.99,15.89-4.76,22.8-.62,2.43-1.94,7.57-3,9.64-.61,1.18-2.98,2.3-4.22,2.96-15.53,8.25-42.86,9.72-55.13-4.88-9.27-11.04-6.04-29.87.24-41.68C14.1,10.85,30.42,1.48,47.34.15Z\"/> <path class=\"c-1\" d=\"M449.29,79.02c-.01-.61-.02-1.22.04-1.83.96-10.14,4.38-21.28,5.13-31.33.27-3.67-1-7.36-5.31-7.34s-6.76,3.85-7.58,7.65c-2.07,9.55-3.08,19.97-5.04,29.69-.22,1.09-.25,2.44-1.15,3.15h-17.65c-.38-1.1-.11-2.36.04-3.55,1.06-8.37,3.52-16.78,4.76-25.09.64-4.28,1.79-11.73-4.65-11.85s-7.78,7.14-8.69,12c-1.33,7.13-1.95,14.51-3.3,21.67-.42,2.22-.71,4.92-1.79,6.82h-17.51c-1.06,0,.32-4.94.41-5.62,1.26-9.29,2.72-18.59,4.3-27.85.8-4.67.93-7.54,3.32-11.89,8.03-14.61,27.56-17.01,40.48-7.46,2.33-1.18,4.58-2.66,7.04-3.58,12.97-4.88,30.32-1.47,32.4,14.38,1.07,8.12-2.97,22.83-4.54,31.27-.57,3.05-.59,6.75-1.53,9.66-.14.43-.27.79-.64,1.08h-18.52Z\"/> <path class=\"c-2\" d=\"M329.45,56.92c-1.35.42.46,4.11,1.18,4.85,2.58,2.68,8.54,2.52,11.71,1.14,1.85-.81,3.86-2.83,5.8-3.1,4.26-.58,10.97,3.02,10.74,7.86-.48,10.32-19.11,13.72-27.09,13.04-23.42-2.02-28.36-28.29-16.66-45.3,16.77-24.39,58.85-19.06,52.07,16.76-.16.86-1.22,4.75-2.14,4.75h-35.6ZM331.74,43.71h17.51c1.16,0-.34-3.91-.66-4.51-1.93-3.65-7.2-4.07-10.64-2.49-1.85.85-5.97,4.17-6.52,6.12-.1.37-.09.77.31.88Z\"/> <path class=\"c-2\" d=\"M265.19,70.31c-14.41,16.36-47.9,14.21-50.96-10.7-2.88-23.42,18.91-44.52,42.16-37.56,21.24,6.36,21.67,33.65,8.8,48.26ZM243.11,40.34c-12.36,1.92-14.39,24.02,1.58,21.68,12.99-1.9,14.92-24.25-1.58-21.68Z\"/> <path class=\"c-1\" d=\"M526.23,79.02h-18.95l.88-8.45c1.11-7.7,3.34-16.2,3.96-23.88.39-4.84-.64-8.18-6.15-7.87-6.31.35-8.63,6.13-9.81,11.43-1.85,8.31-2.41,17.04-4.19,25.38-.25,1.15-.28,2.62-1.21,3.38h-17.37l8.89-56.41c.51-.69,1.34-.9,2.16-1,2.92-.33,10.35-.24,13.2.29,1.73.32.86,2.86,2,2.87,2.32-1.05,4.57-2.34,7.05-3.01,9.58-2.6,22.16-.11,25.4,10.47,1.48,4.84.09,9.27-.18,14.17l-5.7,32.62Z\"/> <path class=\"c-2\" d=\"M129.58,64.74c.46-.79,4.21-1.16,5.23-1.23,6.33-.39,13.61,1.17,19.81.58,3.97-.38,6.08-3.88,2.03-5.75-7.43-3.44-18.27.08-23.28-9.45-6.56-12.47,4.21-27.12,17.53-28.14,7.41-.57,16.97-.42,24.4,0,1.81.1,6.97-.71,6.74,2.12-1.06,3.13-1.3,6.48-2.14,9.66-.68,2.59-.6,3.74-3.73,4.02-6.83.6-15-1.13-21.52-.27-3.27.43-5.86,3.94-2.18,5.57,7.28,3.23,18.96.83,23.77,9.24,6.93,12.11-3.4,28.13-17.07,28.48-9.07.24-18.58-.47-27.81-.28-1.46.03-3.26.92-4.58-.27l-.15-1.28,2.94-13.01Z\"/> <path class=\"c-1\" d=\"M101.03,21.12c37.86-2.9,34.35,52.66-.66,55.31-38.49,2.92-34.39-52.63.66-55.31ZM100.45,37.47c-13.11,1.77-15.09,24.18,1.01,21.67,12.01-1.87,13.68-23.66-1.01-21.67Z\"/> <path class=\"c-2\" d=\"M218.93,21.61c.25.08.69.88.64,1.24-1.27,3.77-1.47,8.3-2.58,12.03-.95,3.21-5.73,2.06-8.4,2.22-.9.05-4.06.3-4.45.79-.21.27-.6,1.39-.71,1.79-1.13,4.06-3.43,15.84-3,19.68s4.03,4.65,7.33,4.46c1.58-.09,4.47-1.52,4.95.48-.03,4.74-1.32,9.64-2.21,14.31-1.07,1.27-10.56,1.69-12.51,1.55-23.71-1.71-17.13-24.72-14.29-40.69,1.45-8.17,2.91-16.69,4.8-24.77.33-1.39.66-4.52,2.32-4.86,2.65.15,16.9-3.39,18.23-2.47l.25,1.12-2.26,12.41c-.06.24.29.69.42.69h11.48Z\"/> <path class=\"c-2\" d=\"M270.89,79.31c-.17-.13-.32-.27-.39-.48-.31-.95.85-5.51,1.07-6.88,2.6-15.98,5.23-32.06,8.64-47.91.31-.3.67-.77,1.05-.96.65-.33,4.38-.79,5.42-.89,2.2-.22,7.54-.78,9.47-.58,1.08.11,1.6.37,1.58,1.57-.01.51-.76,2.05.14,1.88.64-.12,1.77-1.17,2.48-1.54,2.91-1.55,6.83-2.76,10.15-2.79.78,0,4.11.45,4.82.66.41.12.75.49.76.93l-4.49,16.44c-.86,1.57-4.22.51-5.97.66-13.32,1.16-13.98,25.17-16.01,35.08-.2.97-.77,4.81-1.79,4.81h-16.94Z\"/> <path class=\"c-1\" d=\"M373.45,60.45c13.66-.82,13.16,18.67.75,20.27s-14.26-19.46-.75-20.27Z\"/> </g> <path class=\"c-1\" d=\"M47.34.15c7.18-.57,16.11.49,22.8,3.19,1.85.75,6.05,2.42,5.65,4.85l-4.71,13.4c-1.49,2.15-2.9.63-4.67.12-13.76-4-29.65-5.41-39.2,7.4-9.9,13.27-7.34,32.75,12.61,31.27,3.1-.23,7.06-1.22,8.41-4.22.38-.84,1.86-6.2,1.77-6.83-.1-.75-.93-1.18-1.6-1.29-3.04-.5-7.54.64-10.47-.43-1.98-.72-.81-4.59-.48-6.25.28-1.43,1.85-7.91,2.52-8.67.23-.26.93-.66,1.29-.72.9-.16,2.96-.26,3.99-.31,6.83-.36,15.57-.32,22.41,0,.78.04,4.35.29,4.72.45,1.48.65.7,3.75.5,5.08-1.05,7.02-2.99,15.89-4.76,22.8-.62,2.43-1.94,7.57-3,9.64-.61,1.18-2.98,2.3-4.22,2.96-15.53,8.25-42.86,9.72-55.13-4.88-9.27-11.04-6.04-29.87.24-41.68C14.1,10.85,30.42,1.48,47.34.15Z\"/> <path class=\"c-1\" d=\"M101.03,21.12c37.86-2.9,34.35,52.66-.66,55.31-38.49,2.92-34.39-52.63.66-55.31ZM100.45,37.47c-13.11,1.77-15.09,24.18,1.01,21.67,12.01-1.87,13.68-23.66-1.01-21.67Z\"/> </g> </svg>";window.GO_LOGO_WHITE="<svg  data-name=\"Layer 2\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 532.78 80.82\"> <defs> <style> .w-1 { fill: #fff; } </style> </defs> <g  data-name=\"Layer 1\"> <g> <path class=\"w-1\" d=\"M47.34.15c7.18-.57,16.11.49,22.8,3.19,1.85.75,6.05,2.42,5.65,4.85l-4.71,13.4c-1.49,2.15-2.9.63-4.67.12-13.76-4-29.65-5.41-39.2,7.4-9.9,13.27-7.34,32.75,12.61,31.27,3.1-.23,7.06-1.22,8.41-4.22.38-.84,1.86-6.2,1.77-6.83-.1-.75-.93-1.18-1.6-1.29-3.04-.5-7.54.64-10.47-.43-1.98-.72-.81-4.59-.48-6.25.28-1.43,1.85-7.91,2.52-8.67.23-.26.93-.66,1.29-.72.9-.16,2.96-.26,3.99-.31,6.83-.36,15.57-.32,22.41,0,.78.04,4.35.29,4.72.45,1.48.65.7,3.75.5,5.08-1.05,7.02-2.99,15.89-4.76,22.8-.62,2.43-1.94,7.57-3,9.64-.61,1.18-2.98,2.3-4.22,2.96-15.53,8.25-42.86,9.72-55.13-4.88-9.27-11.04-6.04-29.87.24-41.68C14.1,10.85,30.42,1.48,47.34.15Z\"/> <path class=\"w-1\" d=\"M449.29,79.02c-.01-.61-.02-1.22.04-1.83.96-10.14,4.38-21.28,5.13-31.33.27-3.67-1-7.36-5.31-7.34s-6.76,3.85-7.58,7.65c-2.07,9.55-3.08,19.97-5.04,29.69-.22,1.09-.25,2.44-1.15,3.15h-17.65c-.38-1.1-.11-2.36.04-3.55,1.06-8.37,3.52-16.78,4.76-25.09.64-4.28,1.79-11.73-4.65-11.85s-7.78,7.14-8.69,12c-1.33,7.13-1.95,14.51-3.3,21.67-.42,2.22-.71,4.92-1.79,6.82h-17.51c-1.06,0,.32-4.94.41-5.62,1.26-9.29,2.72-18.59,4.3-27.85.8-4.67.93-7.54,3.32-11.89,8.03-14.61,27.56-17.01,40.48-7.46,2.33-1.18,4.58-2.66,7.04-3.58,12.97-4.88,30.32-1.47,32.4,14.38,1.07,8.12-2.97,22.83-4.54,31.27-.57,3.05-.59,6.75-1.53,9.66-.14.43-.27.79-.64,1.08h-18.52Z\"/> <path class=\"w-1\" d=\"M329.45,56.92c-1.35.42.46,4.11,1.18,4.85,2.58,2.68,8.54,2.52,11.71,1.14,1.85-.81,3.86-2.83,5.8-3.1,4.26-.58,10.97,3.02,10.74,7.86-.48,10.32-19.11,13.72-27.09,13.04-23.42-2.02-28.36-28.29-16.66-45.3,16.77-24.39,58.85-19.06,52.07,16.76-.16.86-1.22,4.75-2.14,4.75h-35.6ZM331.74,43.71h17.51c1.16,0-.34-3.91-.66-4.51-1.93-3.65-7.2-4.07-10.64-2.49-1.85.85-5.97,4.17-6.52,6.12-.1.37-.09.77.31.88Z\"/> <path class=\"w-1\" d=\"M265.19,70.31c-14.41,16.36-47.9,14.21-50.96-10.7-2.88-23.42,18.91-44.52,42.16-37.56,21.24,6.36,21.67,33.65,8.8,48.26ZM243.11,40.34c-12.36,1.92-14.39,24.02,1.58,21.68,12.99-1.9,14.92-24.25-1.58-21.68Z\"/> <path class=\"w-1\" d=\"M526.23,79.02h-18.95l.88-8.45c1.11-7.7,3.34-16.2,3.96-23.88.39-4.84-.64-8.18-6.15-7.87-6.31.35-8.63,6.13-9.81,11.43-1.85,8.31-2.41,17.04-4.19,25.38-.25,1.15-.28,2.62-1.21,3.38h-17.37l8.89-56.41c.51-.69,1.34-.9,2.16-1,2.92-.33,10.35-.24,13.2.29,1.73.32.86,2.86,2,2.87,2.32-1.05,4.57-2.34,7.05-3.01,9.58-2.6,22.16-.11,25.4,10.47,1.48,4.84.09,9.27-.18,14.17l-5.7,32.62Z\"/> <path class=\"w-1\" d=\"M129.58,64.74c.46-.79,4.21-1.16,5.23-1.23,6.33-.39,13.61,1.17,19.81.58,3.97-.38,6.08-3.88,2.03-5.75-7.43-3.44-18.27.08-23.28-9.45-6.56-12.47,4.21-27.12,17.53-28.14,7.41-.57,16.97-.42,24.4,0,1.81.1,6.97-.71,6.74,2.12-1.06,3.13-1.3,6.48-2.14,9.66-.68,2.59-.6,3.74-3.73,4.02-6.83.6-15-1.13-21.52-.27-3.27.43-5.86,3.94-2.18,5.57,7.28,3.23,18.96.83,23.77,9.24,6.93,12.11-3.4,28.13-17.07,28.48-9.07.24-18.58-.47-27.81-.28-1.46.03-3.26.92-4.58-.27l-.15-1.28,2.94-13.01Z\"/> <path class=\"w-1\" d=\"M101.03,21.12c37.86-2.9,34.35,52.66-.66,55.31-38.49,2.92-34.39-52.63.66-55.31ZM100.45,37.47c-13.11,1.77-15.09,24.18,1.01,21.67,12.01-1.87,13.68-23.66-1.01-21.67Z\"/> <path class=\"w-1\" d=\"M218.93,21.61c.25.08.69.88.64,1.24-1.27,3.77-1.47,8.3-2.58,12.03-.95,3.21-5.73,2.06-8.4,2.22-.9.05-4.06.3-4.45.79-.21.27-.6,1.39-.71,1.79-1.13,4.06-3.43,15.84-3,19.68s4.03,4.65,7.33,4.46c1.58-.09,4.47-1.52,4.95.48-.03,4.74-1.32,9.64-2.21,14.31-1.07,1.27-10.56,1.69-12.51,1.55-23.71-1.71-17.13-24.72-14.29-40.69,1.45-8.17,2.91-16.69,4.8-24.77.33-1.39.66-4.52,2.32-4.86,2.65.15,16.9-3.39,18.23-2.47l.25,1.12-2.26,12.41c-.06.24.29.69.42.69h11.48Z\"/> <path class=\"w-1\" d=\"M270.89,79.31c-.17-.13-.32-.27-.39-.48-.31-.95.85-5.51,1.07-6.88,2.6-15.98,5.23-32.06,8.64-47.91.31-.3.67-.77,1.05-.96.65-.33,4.38-.79,5.42-.89,2.2-.22,7.54-.78,9.47-.58,1.08.11,1.6.37,1.58,1.57-.01.51-.76,2.05.14,1.88.64-.12,1.77-1.17,2.48-1.54,2.91-1.55,6.83-2.76,10.15-2.79.78,0,4.11.45,4.82.66.41.12.75.49.76.93l-4.49,16.44c-.86,1.57-4.22.51-5.97.66-13.32,1.16-13.98,25.17-16.01,35.08-.2.97-.77,4.81-1.79,4.81h-16.94Z\"/> <path class=\"w-1\" d=\"M373.45,60.45c13.66-.82,13.16,18.67.75,20.27s-14.26-19.46-.75-20.27Z\"/> </g> <path class=\"w-1\" d=\"M47.34.15c7.18-.57,16.11.49,22.8,3.19,1.85.75,6.05,2.42,5.65,4.85l-4.71,13.4c-1.49,2.15-2.9.63-4.67.12-13.76-4-29.65-5.41-39.2,7.4-9.9,13.27-7.34,32.75,12.61,31.27,3.1-.23,7.06-1.22,8.41-4.22.38-.84,1.86-6.2,1.77-6.83-.1-.75-.93-1.18-1.6-1.29-3.04-.5-7.54.64-10.47-.43-1.98-.72-.81-4.59-.48-6.25.28-1.43,1.85-7.91,2.52-8.67.23-.26.93-.66,1.29-.72.9-.16,2.96-.26,3.99-.31,6.83-.36,15.57-.32,22.41,0,.78.04,4.35.29,4.72.45,1.48.65.7,3.75.5,5.08-1.05,7.02-2.99,15.89-4.76,22.8-.62,2.43-1.94,7.57-3,9.64-.61,1.18-2.98,2.3-4.22,2.96-15.53,8.25-42.86,9.72-55.13-4.88-9.27-11.04-6.04-29.87.24-41.68C14.1,10.85,30.42,1.48,47.34.15Z\"/> <path class=\"w-1\" d=\"M101.03,21.12c37.86-2.9,34.35,52.66-.66,55.31-38.49,2.92-34.39-52.63.66-55.31ZM100.45,37.47c-13.11,1.77-15.09,24.18,1.01,21.67,12.01-1.87,13.68-23.66-1.01-21.67Z\"/> </g> </svg>";window.GO_DATA={"cats":[{"id":"home","n":"Гэр ахуй","img":"cc20546a28039ba8.webp"},{"id":"tech","n":"Электроник","img":"e3dd94ec512a7d81.webp"},{"id":"bags","n":"Цүнх, үүргэвч","img":"5fd6c019fda4a47b.webp"},{"id":"shoes","n":"Эрэгтэй гутал","img":"92d34e12daf40f1a.webp"},{"id":"accessories","n":"Гоёл, аксессуар","img":"3d0eb27ed130515d.webp"},{"id":"beauty","n":"Гоо сайхан","img":"5d4a150f0771b613.webp"},{"id":"lighting","n":"Гэрэлтүүлэг","img":"cd715598e0b6aeee.webp"},{"id":"men","n":"Эрэгтэй хувцас","img":"db504eb7e6a2fa1d.webp"},{"id":"women","n":"Эмэгтэй хувцас","img":"3a897df3eadcd21a.webp"},{"id":"kids","n":"Хүүхдийн хувцас","img":"a86f4ba8d5d71800.webp"},{"id":"women-shoes","n":"Эмэгтэй гутал","img":"d00102d32716b24a.webp"},{"id":"kitchen","n":"Гал тогооны хэрэгсэл","img":"e576e810f133efde.webp"},{"id":"appliances","n":"Цахилгаан хэрэгсэл","img":"f3c1f2c294b6f32c.webp"},{"id":"furniture","n":"Тавилга","img":"ad5a108ed589b9f1.webp"},{"id":"decor","n":"Гэрийн чимэглэл","img":"af2333b80c4be108.webp"},{"id":"baby","n":"Ээж, нярай","img":"d08091e46a409175.webp"},{"id":"toys","n":"Тоглоом","img":"a536c5a021c0f08b.webp"},{"id":"sports","n":"Спорт, фитнес","img":"d781e375c68162fc.webp"},{"id":"outdoor","n":"Аялал, амралт","img":"bdce685db75033bf.webp"},{"id":"auto","n":"Авто хэрэгсэл","img":"4a821589ddfe57e9.webp"},{"id":"tools","n":"Багаж, засвар","img":"27134cb23a21c662.webp"},{"id":"building","n":"Барилгын материал","img":"2c2664025e0ce286.webp"},{"id":"garden","n":"Цэцэрлэг, ургамал","img":"036cb2662e418fe7.webp"},{"id":"pets","n":"Амьтны хэрэгсэл","img":"ad76cefee9768963.webp"},{"id":"office","n":"Бичиг хэрэг, оффис","img":"c386aaba373548c7.webp"},{"id":"health","n":"Эрүүл мэнд, арчилгаа","img":"5d4a150f0771b613.webp"}],"products":[{"c":"home","n":"Хадгалах хайрцаг","e":"Cabinet Storage Box Desktop Organizer for Miscellaneous Items and","img":"54d5fb4f77abd642.webp","y":29,"w":0.8},{"c":"home","n":"Цэвэрлэгээ","e":"Oil Stain Remover for Kitchen Range Hoods, Powerful Cleaning","img":"b7350bcb9d5d451e.webp","y":39,"w":0.7},{"c":"home","n":"Угаалгын хэрэгсэл","e":"Youqin Multi-Clip Baby Clothes Hanger, Special for Newborns, Socks,","img":"38396b9c0b9e4add.webp","y":99,"w":0.6},{"c":"home","n":"Орны хэрэглэл","e":"Pure Cotton Four-Piece Set, All-Cotton Bedding, 2026 New Pastoral","img":"05d61fa041f0096f.webp","y":59,"w":0.5},{"c":"home","n":"Алчуур","e":"Lazy Rag Disposable Kitchen Dishwashing Towel, Dual-Use for Dry","img":"95d7a2be3a03789a.webp","y":39,"w":0.7},{"c":"home","n":"Хөшиг","e":"Class a Maternal and Infant-Grade Full Blackout Curtains, Thickened","img":"1b15e74b18c94a6a.webp","y":119,"w":1.2},{"c":"home","n":"Хивс","e":"Carpet for Living Room 2026 New Model, Washable and","img":"23bec1474e58a4d9.webp","y":59,"w":1.5},{"c":"home","n":"Угаалгын өрөө","e":"No-Drill Adjustable Shower Head Holder Bathroom Shower Fixture Wall","img":"f70f06af5cbba1d5.webp","y":89,"w":0.4},{"c":"tech","n":"Чихэвч","e":"【Honkai: Star Rail】Spark True Wireless Bluetooth Headphones Gift Box","img":"e3dd94ec512a7d81.webp","y":49,"w":0.1},{"c":"tech","n":"Утасны дагалдах","e":"Magnetic Sticker Ring for Mobile Phones, Magsafe Magnetic Sheet,","img":"407044fa25a5d899.webp","y":59,"w":0.4},{"c":"tech","n":"Компьютерын дагалдах","e":"2025 New Small Mouse Pad with Landscape Anime Design","img":"b6f08400403040fe.webp","y":49,"w":0.4},{"c":"tech","n":"Цэнэглэгч","e":"Suitable for iPhone 16 Data Cable 15Promax Genuine 14","img":"3bfa6b917d9d2690.webp","y":49,"w":0.1},{"c":"tech","n":"Хулгана","e":"Inphic Pw1 Wired Mouse Silent Gaming E-Sports Mechanical Office","img":"36f9e69e258439d4.webp","y":309,"w":0.4},{"c":"tech","n":"Ухаалаг цаг","e":"Xiaomi Mi Band 10Pro Large-Screen Blood Oxygen and Heart","img":"3d0eb27ed130515d.webp","y":99,"w":0.8},{"c":"bags","n":"Үүргэвч","e":"Mankok Backpack for Women 2026 New Model Large Capacity","img":"5fd6c019fda4a47b.webp","y":119,"w":0.3},{"c":"bags","n":"Эмэгтэй цүнх","e":"Ctlnokegin Black Chic Lazy Style Pleated Cloud Bag 2026","img":"afa20cd15de8b811.webp","y":129,"w":0.7},{"c":"bags","n":"Аяллын цүнх","e":"Travel Bag, Men's Handbag, Men's Business Trip Luggage Bag,","img":"c58be6ab023169f2.webp","y":159,"w":0.8},{"c":"bags","n":"Түрийвч","e":"Playboy Genuine Leather Men's Wallet Short Wallet Money Clip","img":"d4f2007b48fad251.webp","y":99,"w":0.7},{"c":"bags","n":"Зөөврийн компьютерын цүнх","e":"Joluxe High-End Business Laptop Bag Suitable for Apple Notebook","img":"978abe10bb93cada.webp","y":209,"w":0.3},{"c":"shoes","n":"Пүүз","e":"Nike Nike Sneakers Men's 2026 Autum New Official Authentic","img":"e6ed7b2b548274e8.webp","y":279,"w":1.1},{"c":"shoes","n":"Өдөр тутмын гутал","e":"Nike Official Authentic Running Shoes Men's Shoes 2026 Autumn","img":"89a1bd1654ba1697.webp","y":89,"w":0.6},{"c":"shoes","n":"Спорт гутал","e":"Nike Official official store Genuine Men's Shoes 2026 Autumn","img":"92d34e12daf40f1a.webp","y":199,"w":0.7},{"c":"shoes","n":"Арьсан гутал","e":"Wool and Leather High Boots, Warm and Cold-Resistant, Thickened","img":"2efad47e8aa7fed6.webp","y":89,"w":0.7},{"c":"shoes","n":"Өвлийн гутал","e":"Pull-Back Martin Boots for Men 2026 New Winter Outdoor","img":"99fb5c7e8b8d7f3f.webp","y":119,"w":1.0},{"c":"shoes","n":"Углааш","e":"Men's Cotton Slippers 2026 New Winter Casual Non-Slip Leather","img":"700c5ff7ddb9b418.webp","y":139,"w":0.8},{"c":"accessories","n":"Цаг","e":"Xiaomi Mi Band 10Pro Large-Screen Blood Oxygen and Heart","img":"3d0eb27ed130515d.webp","y":39,"w":0.3},{"c":"accessories","n":"Нүдний шил","e":"Sunglasses for Women, High-End Fashion Square Frame Sunglasses, Popular","img":"498c87ca6fe158e6.webp","y":89,"w":0.1},{"c":"accessories","n":"Малгай","e":"Hat Men's Winter Peaked Cap Cycling Fishing Hat Sun","img":"7d6eee4bedf251d3.webp","y":59,"w":0.1},{"c":"accessories","n":"Бүс","e":"Playboy Automatic Buckle Men's Belt Business Fashion Trendy Casual","img":"68ad13cb4aa01b1e.webp","y":99,"w":0.1},{"c":"accessories","n":"Ороолт","e":"Top-Quality British 100% Wool Plaid Scarf for Women, Winter","img":"ea0ff53833ced36d.webp","y":39,"w":0.1},{"c":"beauty","n":"Арьс арчилгаа","e":"[Double 11 Rush Sale] Dabao Sod Honey Moisturizing Cream","img":"5d4a150f0771b613.webp","y":129,"w":0.1},{"c":"beauty","n":"Гоо сайхны хэрэгсэл","e":"Closed Comedone Extractor Blackhead Needle Set, Special Cleaning Tool","img":"a23a491b6cdd07e5.webp","y":29,"w":0.5},{"c":"beauty","n":"Үсний хэрэгсэл","e":"French-Style Scrunchies for Women, Autumn and Winter Hair Ties,","img":"d0e6e240b817f39d.webp","y":19,"w":0.1},{"c":"beauty","n":"Нарны тос","e":"Sunscreen 50+ Uv Protection Body Whitening Lotion Military Training","img":"caf62e4b7a60c19c.webp","y":119,"w":0.2},{"c":"beauty","n":"Хумсны хэрэгсэл","e":"Nail Care Tool Set for Removing Cuticles, Nail File,","img":"e5772fa2ed4fb8e5.webp","y":30,"w":0.2},{"c":"beauty","n":"Үнэртэн","e":"Adidas Adidas Deodorant Roll-On Liquid for Men, Antiperspirant Roll-On","img":"16e1671696c191e6.webp","y":59,"w":0.3},{"c":"lighting","n":"Ширээний гэрэл","e":"Small Desk Lamp for Eye Protection, Dedicated for Studying,","img":"c1d9ab3849735ddc.webp","y":89,"w":3.9},{"c":"lighting","n":"Таазны гэрэл","e":"Led Living Room Ceiling Light Ultra-Thin Led Modern Simple","img":"56302c9eaf1cca2a.webp","y":249,"w":4.0},{"c":"lighting","n":"LED гэрэл","e":"Led Strip-Shaped Office Classroom Lights, Shop, Supermarket, Square, Barbershop,","img":"10069fb91ed2e940.webp","y":399,"w":1.4},{"c":"lighting","n":"Шөнийн гэрэл","e":"Night Light for Bedroom Bedside, Special for Postpartum Care,","img":"76b76c4e2eccc70b.webp","y":189,"w":0.4},{"c":"lighting","n":"Ханын гэрэл","e":"Outdoor Waterproof Wall Lamp, Modern and Simple, Wall-Washing Light","img":"279983e8e9a55115.webp","y":129,"w":3.3},{"c":"lighting","n":"Гадна гэрэл","e":"Wall Lamp Bedroom New Wall Lamp Living Room Balcony","img":"160369390eaad144.webp","y":39,"w":1.9},{"c":"men","n":"Футболк","e":"Nike Fitness Sports Suit Men's Official Authentic 2026 Autum","img":"db504eb7e6a2fa1d.webp","y":109,"w":0.6},{"c":"men","n":"Цамц","e":"Nike Fitness Sports Suit Men's Official Authentic 2026 Autum","img":"db504eb7e6a2fa1d.webp","y":109,"w":0.6},{"c":"men","n":"Жинс","e":"[Ao Ruipeng Endorsement] Geniolamode Leather Jacket and Jeans Set","img":"41121adc42c11a5f.webp","y":269,"w":0.4},{"c":"men","n":"Өмд","e":"Nike Fitness Sports Suit Men's Official Authentic 2026 Autum","img":"db504eb7e6a2fa1d.webp","y":109,"w":0.6},{"c":"men","n":"Ноосон цамц","e":"Men's Sweater Autumn and Winter New Style Fleece-Lined Half","img":"84c635faf5f9de46.webp","y":149,"w":1.0},{"c":"men","n":"Хүрэм","e":"[Ao Ruipeng Endorsement] Geniolamode Leather Jacket and Jeans Set","img":"41121adc42c11a5f.webp","y":269,"w":0.4},{"c":"men","n":"Пальто","e":"Spring and Autumn Men's Jackets Trendy Korean Style Workwear","img":"09cf8f74e630bfb9.webp","y":49,"w":0.3},{"c":"men","n":"Спорт хослол","e":"Woodpecker Sportswear Set for Men, Autumn 2026 New Style,","img":"0070072377d2bd95.webp","y":169,"w":0.3},{"c":"men","n":"Шорт","e":"Ice Silk Casual Shorts, Thin Men's Summer Loose Quick-Drying","img":"e9bc5f731e62fd0f.webp","y":59,"w":0.9},{"c":"men","n":"Дотуур хувцас","e":"Yalu Men's Underwear, Men's Pure Cotton Boxer Briefs, Men's","img":"06b6e0f50529f704.webp","y":239,"w":0.5},{"c":"women","n":"Даашинз","e":"Clearance Sale~ Popular High-End Plus-Size Korean Style Clothing, Loose","img":"3a897df3eadcd21a.webp","y":149,"w":0.8},{"c":"women","n":"Цамц","e":"2026 Autumn Artistic Fresh Style Wooden Button Commuter Pure","img":"b67d666171933ac2.webp","y":69,"w":0.2},{"c":"women","n":"Футболк","e":"Clearance Sale Discount Short-Sleeve T-Shirt for Women, Fashionable, Trendy,","img":"50254cd6d0880f09.webp","y":39,"w":0.9},{"c":"women","n":"Жинс","e":"Early Autumn Korean Style Super Stylish Casual Outfit for","img":"c346ff782b803918.webp","y":259,"w":0.3},{"c":"women","n":"Өмд","e":"Nike Nike Autumn and Spring Warm Women's Pants, Cuffed","img":"0f86c37793a8f248.webp","y":239,"w":0.3},{"c":"women","n":"Юбка","e":"Puma One-Piece Swimsuit for Women, High-End 2026 New Model,","img":"157d63dd4a9c576b.webp","y":129,"w":0.2},{"c":"women","n":"Ноосон цамц","e":"Half-Turtleneck Integrated Fleece Base Layer for Women, New Autumn","img":"f551635ebff22550.webp","y":189,"w":0.3},{"c":"women","n":"Хүрэм","e":"Nike Women's Jacket Spring, Autumn and Winter Hooded Knit","img":"3d3b0b5c0f13ff5f.webp","y":279,"w":0.2},{"c":"women","n":"Пальто","e":"Woodpecker Hooded Sweatshirt for Women, Casual, Stylish, High-End Women's","img":"d045ae277d434311.webp","y":79,"w":0.7},{"c":"women","n":"Дотуур хувцас","e":"Urban Beauty Underwear Women's Breast Shaping Anti-Side Spillage Push-Up","img":"f692249eace8165d.webp","y":39,"w":0.5},{"c":"kids","n":"Охидын хувцас","e":"Puma Children's Clothing New Stylish Warm Sports Jacket Versatile","img":"5e5570c76415f924.webp","y":28,"w":0.3},{"c":"kids","n":"Хөвгүүдийн хувцас","e":"Puma Children's Clothing New Stylish Warm Sports Jacket Versatile","img":"5e5570c76415f924.webp","y":28,"w":0.3},{"c":"kids","n":"Футболк","e":"Miniso Boys' Long-Sleeve T-Shirt, Spring and Autumn Style, Pure","img":"489320a860fef18b.webp","y":149,"w":0.4},{"c":"kids","n":"Өмд","e":"Boys' Spring Pants, New Spring and Autumn Children's Sports","img":"4de0ee14ad3d23cd.webp","y":69,"w":0.3},{"c":"kids","n":"Хүрэм","e":"[Channel] Puma Children's Clothing 2026 New Lightweight Warm Sports","img":"a86f4ba8d5d71800.webp","y":26,"w":0.4},{"c":"kids","n":"Унтлагын хувцас","e":"2026 New Children's Pajamas for Boys, Spring and Autumn","img":"4f73e2fbbe748678.webp","y":30,"w":0.2},{"c":"kids","n":"Нярайн хувцас","e":"Disney Baby Clothes Gift Box, Newborn Baby Gift, High-End","img":"39752766b9dfba5f.webp","y":30,"w":0.2},{"c":"kids","n":"Хүүхдийн малгай","e":"Kk Tree Baby Hat for Boys and Girls, Infant","img":"8f9189030fb8e629.webp","y":69,"w":0.5},{"c":"women-shoes","n":"Пүүз","e":"Inter丨Nike Official Genuine Court Big Kids' Sneakers, Autumn New","img":"d00102d32716b24a.webp","y":119,"w":0.5},{"c":"women-shoes","n":"Өсгийтэй гутал","e":"Air Cotton~ Stunning and Comfortable Crystal High Heels That","img":"704aa6f4a574f6d2.webp","y":79,"w":0.5},{"c":"women-shoes","n":"Түрийтэй гутал","e":"Winter Cotton Shoes for Men, Fleece-Lined, Waterproof, Non-Slip, Lightweight,","img":"fa28f318f99a5273.webp","y":69,"w":0.6},{"c":"women-shoes","n":"Балеткан гутал","e":"Women's Sneakers ins Versatile Spring and Autumn Flat Casual","img":"a217a669b98ffbab.webp","y":129,"w":0.8},{"c":"women-shoes","n":"Сандаал","e":"Lidani Slippers for Women 2026 New Model Indoor Home","img":"8c4d0e49ff8bdf20.webp","y":119,"w":0.5},{"c":"women-shoes","n":"Гэрийн углааш","e":"Lidani Men's Cotton Slippers Winter Indoor Warm Waterproof Large","img":"4269ee159690169f.webp","y":289,"w":0.7},{"c":"kitchen","n":"Сав суулга","e":"Midea Induction Cooker for Home Use, Special for Hot","img":"c38bc19db306a7b5.webp","y":49,"w":0.4},{"c":"kitchen","n":"Хоолны сав","e":"Kitchen Refrigerator Rectangular Fresh-Keeping Box Microwave Heat-Resistant Plastic Lunch","img":"a87f77dbd5db3c16.webp","y":139,"w":0.4},{"c":"kitchen","n":"Халбага сэрээ","e":"316 Stainless Steel Fork and Spoon Combo, Two-In-One Salad","img":"e576e810f133efde.webp","y":49,"w":0.8},{"c":"kitchen","n":"Усны сав","e":"Extra-Large Capacity Water Bottle for Women 2025 New Model","img":"be4ae3d91e0aff04.webp","y":119,"w":1.7},{"c":"kitchen","n":"Жигнэх хэрэгсэл","e":"Baking Tool Set, Cake Mold, Oven Utensils, Baking Materials,","img":"2d638a4932909e09.webp","y":109,"w":2.3},{"c":"appliances","n":"Ус буцалгагч","e":"Midea Electric Kettle 316L Stainless Steel Integrated Automatic Kettle","img":"f3c1f2c294b6f32c.webp","y":119,"w":5.3},{"c":"appliances","n":"Будаа агшаагч","e":"Xiaomi Rice Cooker N1 Household 3L/4L Rice Cooker for","img":"ef0e9a1a7a046932.webp","y":119,"w":1.0},{"c":"appliances","n":"Агаар шарагч","e":"Midea Electric Oven, Large Capacity, Multifunctional Household Oven, Air","img":"fc017b7a84338098.webp","y":749,"w":2.1},{"c":"appliances","n":"Блендер","e":"Supor Electric Meat Grinder for Home Use, Small Multifunctional","img":"1926b56e60c92fb8.webp","y":339,"w":3.7},{"c":"appliances","n":"Кофе чанагч","e":"[Gift] Xueliang Ac-517E Coffee Machine, Italian-Style Fully Semi-Automatic Small","img":"06ef98fe6e5d82b7.webp","y":329,"w":0.8},{"c":"appliances","n":"Тоос сорогч","e":"Car Vacuum Cleaner Car Wireless Charging Car Home Large","img":"01559bb3ebc7194a.webp","y":529,"w":1.1},{"c":"appliances","n":"Үс хатаагч","e":"Hair Dryer for Home Use, Negative Ion Hair Care,","img":"66f73ea02d9cb20a.webp","y":399,"w":1.9},{"c":"furniture","n":"Сандал","e":"Bow-Shaped Dual-Purpose Computer Chair for Home Use, Comfortable for","img":"ad5a108ed589b9f1.webp","y":199,"w":13.1},{"c":"furniture","n":"Буйдан","e":"Ddc Cream Chenille Puff Fabric Sofa 2026 New Model","img":"fd78428a07f47108.webp","y":129,"w":19.5},{"c":"furniture","n":"Ор","e":"Baby Crib, Movable Cradle Bed, Portable Two-In-One Foldable Multi-Functional","img":"273c12e8bbcf70a4.webp","y":639,"w":5.9},{"c":"furniture","n":"Тавиур","e":"Bathroom Corner Shelf Wall-Mounted Toilet Washroom Sink Wall Storage","img":"7f6117a32f3a4ea5.webp","y":919,"w":4.3},{"c":"furniture","n":"Шүүгээ","e":"Japanese Wardrobe Storage Box Organizer Drawer-Type Home Essential Clothing","img":"46ed69b4c38770ac.webp","y":559,"w":6.0},{"c":"furniture","n":"Гутлын шүүгээ","e":"Steel Shoe Cabinet for Home Use, Floor-Standing, Multi-Layer, Dust-Proof","img":"ad2500c28c94ceaa.webp","y":1639,"w":6.6},{"c":"furniture","n":"Эвхдэг тавилга","e":"Folding Dining Table and Chair Set with Integrated Side","img":"3e0a07883d673e46.webp","y":149,"w":5.0},{"c":"decor","n":"Ваар","e":"Extra-Large Lucky Bamboo Glass Vase Hydroponic Dragon Bamboo Living","img":"af2333b80c4be108.webp","y":159,"w":1.5},{"c":"decor","n":"Толь","e":"Desktop Small Mirror for Women, Portable Makeup Mirror, Foldable","img":"a6daffeb0fe72f77.webp","y":69,"w":1.3},{"c":"decor","n":"Ханын цаг","e":"Polaris Clock Wall Clock for Living Room, Fashionable and","img":"cf5934413ba72443.webp","y":59,"w":0.6},{"c":"decor","n":"Дэр","e":"Star Man Car Seat Cushion Breathable Linen Seat Pad","img":"4a821589ddfe57e9.webp","y":179,"w":0.2},{"c":"decor","n":"Хиймэл цэцэг","e":"Peony Artificial Flowers Silk Flowers Indoor Fake Flowers Dried","img":"c0acd60658ef70ce.webp","y":15,"w":0.2},{"c":"decor","n":"Лаа","e":"Candles in Red and White for Home Use, Smokeless","img":"47c456dabd6e567e.webp","y":109,"w":0.7},{"c":"decor","n":"Баярын чимэглэл","e":"Colorful Long Strip Fireworks Balloon Decorations Dopamine Birthday School","img":"f52645f2a7164dc3.webp","y":129,"w":0.4},{"c":"baby","n":"Хүүхдийн тэрэг","e":"Baby Stroller That Can Sit and Lie Down, High-View,","img":"d08091e46a409175.webp","y":49,"w":4.9},{"c":"baby","n":"Угж","e":"Hegen Baby Newborn Bottle Gift Box Multi-Functional Anti-Flatulence and","img":"7df8eb271a02b99e.webp","y":79,"w":0.4},{"c":"baby","n":"Живх","e":"Gauze Diapers, Pure Cotton, Breathable for Newborn Babies, Special","img":"b52690bf32905d78.webp","y":59,"w":0.2},{"c":"baby","n":"Хооллох хэрэгсэл","e":"Hegen Ppsu Anti-Colic Baby Bottle for Newborns 0-6 Months,","img":"494c24a70dd53cc9.webp","y":79,"w":3.8},{"c":"baby","n":"Хүүхдийн ор","e":"Faroro Baby Crib Solid Wood Baby Bed Multi-Functional Splicing","img":"d816e5b00b8106ba.webp","y":69,"w":1.3},{"c":"baby","n":"Усанд оруулах","e":"Baby Bath Seat, Baby Learning to Sit Chair, Newborn","img":"ad8a94ebdcbeb315.webp","y":20,"w":3.6},{"c":"baby","n":"Жирэмсний хувцас","e":"October Crystal Maternity Leggings for Petite Women, Comfortable and","img":"69de85cecc47ab8c.webp","y":99,"w":1.5},{"c":"baby","n":"Хүүхдийн хамгаалалт","e":"Baby Nasal Aspirator, Baby Snot Cleaner, Special Nasal Congestion","img":"820d75629fea40ad.webp","y":139,"w":0.3},{"c":"toys","n":"Эвлүүлдэг тоглоом","e":"Suitable for Lego Building Blocks Military Base Swat Special","img":"a78813b1aabaa27a.webp","y":21,"w":0.5},{"c":"toys","n":"Зөөлөн тоглоом","e":"[in Stock] Miniso Little Pig Plush Pillow Stuffed Toy","img":"a536c5a021c0f08b.webp","y":109,"w":0.2},{"c":"toys","n":"Хүүхэлдэй","e":"Miniso Famous Brand Lying Dog Plush Doll Toy Cute","img":"cc928cb95a6f6250.webp","y":79,"w":0.4},{"c":"toys","n":"Ширээний тоглоом","e":"Board Game Large Deluxe Edition World Tour Monopoly World","img":"0d7cca92cfdbf446.webp","y":249,"w":0.6},{"c":"toys","n":"Сургалтын тоглоом","e":"Rotating Top Children's Toy Flower Quicksand Finger Fingertip Stress","img":"623dd4f811b05e00.webp","y":109,"w":1.2},{"c":"toys","n":"Зураг зурах","e":"Engineering Drawing Tool Set, University Engineering Drawing, Practical Drawing","img":"479051b486ad12c7.webp","y":15,"w":0.4},{"c":"toys","n":"Гадна тоглоом","e":"Fitness t Outdoor Sports and Leisure Toys, Jump Rope,","img":"97e53d1631b9bb74.webp","y":139,"w":1.1},{"c":"sports","n":"Иог","e":"Men's Yoga Mat, Thickened, Lengthened and Widened, Non-Slip Floor","img":"d781e375c68162fc.webp","y":59,"w":3.3},{"c":"sports","n":"Фитнес","e":"Children's Pen-Shaped Skipping Rope, Student Exam Beginner's Skipping Rope,","img":"3d8476ba52f132fb.webp","y":149,"w":0.2},{"c":"sports","n":"Гүйлт","e":"Elastic Band Fitness Men's Resistance Band Strength Training Pull","img":"412a87916968162f.webp","y":69,"w":0.7},{"c":"sports","n":"Бөмбөг","e":"Pickleball Competition Sports Professional Training Ball with Holes 40","img":"ba607ebfc414a037.webp","y":109,"w":0.3},{"c":"sports","n":"Усан сэлэлт","e":"Puma Swimming Bag for Men and Women, Dry and","img":"c3afc5e92c1f757d.webp","y":339,"w":4.4},{"c":"sports","n":"Дугуйн хэрэгсэл","e":"Bicycle Night Lighting, Mountain Road Bike, Bicycle Headlight, Strong","img":"e8d9591423649e6e.webp","y":239,"w":3.9},{"c":"sports","n":"Спорт цүнх","e":"Expandable Travel Bag for Women, Large Capacity Short-Distance Travel","img":"c59a1a1de939692a.webp","y":129,"w":0.2},{"c":"sports","n":"Хамгаалалт","e":"Hidden Inner Visor Helmet for Electric Scooters, Suitable for","img":"95d1d8f5564da7af.webp","y":49,"w":2.1},{"c":"outdoor","n":"Майхан","e":"Explorer Tent Outdoor Portable Folding Camping Overnight Rainproof Thickened","img":"bdce685db75033bf.webp","y":279,"w":1.8},{"c":"outdoor","n":"Аяны хөнжил","e":"Explorer Sleeping Bag for Adults, Suitable for All Seasons,","img":"b3e842dc71e06f92.webp","y":69,"w":2.0},{"c":"outdoor","n":"Эвхдэг сандал","e":"Urbanwave Moon Chair Outdoor Folding Chair Camping Chair Portable","img":"3da77c4fa69297a2.webp","y":189,"w":1.3},{"c":"outdoor","n":"Аяны сав","e":"Primitive Camping Cookware Outdoor Pot Kettle Frying Pan Equipment","img":"f1ace6a95b37f828.webp","y":49,"w":5.9},{"c":"outdoor","n":"Гар чийдэн","e":"Flashlight with Strong Light, Rechargeable, Outdoor, Ultra-Bright, Long-Range, Small,","img":"610476dc3561c095.webp","y":299,"w":0.6},{"c":"outdoor","n":"Уулын хэрэгсэл","e":"Disposable Raincoat for Adults, Long Style, Full-Body Protection Against","img":"e526a6d855373941.webp","y":59,"w":0.6},{"c":"outdoor","n":"Аяллын дагалдах","e":"Luggage Trolley Handle Replacement Parts, Suitcase Handle Repair","img":"6943f19e76a8274d.webp","y":39,"w":2.7},{"c":"auto","n":"Утас тогтоогч","e":"Magnetic Sheet Car Phone Navigation Holder Suction Cup Adsorption","img":"a81dc918b40e1a1b.webp","y":179,"w":1.6},{"c":"auto","n":"Суудлын бүрээс","e":"Car Seat Cover, All-Inclusive Car Seat Cushion Cover, Universal","img":"cc9b6370e6527e75.webp","y":22,"w":2.5},{"c":"auto","n":"Камер","e":"360 Driving Recorder 2026 New Model, Wire-Free Installation, High-Definition","img":"c300a1be4badb475.webp","y":99,"w":1.1},{"c":"auto","n":"Цэвэрлэгээ","e":"Multifunctional Cleaning Gel for Car Interior, Car Cleaning Tool,","img":"1873a1e880cdc397.webp","y":79,"w":0.2},{"c":"auto","n":"Шалавч","e":"Car Floor Mats, Specifically for the Driver's Seat, Fully","img":"ac2272c47a29ed29.webp","y":19,"w":0.3},{"c":"auto","n":"Цэнэглэгч","e":"Suitable for iPhone 16 Data Cable 15Promax Genuine 14","img":"3bfa6b917d9d2690.webp","y":49,"w":0.3},{"c":"auto","n":"Багаж","e":"Green Forest Auto Repair Tool Set Socket Wrench Ratchet","img":"27134cb23a21c662.webp","y":26,"w":1.1},{"c":"auto","n":"Мото хэрэгсэл","e":"Alloy Material Motorcycle Footrest Pad, Universal Support Pad for","img":"0543f27c4096c448.webp","y":24,"w":2.3},{"c":"tools","n":"Гар багаж","e":"Green Forest Auto Repair Tool Set Socket Wrench Ratchet","img":"27134cb23a21c662.webp","y":28,"w":2.1},{"c":"tools","n":"Цахилгаан багаж","e":"Tool Box, Household Tool Set, Multi-Functional Hardware and Electrical","img":"b0a6bb9a653757fa.webp","y":25,"w":0.6},{"c":"tools","n":"Хэмжих хэрэгсэл","e":"Superior Tape Measure 5m Household Measuring Tape Steel Tape","img":"8e3353bda4a62bdc.webp","y":199,"w":5.1},{"c":"tools","n":"Бэхэлгээ","e":"Stainless Steel Hinge Repair Plate Hinge Repair Fixing Plate","img":"c1d435aa5bd2b6d6.webp","y":79,"w":0.5},{"c":"tools","n":"Будах хэрэгсэл","e":"Engineering Drawing and Drafting Tool Set for College Students,","img":"112f60218353cb40.webp","y":179,"w":0.5},{"c":"tools","n":"Сантехник","e":"Multifunctional Sink Wrench, Special Plumbing Tool for Bathroom Washbasin","img":"65dd215869c6d79b.webp","y":249,"w":1.3},{"c":"tools","n":"Цахилгааны хэрэгсэл","e":"Tool Box, Household Tool Set, Multi-Functional Hardware and Electrical","img":"b0a6bb9a653757fa.webp","y":25,"w":0.6},{"c":"tools","n":"Хамгаалах хэрэгсэл","e":"Wholesale Gloves for Labor Protection, Wear-Resistant, Non-Slip, Extra Large","img":"dbbbdeffac0bee26.webp","y":20,"w":3.5},{"c":"building","n":"Плита","e":"Ceramic Tiles, Gold Velvet Soft Light Tiles, Guangdong Foshan","img":"1ff0d8def2104c74.webp","y":279,"w":1.2},{"c":"building","n":"Ханын хавтан","e":"Aluminum Plastic Panel Self-Adhesive Wall Stickers Waterproof and Moisture-Proof","img":"a3743bfe4146e1d7.webp","y":20,"w":2.8},{"c":"building","n":"Шалны материал","e":"Spc Stone Plastic Flooring for Home Renovation, Direct Installation","img":"e2441420dc491dad.webp","y":289,"w":18.4},{"c":"building","n":"Дулаалгын материал","e":"Chengdu Xps Extruded Board Flame Retardant Insulation Board 2cm","img":"972d6ce52290200b.webp","y":199,"w":0.6},{"c":"building","n":"Ус тусгаарлах материал","e":"Aluminum Foil Butyl Waterproof Tape, Thickened and Upgraded, for","img":"141ac70155b2b965.webp","y":15,"w":3.1},{"c":"building","n":"Сантехникийн материал","e":"Ppr Pipe Fittings Union Joint Hot Melt Pipe Connector","img":"917e1d5315a90f8f.webp","y":389,"w":0.6},{"c":"building","n":"Цахилгааны материал","e":"National Standard Zhujiang Cable Sheathed Wire Multi-Strand Pure Copper","img":"19031ebcf2438f0c.webp","y":389,"w":3.8},{"c":"building","n":"Бэхэлгээ","e":"Stainless Steel Hinge Repair Plate Hinge Repair Fixing Plate","img":"c1d435aa5bd2b6d6.webp","y":89,"w":1.1},{"c":"garden","n":"Цэцгийн сав","e":"Red Clay Flower Pots, Succulent Pots, Orchid Pots, Green","img":"673823fb62431973.webp","y":159,"w":0.2},{"c":"garden","n":"Цэцэрлэгийн багаж","e":"Green Forest Gardening Tools Small Shovel Household Flower Shovel","img":"6e2eb46ca8c2ed37.webp","y":25,"w":0.4},{"c":"garden","n":"Усалгаа","e":"Thickened Spray Bottle for Watering Flowers, Household Hand-Press Type,","img":"db7cb7e900606f97.webp","y":189,"w":0.9},{"c":"garden","n":"Ургамлын тавиур","e":"Flower Rack, Storage Rack, Balcony Storage Shelf, Living Room,","img":"63bc88e344a28733.webp","y":18,"w":0.5},{"c":"garden","n":"Гадна тавилга","e":"Balcony Leisure Table and Chair Three-Piece Set, Courtyard Garden","img":"70d21c23daa50a7d.webp","y":59,"w":2.1},{"c":"garden","n":"Хүлэмж","e":"Greenhouse","img":"41ec9a2fc5af8564.webp","y":22,"w":0.9},{"c":"pets","n":"Нохойн хэрэгсэл","e":"Pet Dog Training Whistle Tool Ultrasonic Dog Whistle Equipment","img":"3734c58fc7e246ba.webp","y":79,"w":0.2},{"c":"pets","n":"Муурын хэрэгсэл","e":"Cat Hair Storage Pendant Pet Dog Hair Keepsake Keychain","img":"bf9d19fd4a3eee97.webp","y":12,"w":1.7},{"c":"pets","n":"Амьтны ор","e":"Li Lu | Pure Cotton Dog Bed, Suitable for","img":"bc1e651a90a63dd9.webp","y":89,"w":0.3},{"c":"pets","n":"Тоглоом","e":"Dog Toy for Teething, Durable and Bite-Resistant, Boredom Buster,","img":"c3cd622c208a6c61.webp","y":159,"w":2.0},{"c":"pets","n":"Хоолны сав","e":"Cat and Dog Bowl, Double Bowl, Suspended Water Control","img":"58cd0b9024031fbb.webp","y":169,"w":0.1},{"c":"pets","n":"Хүзүүвч","e":"Dog Collar with Engraving, Anti-Lost Dog Collar, Small and","img":"10d4fb1fd72797ba.webp","y":189,"w":0.3},{"c":"pets","n":"Арчилгаа","e":"It Is a Pet Drying Box, Automatic Cat Blow","img":"28cc6a7d20772c15.webp","y":12,"w":0.1},{"c":"pets","n":"Аквариум","e":"Complete Collection of Fish Tank Pipe Fittings, Pvc Pipes,","img":"d543223ff503cad6.webp","y":89,"w":0.2},{"c":"office","n":"Ширээний зохион байгуулалт","e":"Desktop Storage Box Simple Storage Basket Plastic Cosmetics Household","img":"7131d7f0601e66d1.webp","y":109,"w":0.4},{"c":"office","n":"Уран зураг","e":"Engineering Drawing Tool Set, University Engineering Drawing, Practical Drawing","img":"479051b486ad12c7.webp","y":8,"w":0.3},{"c":"office","n":"Сургуулийн хэрэгсэл","e":"Book Storage Box Student Bookshelf Desktop Transparent Dust-Proof Bookcase","img":"23ab2ce926fb9041.webp","y":149,"w":0.3},{"c":"office","n":"Сав баглаа","e":"Shufat Plastic Storage Box Children's Toy Storage Box Organizer","img":"ff5e8a73f3a3cf70.webp","y":139,"w":1.0},{"c":"health","n":"Шүдний арчилгаа","e":"Toothbrush Holder, No-Drill Wall-Mounted Toothbrush Cup, Mouthwash Cup, Wall-Mounted","img":"ac8946f88080c4f4.webp","y":79,"w":0.2},{"c":"health","n":"Хувийн ариун цэвэр","e":"1300 Sheets of Hanging Tissue Paper, Household Toilet Paper,","img":"858b6a1d8b177b7f.webp","y":169,"w":0.2},{"c":"health","n":"Биеийн арчилгаа","e":"[Double 11 Rush Sale] Dabao Sod Honey Moisturizing Cream","img":"5d4a150f0771b613.webp","y":179,"w":0.2}]};
+</script>
+<script>
+'use strict';
+/* GOStore демо дэлгүүр. Нэг код, гурван загвар. Бараа, үнэ нь жишээ. */
+const CFG = { rate: 510, step: 0.5, stepMnt: 1000, m3: 390, tonne: 1300, limitKg: 70, limitM3: 1 };
+const SITE = document.documentElement.dataset.site;
+const DATA = window.GO_DATA;
+const CATS = DATA.cats, PRODUCTS = DATA.products.map((p, i) => ({ ...p, id: i, mnt: Math.round(p.y * CFG.rate / 100) * 100 }));
+const catName = id => (CATS.find(c => c.id === id) || {}).n || '';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ') + ' ₮';
+const kg = n => (Math.round(n * 10) / 10).toLocaleString('en-US') + ' кг';
+
+/* ---------- Каргоны тооцоо (GOStore-ийн тарифын дүрэм) ---------- */
+function cargo(w, v) {
+  w = Number(w); v = Number(v) || 0;
+  if (!(w > 0)) return null;
+  const large = w >= CFG.limitKg || v > CFG.limitM3;
+  if (large) {
+    const wc = w * CFG.tonne / 1000, vc = v * CFG.m3, cny = Math.max(wc, vc);
+    return { large, cny, mnt: Math.ceil(cny * CFG.rate), basis: wc >= vc ? 'жингээр' : 'эзлэхүүнээр' };
+  }
+  const steps = Math.max(1, Math.ceil(Number((w / CFG.step).toFixed(8))));
+  return { large, steps, mnt: steps * CFG.stepMnt };
+}
+
+/* ---------- Сагс ---------- */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('gostore-demo-cart') || '{}') || {}; } catch (e) { cart = {}; }
+const saveCart = () => { try { localStorage.setItem('gostore-demo-cart', JSON.stringify(cart)); } catch (e) {} };
+const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
+const cartLines = () => Object.entries(cart).map(([id, q]) => ({ p: PRODUCTS[id], q })).filter(l => l.p);
+function addToCart(id, q = 1) { cart[id] = Math.min(99, (cart[id] || 0) + q); saveCart(); syncCount(); toast('Сагсанд нэмлээ'); }
+function setQty(id, q) { if (q <= 0) delete cart[id]; else cart[id] = Math.min(99, q); saveCart(); syncCount(); }
+function syncCount() { document.querySelectorAll('[data-count]').forEach(el => { const n = cartCount(); el.textContent = n; el.hidden = n === 0; }); }
+
+/* ---------- Дүрс ---------- */
+const I = {
+  search: '<path d="M11 4a7 7 0 1 0 4.4 12.5l4 4 1.4-1.4-4-4A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/>',
+  cart: '<path d="M3 4h2.6l2.2 10.2A2 2 0 0 0 9.8 16h7.9a2 2 0 0 0 2-1.6L21 8H7.7L7.2 5.6A2 2 0 0 0 5.2 4H3Zm6.5 14a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm8 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>',
+  home: '<path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/>',
+  grid: '<path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/>',
+  truck: '<path d="M2 6h12v9H2V6Zm13 3h4l3 3.5V15h-7V9ZM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/>',
+  check: '<path d="m9.5 16.2-4-4L4 13.7l5.5 5.5L20 8.7l-1.5-1.5-9 9Z"/>',
+  back: '<path d="M14.7 5.3 8 12l6.7 6.7 1.4-1.4L10.8 12l5.3-5.3-1.4-1.4Z"/>',
+  pin: '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>'
+};
+const SRC = f => (window.GO_IMG && window.GO_IMG[f]) || 'img/' + f;
+const icon = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const img = (f, alt = '') => `<img src="${SRC(f)}" alt="${esc(alt)}" loading="lazy" width="200" height="200">`;
+
+/* ---------- Хэсгүүд ---------- */
+function productCard(p) {
+  const c = cargo(p.w);
+  return `<article class="card">
+    <a class="card-pic" href="#p-${p.id}" data-go="p-${p.id}">${img(p.img, p.n)}</a>
+    <div class="card-body">
+      <a class="card-name" href="#p-${p.id}" data-go="p-${p.id}">${esc(p.n)}</a>
+      <p class="card-cat">${esc(catName(p.c))}</p>
+      <p class="card-price">${money(p.mnt)}</p>
+      <p class="card-landed">Карготой ≈ <b>${money(p.mnt + c.mnt)}</b></p>
+      <button class="btn btn-add" type="button" data-add="${p.id}">Сагслах</button>
+    </div></article>`;
+}
+const grid = list => `<div class="grid">${list.map(productCard).join('')}</div>`;
+
+function header() {
+  const logo = SITE === 'calm' ? window.GO_LOGO : window.GO_LOGO_WHITE;
+  return `<div class="ribbon">Демо загвар · бараа, үнэ нь жишээ · захиалга, төлбөр хийгдэхгүй</div>
+  <header class="top"><div class="wrap top-row">
+    <a class="logo" href="#home" data-go="home" aria-label="GOStore нүүр хуудас">${logo}</a>
+    <form class="search" id="search-form" role="search">
+      <label class="sr" for="q">Бараа хайх</label>
+      <input id="q" name="q" type="search" placeholder="Бараа хайх: чихэвч, хөшиг, гутал…" autocomplete="off">
+      <button type="submit" aria-label="Хайх">${icon('search')}<span>Хайх</span></button>
+    </form>
+    <nav class="nav" aria-label="Үндсэн цэс">
+      <a href="#cats" data-go="cats">Ангилал</a>
+      <a href="#cargo" data-go="cargo">Карго тооцоолох</a>
+      <a href="#help" data-go="help">Хэрхэн захиалах</a>
+    </nav>
+    <button class="big-toggle" type="button" id="big-toggle" aria-pressed="false" title="Үсгийг томруулах">A<b>A</b></button>
+    <a class="cart-link" href="#cart" data-go="cart">${icon('cart')}<span>Сагс</span><i data-count hidden>0</i></a>
+  </div></header>`;
+}
+function tabbar() {
+  const t = (go, ic, label, extra = '') => `<a href="#${go}" data-go="${go}" data-tab="${go}">${icon(ic)}<span>${label}</span>${extra}</a>`;
+  return `<nav class="tabbar" aria-label="Доод цэс">${t('home', 'home', 'Нүүр')}${t('cats', 'grid', 'Ангилал')}${t('cargo', 'truck', 'Карго')}${t('cart', 'cart', 'Сагс', '<i data-count hidden>0</i>')}</nav>`;
+}
+function footer() {
+  return `<footer class="foot"><div class="wrap foot-grid">
+    <div><div class="foot-logo">${window.GO_LOGO_WHITE}</div><p>Сонголт нэг дор.</p>
+      <p class="small">GOStore.mn үйлчилгээг «Арвис транс Ки Эл Ти Си» ХХК эрхлэн явуулдаг.</p></div>
+    <div><h3>Холбоо барих</h3><p>Утас: 86079077</p><p>shop@gostore.mn</p><p>Өдөр бүр 09:00–18:00</p></div>
+    <div><h3>Салбарууд</h3><p>Улаанбаатар агуулах</p><p>Замын-Үүд салбар</p><p>Сайншанд салбар</p><p>Эрээн агуулах · БНХАУ</p></div>
+    <div><h3>Апп</h3><p>iPhone, iPad: App Store</p><p>Android: тун удахгүй</p></div>
+  </div><div class="wrap foot-note">Энэ бол хөрөнгө оруулагчдад зориулсан демо загвар. Бараа, үнэ, ханш нь жишээ.</div></footer>`;
+}
+
+/* ---------- Нүүрний гурван өөр толгой хэсэг ---------- */
+const HERO = {
+  poster: () => `<section class="hero hero-poster"><div class="blob b1"></div><div class="blob b2"></div>
+    <div class="wrap hp-in">
+      <p class="hp-tag t1">Taobao<br>Tmall</p><p class="hp-tag t2">Төгрөгөөр<br>QPay</p><p class="hp-tag t3">Эрээн →<br>Улаанбаатар</p>
+      <h1 class="hp-word" aria-label="Сонголт нэг дор">СОНГОЛТ</h1>
+      <div class="hp-photo"><img src="${SRC('pack.webp')}" alt="GOStore-ийн хайрцаг, уут" width="900" height="600"></div>
+      <p class="hp-sub">нэг дор.</p>
+      <a class="hp-cta" href="#cats" data-go="cats">ДЭЛГҮҮР<br>ҮЗЭХ</a>
+    </div><div class="checker" aria-hidden="true"></div></section>`,
+  night: () => `<section class="hero hero-night"><div class="wrap hn-in">
+      <div class="hn-copy">
+        <h1>ХЯТАДААС<br>ШУУД<br>ГАРТ ЧИНЬ.</h1>
+        <p class="hn-lead">Taobao, Tmall-ийн барааг төгрөгөөр.</p>
+        <p class="hn-sub">Карготойгоо нийлээд хэд болохыг захиалахаасаа өмнө харна.</p>
+        <div class="hn-act"><a class="btn btn-accent" href="#cats" data-go="cats">Бараа үзэх ↗</a><a class="btn btn-ghost" href="#cargo" data-go="cargo">Карго тооцоолох</a></div>
+      </div>
+      <div class="hn-art"><canvas id="ember" aria-hidden="true"></canvas></div>
+    </div>
+    <div class="hn-strip" aria-hidden="true"><span>TAOBAO</span><i>/</i><span>TMALL</span><i>/</i><span>QPAY</span><i>/</i><span>ЭРЭЭН КАРГО</span></div></section>`,
+  calm: () => `<section class="hero hero-calm"><div class="wrap hc-in">
+      <div class="hc-copy">
+        <h1>Захиалахад амар.<br>Үнэ нь ил.</h1>
+        <p>Хятадын дэлгүүрийн барааг төгрөгөөр, QPay-ээр. Карго нь хэд болохыг эхнээс нь мэднэ.</p>
+        <div class="hc-act"><a class="btn btn-accent" href="#cats" data-go="cats">Бараа үзэх ↗</a><a class="hc-link" href="#help" data-go="help">Хэрхэн захиалах вэ ↗</a></div>
+      </div>
+      <form class="hc-card" id="mini-cargo">
+        <p class="hc-card-top">${icon('truck')} Эрээн → Улаанбаатар карго</p>
+        <label for="mini-w">Ачааны жин, кг</label>
+        <input id="mini-w" type="number" inputmode="decimal" min="0.1" step="0.1" value="1.2">
+        <div class="hc-out"><span>Каргоны төлбөр</span><b id="mini-out"></b></div>
+        <p class="hc-note" id="mini-note"></p>
+      </form>
+    </div>
+    <ul class="hc-facts wrap">
+      <li><b>Taobao · Tmall</b>шууд каталог</li><li><b>QPay</b>төгрөгөөр төлнө</li><li><b>Өөрийн агуулах</b>Эрээн, Улаанбаатар</li><li><b>Захиалга хянах</b>зурагтай, алхам алхмаар</li><li><b>4 салбар</b>УБ, Замын-Үүд, Сайншанд, Эрээн</li>
+    </ul></section>`
+};
+
+function vHome() {
+  const featured = [0, 12, 27, 33, 45, 58, 71, 84, 96, 110].map(i => PRODUCTS[i % PRODUCTS.length]);
+  return `${HERO[SITE]()}
+  <section class="wrap trust">
+    <div><b>Төгрөгөөр, QPay-ээр</b><span>Юань солих, гадаад карт хэрэггүй</span></div>
+    <div><b>Карго нь ил</b><span>Бараа бүр дээр карготой нийт үнэ</span></div>
+    <div><b>Өөрийн агуулах</b><span>Эрээн болон Улаанбаатарт</span></div>
+    <div><b>Захиалгаа хянана</b><span>Хаана яваа нь зурагтай харагдана</span></div>
+  </section>
+  <section class="wrap sec"><div class="sec-head"><h2>Ангилал</h2><a href="#cats" data-go="cats">Бүгдийг үзэх →</a></div>
+    <div class="cats">${CATS.slice(0, 12).map(c => `<a class="cat" href="#c-${c.id}" data-go="c-${c.id}">${img(c.img, '')}<span>${esc(c.n)}</span></a>`).join('')}</div></section>
+  <section class="wrap sec"><div class="sec-head"><h2>Санал болгох бараа</h2><a href="#cats" data-go="cats">Бүх бараа →</a></div>${grid(featured)}</section>
+  <section class="wrap sec landed"><div class="landed-pic"><img src="${SRC('pack.webp')}" alt="GOStore-ийн савлагаа" loading="lazy" width="900" height="600"></div>
+    <div class="landed-copy"><h2>Гар дээр ирэх үнээ эхнээс нь мэд</h2>
+      <p>Каргоны төлбөрийг бараа ирсний дараа л мэддэг байсан бол одоо бараа бүрийн доор карготой нийт үнэ бичээстэй.</p>
+      <div class="sum"><div><span>Барааны үнэ</span><b>${money(PRODUCTS[19].mnt)}</b></div><div><span>Карго · ${kg(PRODUCTS[19].w)}</span><b>${money(cargo(PRODUCTS[19].w).mnt)}</b></div><div class="sum-total"><span>Нийт</span><b>${money(PRODUCTS[19].mnt + cargo(PRODUCTS[19].w).mnt)}</b></div></div>
+      <a class="btn btn-main" href="#cargo" data-go="cargo">Карго тооцоолох</a></div></section>
+  ${stepsBlock()}${branchesBlock()}`;
+}
+function stepsBlock() {
+  const s = [['Бараагаа сонго', 'Монгол хэлээр хайж, сагсандаа хийнэ.'], ['QPay-ээр төл', 'Барааны үнийг төгрөгөөр төлнө.'], ['Явцыг нь хяна', 'Эрээний агуулахаас Улаанбаатар хүртэл.'], ['Салбараас ав', 'Каргоны төлбөрөө бодит жингээр төлж авна.']];
+  return `<section class="wrap sec"><div class="sec-head"><h2>Хэрхэн захиалах вэ</h2></div><ol class="steps">${s.map((x, i) => `<li><i>${i + 1}</i><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol></section>`;
+}
+function branchesBlock() {
+  const b = [['Улаанбаатар агуулах', 'Сүхбаатар дүүрэг, 3-р хороо, 5-р хороолол, 14б байр, 4 тоот', '86079077'], ['Замын-Үүд салбар', '1-р баг, Захиргааны замын эсрэг талд, 117-р байр', '91117189'], ['Сайншанд салбар', 'Цахилгаан түгээхийн баруун талд, Билэг дугуй сервис', '88563280'], ['Эрээн агуулах · БНХАУ', 'Өөрөө захиалсан ачаагаа хүргүүлэх хаяг, карго ID авна', '']];
+  return `<section class="wrap sec"><div class="sec-head"><h2>Агуулах, салбарууд</h2><span class="hours">Өдөр бүр 09:00–18:00</span></div><div class="branches">${b.map(x => `<div class="branch">${icon('pin')}<b>${x[0]}</b><span>${x[1]}</span>${x[2] ? `<em>Утас: ${x[2]}</em>` : ''}</div>`).join('')}</div></section>`;
+}
+function vCats(active) {
+  const list = active ? PRODUCTS.filter(p => p.c === active) : PRODUCTS;
+  const sort = state.sort;
+  const sorted = [...list].sort(sort === 'low' ? (a, b) => a.mnt - b.mnt : sort === 'high' ? (a, b) => b.mnt - a.mnt : () => 0);
+  return `<section class="wrap sec page"><h1 class="page-title">${active ? esc(catName(active)) : 'Бүх ангилал'}</h1>
+    <div class="chips" role="list"><a role="listitem" class="chip${active ? '' : ' on'}" href="#cats" data-go="cats">Бүгд</a>${CATS.map(c => `<a role="listitem" class="chip${c.id === active ? ' on' : ''}" href="#c-${c.id}" data-go="c-${c.id}">${esc(c.n)}</a>`).join('')}</div>
+    <div class="list-bar"><span>${sorted.length} бараа</span><label for="sort">Эрэмбэлэх</label><select id="sort"><option value="rec"${sort === 'rec' ? ' selected' : ''}>Санал болгох</option><option value="low"${sort === 'low' ? ' selected' : ''}>Хямдаас үнэтэй</option><option value="high"${sort === 'high' ? ' selected' : ''}>Үнэтэйгээс хямд</option></select></div>
+    ${grid(sorted)}</section>`;
+}
+function vSearch() {
+  const q = state.q.trim().toLowerCase();
+  const list = q ? PRODUCTS.filter(p => (p.n + ' ' + catName(p.c) + ' ' + p.e).toLowerCase().includes(q)) : [];
+  return `<section class="wrap sec page"><h1 class="page-title">«${esc(state.q)}» хайлт</h1>
+    ${list.length ? `<div class="list-bar"><span>${list.length} бараа олдлоо</span></div>${grid(list)}` : `<div class="empty"><p>Ийм бараа олдсонгүй. Өөр үгээр хайж үзээрэй.</p><a class="btn btn-main" href="#cats" data-go="cats">Бүх ангилал үзэх</a></div>`}</section>`;
+}
+function vProduct(id) {
+  const p = PRODUCTS[id]; if (!p) return vCats();
+  const q = state.qty, c = cargo(p.w * q), more = PRODUCTS.filter(x => x.c === p.c && x.id !== p.id).slice(0, 4);
+  return `<section class="wrap sec page">
+    <a class="back" href="#c-${p.c}" data-go="c-${p.c}">${icon('back')} ${esc(catName(p.c))}</a>
+    <div class="pd"><div class="pd-pic">${img(p.img, p.n)}</div>
+      <div class="pd-info"><h1>${esc(p.n)}</h1>${p.e ? `<p class="pd-en">${esc(p.e)}</p>` : ''}
+        <p class="pd-price">${money(p.mnt)} <small>¥${p.y} · 1¥ = ${CFG.rate} ₮</small></p>
+        <div class="qty"><span>Тоо ширхэг</span><div class="stepper"><button type="button" data-qty="-1" aria-label="Нэгээр хасах">−</button><output aria-live="polite">${q}</output><button type="button" data-qty="1" aria-label="Нэгээр нэмэх">+</button></div></div>
+        <div class="sum"><div><span>Барааны үнэ${q > 1 ? ` × ${q}` : ''}</span><b>${money(p.mnt * q)}</b></div>
+          <div><span>Карго · ойролцоогоор ${kg(p.w * q)}</span><b>${money(c.mnt)}</b></div>
+          <div class="sum-total"><span>Гар дээр ирэх нийт үнэ</span><b>${money(p.mnt * q + c.mnt)}</b></div></div>
+        <p class="hint">Каргоны эцсийн төлбөрийг бараа ирэхэд бодит жингээр тооцно. Хятад доторх хүргэлт 0¥.</p>
+        <button class="btn btn-main btn-wide" type="button" data-add="${p.id}" data-q="${q}">Сагсанд хийх</button>
+      </div></div>
+    ${more.length ? `<div class="sec-head"><h2>Ижил төстэй бараа</h2></div>${grid(more)}` : ''}</section>`;
+}
+function vCart() {
+  const lines = cartLines();
+  if (!lines.length) return `<section class="wrap sec page"><h1 class="page-title">Сагс</h1><div class="empty"><p>Сагс хоосон байна.</p><a class="btn btn-main" href="#cats" data-go="cats">Бараа үзэх</a></div></section>`;
+  const sub = lines.reduce((a, l) => a + l.p.mnt * l.q, 0), w = lines.reduce((a, l) => a + l.p.w * l.q, 0), c = cargo(w);
+  return `<section class="wrap sec page"><h1 class="page-title">Сагс</h1><div class="cart">
+    <ul class="lines">${lines.map(l => `<li class="line"><a href="#p-${l.p.id}" data-go="p-${l.p.id}" class="line-pic">${img(l.p.img, l.p.n)}</a>
+      <div class="line-main"><a href="#p-${l.p.id}" data-go="p-${l.p.id}"><b>${esc(l.p.n)}</b></a><span>${money(l.p.mnt)} · ${kg(l.p.w)}</span>
+        <div class="stepper"><button type="button" data-line="${l.p.id}" data-d="-1" aria-label="Нэгээр хасах">−</button><output>${l.q}</output><button type="button" data-line="${l.p.id}" data-d="1" aria-label="Нэгээр нэмэх">+</button></div></div>
+      <div class="line-end"><b>${money(l.p.mnt * l.q)}</b><button type="button" class="link" data-line="${l.p.id}" data-d="-99">Хасах</button></div></li>`).join('')}</ul>
+    <aside class="total"><h2>Төлбөрийн тойм</h2>
+      <div class="sum"><div><span>Барааны үнэ</span><b>${money(sub)}</b></div><div><span>Карго · ойролцоогоор ${kg(w)}</span><b>${money(c.mnt)}</b></div><div class="sum-total"><span>Нийт</span><b>${money(sub + c.mnt)}</b></div></div>
+      <p class="hint">Одоо барааны үнийг QPay-ээр төлнө. Каргоны төлбөрийг бараа ирэхэд бодит жингээр тооцно.</p>
+      <button class="btn btn-main btn-wide" type="button" id="checkout">Захиалах</button></aside></div></section>`;
+}
+function vCargo() {
+  return `<section class="wrap sec page"><h1 class="page-title">Карго тооцоолох</h1>
+    <div class="calc"><form id="calc" class="calc-form">
+      <label for="cw">Жин, кг</label><input id="cw" type="number" inputmode="decimal" min="0.1" step="0.1" value="${state.cw}">
+      <label for="cv">Эзлэхүүн, м³ <small>(том ачаанд)</small></label><input id="cv" type="number" inputmode="decimal" min="0" step="0.01" value="${state.cv}">
+      <div class="calc-out" id="calc-out" aria-live="polite"></div></form>
+      <div class="calc-info"><h2>Тариф</h2><ul>
+        <li><b>Жижиг илгээмж</b> ${CFG.limitKg} кг-аас доош, ${CFG.limitM3} м³-ээс ихгүй: эхэлсэн ${CFG.step} кг тутамд ${money(CFG.stepMnt)}</li>
+        <li><b>Том ачаа</b> ${CFG.m3} ¥/м³ эсвэл ${CFG.tonne} ¥/тонн, аль их дүнгээр нь</li>
+        <li><b>Хятад доторх хүргэлт</b> Эрээн хүртэл 0¥</li></ul>
+        <p class="hint">Өөрөө Taobao-оос захиалдаг бол Эрээний агуулахын хаяг, карго ID-гаа аваад ачаагаа манайхаар татуулж болно.</p></div></div>
+    ${branchesBlock()}</section>`;
+}
+function vHelp() { return `<section class="wrap sec page"><h1 class="page-title">Хэрхэн захиалах вэ</h1></section>${stepsBlock()}${branchesBlock()}`; }
+
+/* ---------- Чиглүүлэлт ---------- */
+const state = { route: 'home', q: '', qty: 1, sort: 'rec', cw: 1.2, cv: 0 };
+function render() {
+  const r = state.route;
+  const view = r === 'cats' ? vCats() : r.startsWith('c-') ? vCats(r.slice(2)) : r.startsWith('p-') ? vProduct(+r.slice(2)) : r === 'cart' ? vCart() : r === 'cargo' ? vCargo() : r === 'help' ? vHelp() : r === 'search' ? vSearch() : vHome();
+  $('#main').innerHTML = view;
+  const tab = r === 'cart' || r === 'cargo' || r === 'home' ? r : r === 'help' ? '' : 'cats';
+  document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  syncCount(); afterRender();
+}
+function go(route, keepScroll) {
+  if (route !== state.route) state.qty = 1;
+  state.route = route || 'home';
+  try { if (location.hash.slice(1) !== state.route) history.replaceState(null, '', '#' + state.route); } catch (e) {}
+  render(); if (!keepScroll) window.scrollTo(0, 0);
+}
+function afterRender() {
+  const out = $('#calc-out');
+  if (out) {
+    const upd = () => { state.cw = $('#cw').value; state.cv = $('#cv').value; const c = cargo(state.cw, state.cv);
+      out.innerHTML = c ? `<span>Каргоны төлбөр</span><b>${money(c.mnt)}</b><small>${c.large ? `Том ачаа, ${c.basis}: ¥${Math.round(c.cny * 100) / 100} × ${CFG.rate} ₮` : `Жижиг илгээмж: ${c.steps} × ${CFG.step} кг × ${money(CFG.stepMnt)}`}</small>` : '<span>Жингээ оруулна уу</span>'; };
+    $('#calc').addEventListener('input', upd); $('#calc').addEventListener('submit', e => e.preventDefault()); upd();
+  }
+  const mini = $('#mini-cargo');
+  if (mini) {
+    const upd = () => { const c = cargo($('#mini-w').value); $('#mini-out').textContent = c ? money(c.mnt) : '—'; $('#mini-note').textContent = c ? (c.large ? 'Том ачааны тарифаар' : `${c.steps} × ${CFG.step} кг × ${money(CFG.stepMnt)}`) : 'Жингээ оруулна уу'; };
+    mini.addEventListener('input', upd); mini.addEventListener('submit', e => e.preventDefault()); upd();
+  }
+  const sort = $('#sort'); if (sort) sort.addEventListener('change', () => { state.sort = sort.value; render(); });
+  if ($('#ember')) startEmber($('#ember'));
+  fitWord();
+}
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1800); }
+
+document.addEventListener('click', e => {
+  const goEl = e.target.closest('[data-go]'); if (goEl) { e.preventDefault(); go(goEl.dataset.go); return; }
+  const add = e.target.closest('[data-add]'); if (add) { addToCart(+add.dataset.add, +(add.dataset.q || 1)); return; }
+  const qb = e.target.closest('[data-qty]'); if (qb) { state.qty = Math.max(1, Math.min(99, state.qty + +qb.dataset.qty)); render(); return; }
+  const lb = e.target.closest('[data-line]'); if (lb) { const id = lb.dataset.line; setQty(id, (cart[id] || 0) + +lb.dataset.d); render(); return; }
+  if (e.target.closest('#checkout')) { $('#dialog').showModal(); return; }
+  if (e.target.closest('[data-close]')) { $('#dialog').close(); return; }
+  if (e.target.closest('#big-toggle')) { const on = document.documentElement.classList.toggle('big'); $('#big-toggle').setAttribute('aria-pressed', on); try { localStorage.setItem('gostore-demo-big', on ? '1' : ''); } catch (err) {} }
+});
+document.addEventListener('submit', e => { if (e.target.id === 'search-form') { e.preventDefault(); state.q = $('#q').value; if (state.q.trim()) go('search'); } });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== state.route) go(h); });
+
+/* ---------- Шөнийн загварын гэрэлт үүл ---------- */
+let emberRaf;
+function startEmber(cv) {
+  cancelAnimationFrame(emberRaf);
+  const ctx = cv.getContext('2d'), N = 2600, pts = [];
+  for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; pts.push([Math.cos(a) * r, y, Math.sin(a) * r, Math.random()]); }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(ms) {
+    const box = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = box.width * d, H = box.height * d;
+    if (!W) return; if (cv.width !== W | 0 || cv.height !== H | 0) { cv.width = W | 0; cv.height = H | 0; }
+    const t = ms / 1000, R = Math.min(W, H) * 0.36, ca = Math.cos(t * 0.12), sa = Math.sin(t * 0.12);
+    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    for (const p of pts) {
+      const n = Math.sin(p[0] * 3.1 + t * 0.6) * Math.cos(p[1] * 2.7 - t * 0.45) + Math.sin(p[2] * 4.3 + t * 0.3) * 0.6;
+      const k = 1 + n * 0.22 + p[3] * 0.08, x = (p[0] * ca - p[2] * sa) * k, z = (p[0] * sa + p[2] * ca) * k, y = p[1] * k;
+      const heat = Math.max(0, n * 0.7 + 0.35 - y * 0.25), s = (1.1 + z * 0.5) * d;
+      ctx.fillStyle = heat > 0.45 ? `rgba(255,96,52,${0.22 + heat * 0.4})` : heat > 0.2 ? `rgba(70,170,225,${0.26 + z * 0.08})` : `rgba(170,182,204,${0.2 + z * 0.08})`;
+      ctx.beginPath(); ctx.arc(W / 2 + x * R, H / 2 + y * R, heat > 0.45 ? s * 1.9 : s, 0, 6.3); ctx.fill();
+    }
+    if (!still && cv.isConnected) emberRaf = requestAnimationFrame(frame);
+  }
+  emberRaf = requestAnimationFrame(still ? () => frame(4000) : frame);
+}
+
+/* Плакатын том үгийг дэлгэцийн өргөнд яг тааруулна (фонт ачаалаагүй үед ч тасрахгүй). */
+function fitWord() {
+  const w = $('.hp-word'); if (!w) return;
+  w.style.fontSize = ''; const box = w.parentElement.clientWidth; let size = parseFloat(getComputedStyle(w).fontSize);
+  w.style.display = 'inline-block'; const natural = w.getBoundingClientRect().width; w.style.display = '';
+  if (natural > 0) w.style.fontSize = (size * box / natural * 0.995) + 'px';
+}
+window.addEventListener('resize', fitWord);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWord);
+
+/* ---------- Эхлэл ---------- */
+document.getElementById('shell-top').innerHTML = header();
+document.getElementById('shell-bottom').innerHTML = footer() + tabbar();
+try { if (localStorage.getItem('gostore-demo-big')) { document.documentElement.classList.add('big'); $('#big-toggle').setAttribute('aria-pressed', 'true'); } } catch (e) {}
+go(location.hash.slice(1) || 'home', true);
+
+</script>
+</body>
+</html>

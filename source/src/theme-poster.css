@@ -1,0 +1,33 @@
+/* Мандарин: том үсэгтэй плакат. Улбар шар талбай, ногоон бичиг, шаргал товч. */
+:root{color-scheme:light;
+ --orange:#FD550A;--green:#005C47;--cream:#F6EFDD;--yellow:#E0F354;
+ --bg:var(--cream);--surface:#FFFBF0;--surface-2:#EFE6CE;--ink:#0A3A2D;--muted:#4B675D;--line:#DDD2B6;
+ --brand:var(--green);--on-brand:var(--cream);--brand-ink:var(--green);--accent:var(--yellow);--on-accent:#00473A;
+ --price:#D4430A;--link:var(--green);--focus:#0A3A2D;
+ --radius:18px;--radius-sm:12px;--radius-pill:999px;--radius-btn:999px;--radius-img:12px;--shadow:none;--card-line:2px solid var(--green);
+ --font-display:"Fira Sans Extra Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;--font-body:"Fira Sans","Segoe UI",Roboto,Arial,sans-serif;
+ --display-weight:900;--display-case:uppercase;--display-track:.005em;--h1:clamp(2.4rem,6vw,4rem);--h2:clamp(2rem,4.6vw,3.1rem);
+ --ribbon-bg:var(--green);--ribbon-ink:var(--cream);--header-bg:var(--orange);--header-ink:#fff;--header-line:0;
+ --field-bg:var(--cream);--field-line:2px solid var(--green);--field-ink:#0A3A2D;--field-ph:#5E776E;--toggle-line:2px solid #fff;
+ --count-bg:var(--green);--count-ink:var(--cream);--add-bg:transparent;--add-ink:var(--green);--add-line:2px solid var(--green);
+ --step-ink:var(--orange);--foot-bg:var(--green);--foot-ink:var(--cream);--tab-bg:var(--cream);--tab-ink:#0A3A2D;--tab-on:#D4430A}
+.nav{text-transform:uppercase;letter-spacing:.04em}
+.btn{text-transform:uppercase;letter-spacing:.04em}
+.btn-add:hover{background:var(--green);color:var(--cream)}
+.card-price{font-family:var(--font-display);font-size:1.7rem;line-height:1.1}
+.trust div{background:var(--green);color:var(--cream);border:0}.trust span{color:#CFE3D6}
+.steps li:nth-child(even),.branch:nth-child(even){background:var(--yellow)}
+.hero-poster{background:var(--orange);position:relative;overflow:hidden;color:#fff}
+.hero-poster .blob{position:absolute;background:var(--cream);border-radius:50%}
+.b1{width:64vw;height:40vw;left:14%;bottom:-24vw}.b2{width:34vw;height:34vw;right:-13vw;top:34%}
+.hp-in{position:relative;padding-top:18px;min-height:clamp(440px,54vw,660px)}
+.hp-word{position:relative;z-index:1;font-size:clamp(5rem,24.6vw,20.4rem);line-height:.8;color:var(--green);text-align:center;white-space:nowrap;letter-spacing:-.012em}
+.hp-sub{position:relative;z-index:3;font-family:var(--font-display);font-weight:900;font-style:italic;font-size:clamp(1.9rem,5vw,4rem);line-height:1;color:var(--cream);margin-top:.12em;padding-left:2%}
+.hp-photo{position:absolute;z-index:2;left:50%;bottom:-7%;transform:translateX(-50%) rotate(-5deg);width:clamp(210px,37vw,460px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid var(--cream)}
+.hp-photo img{width:100%;height:100%;object-fit:cover}
+.hp-tag{position:absolute;z-index:3;background:var(--green);color:var(--cream);text-transform:uppercase;font-weight:700;line-height:1.15;font-size:clamp(.74rem,1.25vw,1rem);padding:8px 12px;border-radius:10px;letter-spacing:.04em}
+.t1{left:0;top:60%}.t2{left:0;top:78%}.t3{right:0;top:44%;text-align:right}
+.hp-cta{position:absolute;z-index:3;right:1%;bottom:7%;width:clamp(108px,15vw,176px);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--green);display:grid;place-items:center;text-align:center;font-family:var(--font-display);font-weight:900;font-size:clamp(1.25rem,2.5vw,2.1rem);line-height:.95;transition:transform .2s}
+.hp-cta:hover{transform:rotate(-8deg) scale(1.05)}
+.checker{position:relative;z-index:4;height:18px;background:repeating-linear-gradient(90deg,var(--green) 0 46px,var(--cream) 46px 92px)}
+@media(max-width:640px){.t2{display:none}.t1{top:auto;bottom:6%}.t3{top:36%}.hp-cta{bottom:auto;top:52%}.hp-photo{bottom:-5%;border-width:7px}.b1{left:4%;width:92vw;height:56vw;bottom:-34vw}}

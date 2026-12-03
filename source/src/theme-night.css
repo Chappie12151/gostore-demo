@@ -1,0 +1,30 @@
+/* Шөнө: хар хөх дэвсгэр, цэнхэр том гарчиг, улаан улбар товч. Шулуун өнцөг. */
+:root{color-scheme:dark;
+ --midnight:#080F1B;--azure:#329DD2;--vermilion:#FF4C2B;
+ --bg:var(--midnight);--surface:#0E1929;--surface-2:#132238;--ink:#EAF1F8;--muted:#94A6BE;--line:#22334C;
+ --brand:var(--azure);--on-brand:#04111D;--brand-ink:var(--azure);--accent:var(--vermilion);--on-accent:#170500;
+ --price:#62BCEB;--link:#62BCEB;--focus:#FFB3A3;
+ --radius:4px;--radius-sm:3px;--radius-pill:3px;--radius-btn:2px;--radius-img:2px;--shadow:none;--card-line:1px solid var(--line);
+ --font-display:"Oswald","Arial Narrow","Roboto Condensed",Impact,sans-serif;--font-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+ --display-weight:700;--display-case:uppercase;--display-track:-.005em;--h1:clamp(2.1rem,5.2vw,3.5rem);--h2:clamp(1.7rem,3.8vw,2.6rem);
+ --ribbon-bg:var(--vermilion);--ribbon-ink:#170500;--header-bg:rgba(8,15,27,.94);--header-ink:#EAF1F8;--header-line:1px solid var(--line);
+ --field-bg:#0E1929;--field-line:1px solid #2E4363;--field-ink:#EAF1F8;--field-ph:#8496AE;--toggle-line:1px solid #2E4363;
+ --count-bg:#170500;--count-ink:#fff;--add-bg:transparent;--add-ink:var(--ink);--add-line:1px solid #3A5378;
+ --step-ink:var(--vermilion);--foot-bg:#050A13;--foot-ink:#EAF1F8;--tab-bg:#0B1524;--tab-ink:#EAF1F8;--tab-on:#62BCEB}
+.nav,.btn,.chip,.sec-head a,.tabbar a{text-transform:uppercase;letter-spacing:.06em;font-size:.84rem}
+.card-cat,.card-landed,.hint,.hours,.ribbon{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.76rem;letter-spacing:.02em}
+.card:hover{border-color:var(--azure)}
+.btn-add:hover{background:var(--azure);color:#04111D;border-color:var(--azure)}
+.sec-head{border-top:1px solid var(--line);padding-top:18px}
+.total{border-top:3px solid var(--vermilion)}
+.hero-night{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.hn-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:34px 26px}
+.hn-copy h1{font-size:clamp(3.3rem,9.6vw,8.4rem);line-height:.94;color:var(--azure);letter-spacing:-.02em}
+.hn-lead{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:500;margin-top:18px}
+.hn-sub{color:var(--azure);text-transform:uppercase;font-size:.84rem;letter-spacing:.05em;margin-top:8px;max-width:44ch}
+.hn-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hn-art{background:radial-gradient(closest-side,rgba(255,76,43,.3),rgba(50,157,210,.08) 62%,transparent 74%);aspect-ratio:1;max-height:560px;justify-self:center;width:100%}
+.hn-art canvas{width:100%;height:100%;display:block}
+.hn-strip{display:flex;justify-content:space-between;gap:10px;padding:12px max(16px,calc((100% - 1200px)/2));border-top:1px solid var(--vermilion);font-size:.7rem;letter-spacing:.5em;color:var(--muted);white-space:nowrap;overflow:hidden}
+.hn-strip i{font-style:normal;color:var(--vermilion)}
+@media(max-width:800px){.hn-in{grid-template-columns:1fr;padding-block:26px 10px}.hn-art{max-height:300px;aspect-ratio:auto;height:300px;margin-top:-10px}.hn-strip{letter-spacing:.22em;font-size:.62rem}}
