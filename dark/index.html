@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="robot.css">
 </head>
 <body>
-<a class="skip" href="#grid">Барааны жагсаалт руу шилжих</a>
+<a class="skip" href="#top">Үндсэн хэсэг рүү шилжих</a>
 
 <!-- Сул байрлалд дагадаг GoStore робот. Чимэглэл, дарагдахгүй. -->
-<div class="bot" id="bot" aria-hidden="true"><div class="robot-body"><span class="robot-thrust"></span><img src="../sky/img/rb-front.webp" alt="" width="460" height="417"><span class="robot-sleep"><i>z</i><i>z</i><i>z</i></span></div></div>
+<div class="bot" id="bot" aria-hidden="true"><div class="robot-body"><span class="robot-thrust"></span><img src="img/rb-front.webp" alt="" width="460" height="417"><span class="robot-sleep"><i>z</i><i>z</i><i>z</i></span></div></div>
 
 <header class="hdr" id="hdr">
   <div class="hdr-in">
@@ -70,59 +70,173 @@
 </header>
 
 <main id="top">
-  <!-- Компакт hero -->
-  <section class="hero" aria-labelledby="h1">
+  <!-- B. Компакт hero -->
+  <section class="hero" id="hero" aria-labelledby="h1">
     <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <h1 id="h1">Дэлхийн сонголт. <span class="hl">GoStore-оор.</span></h1>
+        <h1 id="h1"><span class="h1-float">Дэлхийн сонголт. <span class="hl" data-text="GoStore-оор."><span class="hl-go">Go</span><span class="hl-store">Store</span><span class="hl-oor">-оор.</span></span></span></h1>
         <p>Taobao-оос бараагаа сонгоод, захиалгаа нэг дор хянаарай.</p>
         <div class="hero-act">
-          <a class="btn btn-main" href="#grid" data-go="grid">Бараа үзэх</a>
-          <button class="btn btn-ghost" type="button" data-act="cargo">Карго тооцоолох</button>
+          <button class="btn btn-main" type="button" data-list="all">Бараа үзэх</button>
+          <a class="btn btn-ghost" href="#cargo">Карго тооцоолох</a>
         </div>
       </div>
       <figure class="hero-art">
         <img src="img/bot-hi.webp" alt="GoStore-ийн робот даллаж байна" width="520" height="520">
-        <figcaption>
-          <span>Taobao</span><i aria-hidden="true"></i><span>Эрээн агуулах</span><i aria-hidden="true"></i><span>Улаанбаатар</span>
-        </figcaption>
+        <figcaption>GoStore-ийн гэр бүлд тавтай морил.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- Гүн хөхөөс цайвар руу шилжих хэсэг: дэлгүүр сонгох, давуу тал -->
-  <section class="bridge" aria-label="Дэлгүүр ба үйлчилгээ">
+  <!-- Хайлт, ангилал, «Бүгдийг үзэх»-ийн жагсаалт. Шүүлт идэвхтэй үед л харагдана. -->
+  <section class="sec catalog" id="grid" aria-labelledby="grid-title" hidden>
     <div class="wrap">
-      <div class="sec-head light"><h2>Дэлгүүр сонгох</h2><p>Одоогоор Taobao идэвхтэй. Бусад нь удахгүй.</p></div>
-      <ul class="stores" id="stores"></ul>
-      <ul class="perks" aria-label="GoStore-ийн онцлох">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v9H2V6Zm13 3h4l3 3.500V15h-7V9ZM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg><div><b>Өөрийн карго</b><span>Каргоо GoStore өөрөө зохион байгуулна.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v2h18V7l-9-5ZM5 11v8H3v2h18v-2h-2v-8h-2v8h-3v-8h-2v8h-2v-8H9v8H7v-8H5Z"/></svg><div><b>Эрээн дэх агуулах</b><span>Өөрийн агуулахад бараа хүлээн авна.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3V4Zm2 2v3h3V6H5Zm9-2h7v7h-7V4Zm2 2v3h3V6h-3ZM3 13h7v7H3v-7Zm2 2v3h3v-3H5Zm9-2h3v2h-3v-2Zm4 0h3v4h-3v-2h-1v-2h1v0Zm-4 4h2v3h-2v-3Zm4 1h3v2h-3v-2Z"/></svg><div><b>QPay төлбөр</b><span>Одоогоор зөвхөн QPay сонголттой.</span></div></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v5.200l3.500 2.100-1 1.700L11 13V7Z"/></svg><div><b>Захиалгын явц</b><span>Бүх захиалгаа нэг дор хянана.</span></div></li>
-      </ul>
+      <div class="sec-head">
+        <h2 id="grid-title">Бүх бараа</h2>
+        <span class="grid-count" id="grid-count" aria-live="polite"></span>
+        <button class="sec-link" type="button" id="grid-close">Нүүр рүү буцах</button>
+      </div>
+      <div class="chips-wrap"><div class="chips" id="chips" role="group" aria-label="Ангилал сонгох"></div></div>
+      <p class="notice" id="notice" hidden></p>
+      <div class="product-grid" id="products"></div>
+      <div class="more"><button class="btn btn-line" id="more" type="button" hidden>Дахин үзүүлэх</button></div>
     </div>
   </section>
 
-  <!-- Ангилал ба барааны grid -->
-  <section class="shop" aria-labelledby="cat-title">
+  <!-- C. Өнөөдрийн онцлох + ангиллын sidebar -->
+  <section class="sec today" aria-labelledby="today-title">
+    <div class="wrap today-in">
+      <article class="feature" id="feature"></article>
+      <aside class="side" aria-labelledby="side-title">
+        <h2 id="side-title">Онцлох ангилал</h2>
+        <ul class="side-list" id="side-list"></ul>
+        <ul class="side-list side-more" id="side-more" hidden></ul>
+        <button class="side-toggle" id="side-toggle" type="button" aria-expanded="false" aria-controls="side-more">Бусад ангилал</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- D. 7 хоногийн онцлох -->
+  <section class="sec" aria-labelledby="week-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="cat-title">Онцлох ангиллууд</h2></div>
-      <div class="chips-wrap"><div class="chips" id="chips" role="group" aria-label="Ангилал сонгох"></div></div>
+      <div class="sec-head"><h2 id="week-title">7 хоногийн онцлох</h2><button class="sec-link" type="button" data-list="all">Бүгдийг үзэх</button></div>
+      <div class="product-grid" id="week"></div>
+      <p class="sec-note">Хямдралын үнэ нь загвар харуулах жишээ санал.</p>
+    </div>
+  </section>
 
-      <div class="grid-head" id="grid">
-        <h2 id="grid-title">Бүх бараа</h2>
-        <span class="grid-count" id="grid-count" aria-live="polite"></span>
+  <!-- E. Өвлийн сонголт: зүүн талд баннер -->
+  <section class="sec" aria-labelledby="wear-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="wear-title">Өвлийн сонголт</h2><button class="sec-link" type="button" data-list="wear">Бүгдийг үзэх</button></div>
+      <div class="combo">
+        <div class="slider" id="wear-slider" data-label="Өвлийн сонголтын баннер"></div>
+        <div class="product-grid g5" id="wear"></div>
       </div>
-      <p class="notice" id="notice" hidden></p>
-      <div class="grid" id="products" aria-live="polite"></div>
-      <div class="more"><button class="btn btn-line" id="more" type="button" hidden>Дахин үзүүлэх</button></div>
+    </div>
+  </section>
 
-      <p class="foot-note">Бараа, үнэ нь жишээ: 1 ¥ ≈ 510 ₮ ханшаар тооцсон. Энэ хуудсаар захиалга үүсэхгүй, төлбөр авахгүй.</p>
+  <!-- F. Өвлийн гутал: баруун талд баннер -->
+  <section class="sec" aria-labelledby="shoe-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="shoe-title">Өвлийн гутал</h2><button class="sec-link" type="button" data-list="shoes">Бүгдийг үзэх</button></div>
+      <div class="combo rev">
+        <div class="product-grid g5" id="shoes"></div>
+        <div class="slider" id="shoe-slider" data-label="Өвлийн гутлын баннер"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. Эмэгтэй хувцас -->
+  <section class="sec" aria-labelledby="women-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="women-title">Эмэгтэй хувцас</h2><button class="sec-link" type="button" data-list="women">Бүгдийг үзэх</button></div>
+      <div class="types" id="women-types" role="group" aria-label="Эмэгтэй хувцасны төрөл"></div>
+      <div class="product-grid" id="women"></div>
+    </div>
+  </section>
+
+  <!-- H. Эрэгтэй хувцас -->
+  <section class="sec" aria-labelledby="men-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="men-title">Эрэгтэй хувцас</h2><button class="sec-link" type="button" data-list="men">Бүгдийг үзэх</button></div>
+      <div class="types" id="men-types" role="group" aria-label="Эрэгтэй хувцасны төрөл"></div>
+      <div class="product-grid" id="men"></div>
+    </div>
+  </section>
+
+  <!-- I. Карго тооцоолуур -->
+  <section class="sec cargo" id="cargo" aria-labelledby="cargo-title">
+    <div class="wrap cargo-in">
+      <div class="cargo-copy">
+        <h2 id="cargo-title">Карго тооцоолуур</h2>
+        <p>Ачааны жингээ оруулаад каргоны ойролцоо дүнг хараарай.</p>
+        <form class="calc" id="calc" novalidate>
+          <label for="cw">Жин (кг)<input id="cw" name="w" type="text" inputmode="decimal" placeholder="жишээ: 2.5" autocomplete="off" aria-describedby="calc-out"></label>
+          <label for="cv">Эзлэхүүн (м³) <small>заавал биш</small><input id="cv" name="v" type="text" inputmode="decimal" placeholder="жишээ: 0.2" autocomplete="off" aria-describedby="calc-out"></label>
+          <button class="btn btn-main" type="submit">Тооцоолох</button>
+        </form>
+        <div class="calc-out" id="calc-out" role="status" aria-live="polite"><span class="calc-hint">Жингээ оруулаад «Тооцоолох» дарна уу.</span></div>
+        <p class="calc-note" id="calc-note"></p>
+      </div>
+      <figure class="cargo-art"><img src="img/pack.webp" alt="GoStore-ийн хайрцаг, уут" width="900" height="600" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- J. Захиалах заавар -->
+  <section class="sec" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="how-title">Хэрхэн захиалах вэ</h2></div>
+      <ol class="steps">
+        <li><img src="img/bot-hi.webp" alt="" width="520" height="520" loading="lazy"><div><b><i>1</i>Бараагаа сонгох</b><span>Нэрээр хайж эсвэл ангиллаас сонгоод сагсандаа хийнэ.</span></div></li>
+        <li><img src="img/bot-face.webp" alt="" width="520" height="520" loading="lazy"><div><b><i>2</i>Захиалгаа шалгах</b><span>Сагснаас тоо хэмжээ, барааны дүн, каргоны ойролцоо тооцоог харна.</span></div></li>
+        <li><img src="img/bot-pay.webp" alt="" width="520" height="520" loading="lazy"><div><b><i>3</i>QPay-ээр төлөх</b><span>Төлбөрийн сонголт нь QPay. Энэ жишээ хуудсанд QPay холбогдоогүй, төлбөр авахгүй.</span></div></li>
+        <li><img src="img/bot-go.webp" alt="" width="520" height="520" loading="lazy"><div><b><i>4</i>Хүлээн авах</b><span>Агуулах, салбараас очиж авах эсвэл хүргүүлэхээ захиалахдаа сонгоно.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- K. Давуу тал, тусламж -->
+  <section class="sec" aria-labelledby="perk-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="perk-title">GoStore-ийн онцлог</h2></div>
+      <ul class="perks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v9H2V6Zm13 3h4l3 3.5V15h-7V9ZM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg><div><b>Өөрийн карго</b><span>Каргоо GoStore өөрөө зохион байгуулна.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v2h18V7l-9-5ZM5 11v8H3v2h18v-2h-2v-8h-2v8h-3v-8h-2v8h-2v-8H9v8H7v-8H5Z"/></svg><div><b>Эрээн дэх агуулах</b><span>Өөрийн агуулахад бараа хүлээн авна.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h3v3h-3v-3Zm5 0h3v3h-3v-3Zm-5 5h3v3h-3v-3Zm5 0h3v3h-3v-3Z"/></svg><div><b>QPay төлбөр</b><span>Одоогоор зөвхөн QPay сонголттой.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v5.2l3.5 2.1-1 1.7L11 13V7Z"/></svg><div><b>Захиалгын явц</b><span>Бүх захиалгаа нэг дор хянана.</span></div></li>
+      </ul>
+
+      <div class="help">
+        <div class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Түгээмэл асуулт</h2>
+          <details><summary>Аль дэлгүүрээс захиалж болох вэ?</summary><p>Одоогоор Taobao идэвхтэй. Amazon USA, Amazon Japan, 1688, Pinduoduo тун удахгүй нэмэгдэнэ.</p></details>
+          <details><summary>Төлбөрөө яаж төлөх вэ?</summary><p>Төлбөрийн сонголт нь QPay. Энэ жишээ хуудсанд төлбөр авахгүй, QR код үүсгэхгүй.</p></details>
+          <details><summary>Каргоны үнэ яаж бодогдох вэ?</summary><p>Жин, том ачаанд эзлэхүүнээр бодно. Дээрх тооцоолуур жишиг тарифаар ойролцоо дүн гаргана; эцсийн дүнг GoStore баталгаажуулна.</p></details>
+          <details><summary>Холбоосоор хайж болох уу?</summary><p>Одоогоор болохгүй. Барааг нэрээр нь хайна.</p></details>
+          <details><summary>Сагс, хадгалсан бараа хаана хадгалагдах вэ?</summary><p>Таны хөтөч дээр хадгалагдана. Хуудсаа дахин ачаалахад хэвээр үлдэнэ.</p></details>
+        </div>
+        <div class="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Холбоо барих</h2>
+          <p><b>Утас</b><a href="tel:86079077">8607 9077</a></p>
+          <p><b>И-мэйл</b><a href="mailto:shop@gostore.mn">shop@gostore.mn</a></p>
+          <p><b>Цагийн хуваарь</b><span>Өдөр бүр 09:00–18:00</span></p>
+          <p><b>Агуулах, салбар</b><span>Улаанбаатар · Замын-Үүд · Сайншанд · Эрээн</span></p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="logo.svg" alt="GoStore.mn" width="132" height="20" loading="lazy">
+    <p>Бараа, үнэ нь жишээ: 1 ¥ ≈ 510 ₮ ханшаар тооцсон. Энэ хуудсаар захиалга үүсэхгүй, төлбөр авахгүй.</p>
+    <nav aria-label="Доод цэс"><a href="#top">Нүүр</a><a href="#cargo">Карго тооцоолуур</a><a href="#how-title">Заавар</a><a href="#faq-title">Тусламж</a></nav>
+  </div>
+</footer>
+
 
 <!-- Сагс / хадгалсан / дэлгэрэнгүй -->
 <dialog class="panel" id="panel" aria-labelledby="panel-title">
@@ -139,6 +253,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
+<script src="curation.js"></script>
 <script src="store.js"></script>
 <script src="dark.js"></script>
 <script src="robot.js"></script>
