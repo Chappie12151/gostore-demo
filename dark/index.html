@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A1D4A">
+<meta name="theme-color" content="#0D1E49" id="theme-color">
 <title>GoStore · Дэлхийн сонголт. GoStore-оор.</title>
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(){var d=document.documentElement,t=null;d.classList.add("js");try{t=localStorage.getItem("gostore-demo-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="dark.css">
+<link rel="stylesheet" href="category.css">
+<link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="cargo.css">
 <link rel="stylesheet" href="robot.css">
 </head>
 <body>
@@ -21,7 +24,7 @@
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <div class="logo-box">
-      <a class="logo" href="#top" aria-label="GoStore.mn, нүүр хуудас"><img src="logo.svg" alt="GoStore.mn" width="132" height="20"></a>
+      <a class="logo" href="#/" aria-label="GoStore.mn, нүүр хуудас"><img src="logo.svg" alt="GoStore.mn" width="132" height="20"></a>
       <span class="bot-slot" id="bot-slot" aria-hidden="true"></span>
     </div>
 
@@ -45,17 +48,29 @@
 
     <form class="hsearch" id="hsearch" role="search" autocomplete="off">
       <label class="sr" for="q">Барааны нэрээр хайх</label>
-      <input id="q" name="q" type="search" placeholder="Барааны нэрээр хайх: чихэвч, хөшиг, гутал…" enterkeyhint="search">
+      <input id="q" name="q" type="search" placeholder="Барааны нэрээр хайх…" enterkeyhint="search">
       <button type="submit" aria-label="Хайх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 4.4 12.5l4 4 1.4-1.4-4-4A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg></button>
     </form>
 
     <nav class="hacts" aria-label="Хэрэглэгчийн цэс">
-      <button class="act" type="button" data-act="track">
+      <a class="act sec2 cargo-link" href="#/cargo">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v9H2V6Zm13 3h4l3 3.500V15h-7V9ZM6 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm11 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
-        <span class="lbl">Захиалга хянах</span>
-      </button>
-      <button class="act ico" type="button" data-act="user" aria-label="Хэрэглэгч">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9Zm0 2c-4.400 0-8 2.300-8 5.200V21h16v-1.800c0-2.900-3.600-5.200-8-5.200Z"/></svg>
+        <span class="lbl">Карго үйлчилгээ</span>
+      </a>
+      <div class="pop-wrap sec2">
+        <button class="act phone" id="phoneBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="phonePop" aria-label="Утас: 8607 9077">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 2h3.200l1.600 4.600-2 1.500a12 12 0 0 0 6.500 6.500l1.500-2L22 14.200v3.200A2.600 2.600 0 0 1 19.400 20 17.400 17.400 0 0 1 4 4.600 2.600 2.600 0 0 1 6.600 2Z"/></svg>
+          <span class="lbl">8607 9077</span>
+        </button>
+        <div class="pop pop-mini" id="phonePop" hidden>
+          <span class="ttl">GoStore утас</span>
+          <a class="btn btn-main" href="tel:86079077">8607 9077 руу залгах</a>
+          <span class="hours">Өдөр бүр 09:00–18:00</span>
+        </div>
+      </div>
+      <button class="act ico sec2" type="button" data-act="viewed" aria-label="Сүүлд үзсэн бараа">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.100-5L14 10h7V3l-2.700 2.700A9 9 0 0 0 12 3Zm-1 5v5l4 2.400 1-1.700-3-1.800V8h-2Z"/></svg>
+        <b class="count" data-count="viewed" hidden>0</b>
       </button>
       <button class="act ico" type="button" data-act="saved" aria-label="Хадгалсан бараа">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.100-8-11a4.600 4.600 0 0 1 8-3 4.600 4.600 0 0 1 8 3c0 5.900-8 11-8 11Z"/></svg>
@@ -65,6 +80,33 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.600l2.200 10.200A2 2 0 0 0 9.800 16h7.900a2 2 0 0 0 2-1.600L21 8H7.700L7.200 5.600A2 2 0 0 0 5.200 4H3Zm6.500 14a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Zm8 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3Z"/></svg>
         <b class="count" data-count="cart" hidden>0</b>
       </button>
+      <div class="pop-wrap sec2">
+        <button class="act ico" id="userBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="userPop" aria-label="Хэрэглэгчийн цэс">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9Zm0 2c-4.400 0-8 2.300-8 5.200V21h16v-1.800c0-2.900-3.600-5.200-8-5.200Z"/></svg>
+        </button>
+        <div class="pop pop-mini" id="userPop" hidden>
+          <button class="mrow" type="button" data-act="user">Нэвтрэх <small>холбогдоогүй</small></button>
+          <button class="mrow" type="button" data-act="track">Захиалга хянах <small>холбогдоогүй</small></button>
+        </div>
+      </div>
+      <button class="act ico sec2" type="button" data-act="theme" aria-pressed="false" aria-label="Харанхуй горим">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-1-5h2v3h-2V2Zm0 17h2v3h-2v-3ZM2 11h3v2H2v-2Zm17 0h3v2h-3v-2ZM4.200 5.600l1.400-1.400 2.100 2.100-1.400 1.400-2.100-2.100Zm12.100 12.100 1.400-1.400 2.100 2.100-1.400 1.400-2.100-2.100ZM4.200 18.400l2.100-2.100 1.400 1.400-2.100 2.100-1.400-1.400ZM16.300 6.300l2.100-2.100 1.400 1.400-2.100 2.100-1.400-1.400Z"/></svg>
+      </button>
+      <div class="pop-wrap more-wrap">
+        <button class="act ico" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="morePop" aria-label="Бусад цэс">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+        </button>
+        <div class="pop pop-mini" id="morePop" hidden>
+          <button class="mrow" type="button" data-list="all">Бүх ангилал, бараа</button>
+          <a class="mrow" href="#/cargo">Карго үйлчилгээ</a>
+          <a class="mrow" href="tel:86079077">Залгах: 8607 9077 <small>09:00–18:00</small></a>
+          <button class="mrow" type="button" data-act="viewed">Сүүлд үзсэн <small data-count="viewed" hidden>0</small></button>
+          <button class="mrow" type="button" data-act="theme" aria-pressed="false">Харанхуй горим</button>
+          <button class="mrow" type="button" data-act="user">Нэвтрэх <small>холбогдоогүй</small></button>
+          <button class="mrow" type="button" data-act="track">Захиалга хянах <small>холбогдоогүй</small></button>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -79,7 +121,7 @@
         <p>Taobao-оос бараагаа сонгоод, захиалгаа нэг дор хянаарай.</p>
         <div class="hero-act">
           <button class="btn btn-main" type="button" data-list="all">Бараа үзэх</button>
-          <a class="btn btn-ghost" href="#cargo">Карго тооцоолох</a>
+          <a class="btn btn-ghost" href="#/cargo">Карго үйлчилгээ</a>
         </div>
       </div>
       <figure class="hero-art">
@@ -89,20 +131,13 @@
     </div>
   </section>
 
-  <!-- Хайлт, ангилал, «Бүгдийг үзэх»-ийн жагсаалт. Шүүлт идэвхтэй үед л харагдана. -->
-  <section class="sec catalog" id="grid" aria-labelledby="grid-title" hidden>
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="grid-title">Бүх бараа</h2>
-        <span class="grid-count" id="grid-count" aria-live="polite"></span>
-        <button class="sec-link" type="button" id="grid-close">Нүүр рүү буцах</button>
-      </div>
-      <div class="chips-wrap"><div class="chips" id="chips" role="group" aria-label="Ангилал сонгох"></div></div>
-      <p class="notice" id="notice" hidden></p>
-      <div class="product-grid" id="products"></div>
-      <div class="more"><button class="btn btn-line" id="more" type="button" hidden>Дахин үзүүлэх</button></div>
-    </div>
-  </section>
+  <!-- Тусдаа хуудсууд (hash routing). Нэг удаад нэг нь харагдана. -->
+  <!-- Ангиллын хуудас: category.js нь curation.js-ийн тохиргоогоор дүүргэнэ. -->
+  <section class="page catpage" id="catpage" hidden></section>
+  <!-- Барааны хуудас: product.js (gallery, төстэй бараа). -->
+  <section class="page prodpage" id="prodpage" hidden></section>
+  <!-- Карго үйлчилгээ: cargo-page.js. -->
+  <section class="page cargopage" id="cargopage" hidden></section>
 
   <!-- C. Өнөөдрийн онцлох + ангиллын sidebar -->
   <section class="sec today" aria-labelledby="today-title">
@@ -170,17 +205,15 @@
   <section class="sec cargo" id="cargo" aria-labelledby="cargo-title">
     <div class="wrap cargo-in">
       <div class="cargo-copy">
-        <h2 id="cargo-title">Карго тооцоолуур</h2>
-        <p>Ачааны жингээ оруулаад каргоны ойролцоо дүнг хараарай.</p>
-        <form class="calc" id="calc" novalidate>
-          <label for="cw">Жин (кг)<input id="cw" name="w" type="text" inputmode="decimal" placeholder="жишээ: 2.5" autocomplete="off" aria-describedby="calc-out"></label>
-          <label for="cv">Эзлэхүүн (м³) <small>заавал биш</small><input id="cv" name="v" type="text" inputmode="decimal" placeholder="жишээ: 0.2" autocomplete="off" aria-describedby="calc-out"></label>
-          <button class="btn btn-main" type="submit">Тооцоолох</button>
-        </form>
-        <div class="calc-out" id="calc-out" role="status" aria-live="polite"><span class="calc-hint">Жингээ оруулаад «Тооцоолох» дарна уу.</span></div>
-        <p class="calc-note" id="calc-note"></p>
+        <h2 id="cargo-title">Тээврийн үнэ тооцоолох</h2>
+        <p>Эрээн агуулахаас Монгол дахь хүлээн авах агуулах хүртэлх тээврийн үнийг жин, эзлэхүүнээр тооцно.</p>
+        <ul class="cargo-points">
+          <li>Жижиг илгээмж: эхэлсэн 0.5 кг тутамд 1 000 ₮</li>
+          <li>Том ачаа (70 кг-аас эхлэн эсвэл 1 м³-ээс их): 390 ¥/м³ ба 1 300 ¥/тонн-ын аль их нь</li>
+        </ul>
+        <a class="btn btn-ghost" href="#/cargo">Карго үйлчилгээний дэлгэрэнгүй</a>
       </div>
-      <figure class="cargo-art"><img src="img/pack.webp" alt="GoStore-ийн хайрцаг, уут" width="900" height="600" loading="lazy"></figure>
+      <div class="calc-card" id="home-calc"></div>
     </div>
   </section>
 
@@ -190,9 +223,9 @@
       <div class="sec-head"><h2 id="how-title">Хэрхэн захиалах вэ</h2></div>
       <ol class="steps">
         <li><img src="img/bot-hi.webp" alt="" width="520" height="520" loading="lazy"><div><b><i>1</i>Бараагаа сонгох</b><span>Нэрээр хайж эсвэл ангиллаас сонгоод сагсандаа хийнэ.</span></div></li>
-        <li><img src="img/bot-face.webp" alt="" width="520" height="520" loading="lazy"><div><b><i>2</i>Захиалгаа шалгах</b><span>Сагснаас тоо хэмжээ, барааны дүн, каргоны ойролцоо тооцоог харна.</span></div></li>
-        <li><img src="img/bot-pay.webp" alt="" width="520" height="520" loading="lazy"><div><b><i>3</i>QPay-ээр төлөх</b><span>Төлбөрийн сонголт нь QPay. Энэ жишээ хуудсанд QPay холбогдоогүй, төлбөр авахгүй.</span></div></li>
-        <li><img src="img/bot-go.webp" alt="" width="520" height="520" loading="lazy"><div><b><i>4</i>Хүлээн авах</b><span>Агуулах, салбараас очиж авах эсвэл хүргүүлэхээ захиалахдаа сонгоно.</span></div></li>
+        <li><img src="img/guide/01-order-review.webp" alt="" width="640" height="640" loading="lazy"><div><b><i>2</i>Захиалгаа шалгах</b><span>Сагснаас тоо хэмжээ, барааны дүн, каргоны ойролцоо тооцоог харна.</span></div></li>
+        <li><img src="img/guide/02-qpay-guide.webp" alt="" width="640" height="640" loading="lazy"><div><b><i>3</i>QPay-ээр төлөх</b><span>Төлбөрийн сонголт нь QPay. Зураг нь тайлбарын дүрслэл; энэ хуудсанд QPay холбогдоогүй, төлбөр авахгүй.</span></div></li>
+        <li><img src="img/guide/03-received.webp" alt="" width="640" height="640" loading="lazy"><div><b><i>4</i>Хүлээн авах</b><span>Агуулах, салбараас очиж авах эсвэл хүргүүлэхээ захиалахдаа сонгоно.</span></div></li>
       </ol>
     </div>
   </section>
@@ -213,7 +246,7 @@
           <h2 id="faq-title">Түгээмэл асуулт</h2>
           <details><summary>Аль дэлгүүрээс захиалж болох вэ?</summary><p>Одоогоор Taobao идэвхтэй. Amazon USA, Amazon Japan, 1688, Pinduoduo тун удахгүй нэмэгдэнэ.</p></details>
           <details><summary>Төлбөрөө яаж төлөх вэ?</summary><p>Төлбөрийн сонголт нь QPay. Энэ жишээ хуудсанд төлбөр авахгүй, QR код үүсгэхгүй.</p></details>
-          <details><summary>Каргоны үнэ яаж бодогдох вэ?</summary><p>Жин, том ачаанд эзлэхүүнээр бодно. Дээрх тооцоолуур жишиг тарифаар ойролцоо дүн гаргана; эцсийн дүнг GoStore баталгаажуулна.</p></details>
+          <details><summary>Каргоны үнэ яаж бодогдох вэ?</summary><p>Жижиг илгээмжид эхэлсэн 0.5 кг тутамд 1 000 ₮. 70 кг-аас эхлэх эсвэл 1 м³-ээс их ачаанд 390 ¥/м³ ба 1 300 ¥/тонн-ын аль ихээр бодно. Эцсийн төлбөрийг агуулахад хэмжсэн бодит жин, эзлэхүүнээр тогтооно.</p></details>
           <details><summary>Холбоосоор хайж болох уу?</summary><p>Одоогоор болохгүй. Барааг нэрээр нь хайна.</p></details>
           <details><summary>Сагс, хадгалсан бараа хаана хадгалагдах вэ?</summary><p>Таны хөтөч дээр хадгалагдана. Хуудсаа дахин ачаалахад хэвээр үлдэнэ.</p></details>
         </div>
@@ -233,7 +266,7 @@
   <div class="wrap foot-in">
     <img src="logo.svg" alt="GoStore.mn" width="132" height="20" loading="lazy">
     <p>Бараа, үнэ нь жишээ: 1 ¥ ≈ 510 ₮ ханшаар тооцсон. Энэ хуудсаар захиалга үүсэхгүй, төлбөр авахгүй.</p>
-    <nav aria-label="Доод цэс"><a href="#top">Нүүр</a><a href="#cargo">Карго тооцоолуур</a><a href="#how-title">Заавар</a><a href="#faq-title">Тусламж</a></nav>
+    <nav aria-label="Доод цэс"><a href="#/">Нүүр</a><a href="#/cargo">Карго үйлчилгээ</a><a href="#cargo">Тээврийн үнэ тооцоолох</a><a href="#how-title">Заавар</a><a href="#faq-title">Тусламж</a></nav>
   </div>
 </footer>
 
@@ -245,17 +278,31 @@
     <div class="panel-body" id="panel-body"></div>
   </div>
 </dialog>
-<dialog class="modal" id="modal" aria-labelledby="modal-title">
-  <button class="x modal-x" type="button" data-close aria-label="Хаах">×</button>
-  <div id="modal-body"></div>
+<dialog class="panel fdrawer" id="fdrawer" aria-labelledby="fd-title">
+  <div class="panel-in">
+    <header class="panel-head"><h2 id="fd-title">Ангилал ба шүүлтүүр</h2><button class="x" type="button" data-close aria-label="Хаах">×</button></header>
+    <div class="panel-body cp-filters" id="fd-body"></div>
+    <footer class="fd-foot"><button class="btn btn-line" type="button" data-fd-clear>Цэвэрлэх</button><button class="btn btn-main" type="button" data-fd-apply>Хэрэглэх</button></footer>
+  </div>
+</dialog>
+<!-- Барааны зураг томруулж үзэх -->
+<dialog class="lightbox" id="lightbox" aria-label="Барааны зураг томруулж үзэх">
+  <button class="x lb-x" type="button" data-close aria-label="Хаах">×</button>
+  <button class="lb-nav lb-prev" type="button" data-lb="prev" aria-label="Өмнөх зураг"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button>
+  <figure class="lb-fig"><img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="900" height="900"><figcaption id="lb-cap" aria-live="polite"></figcaption></figure>
+  <button class="lb-nav lb-next" type="button" data-lb="next" aria-label="Дараах зураг"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button>
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
 <script src="curation.js"></script>
+<script src="cargo.js"></script>
 <script src="store.js"></script>
 <script src="dark.js"></script>
+<script src="category.js"></script>
+<script src="product.js"></script>
+<script src="cargo-page.js"></script>
 <script src="robot.js"></script>
 </body>
 </html>

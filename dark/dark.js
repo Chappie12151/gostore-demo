@@ -16,13 +16,7 @@
     { country: 'Япон', items: [{ n: 'Amazon Japan' }] }
   ];
   /* «Бүгдийг үзэх»-ийн жагсаалтууд */
-  var LISTS = {
-    all: { title: 'Бүх бараа' },
-    wear: { title: 'Өвлийн сонголт', ids: C.winterWear },
-    shoes: { title: 'Гутал', cats: ['shoes', 'women-shoes'] },
-    women: { cat: 'women' },
-    men: { cat: 'men' }
-  };
+  var LISTS = { all: '#/c/all', wear: '#/c/all?col=winter', shoes: '#/c/all?col=shoes', women: '#/c/women', men: '#/c/men' };
 
   /* ---------- Мэдэгдэл ---------- */
   var toastEl = $('#toast'), toastT;
@@ -61,9 +55,6 @@
     $('#catPop').innerHTML = S.cats.map(function (c) { return catRow(c, 'cat-item'); }).join('');
     $('#side-list').innerHTML = S.cats.slice(0, 8).map(function (c) { return '<li>' + catRow(c, 'side-row') + '</li>'; }).join('');
     $('#side-more').innerHTML = S.cats.slice(8).map(function (c) { return '<li>' + catRow(c, 'side-row') + '</li>'; }).join('');
-    $('#chips').innerHTML = '<button class="chip" type="button" data-chip="all" aria-pressed="false">Бүгд</button>' + S.cats.map(function (c) {
-      return '<button class="chip" type="button" data-chip="' + esc(c.id) + '" aria-pressed="false">' + esc(c.n) + '</button>';
-    }).join('');
   }
   $('#side-toggle').addEventListener('click', function () {
     var more = $('#side-more'), open = more.hidden;
@@ -96,7 +87,7 @@
     box.innerHTML = '<button class="feature-pic" type="button" data-open="' + p.id + '" aria-label="Дэлгэрэнгүй: ' + esc(p.n) + '"><img src="img/' + esc(p.img) + '" alt="' + esc(p.n) + '" width="447" height="520" loading="lazy"></button>' +
       '<div class="feature-info"><span class="eyebrow" id="today-title">Өнөөдрийн онцлох</span><h2>' + esc(p.n) + '</h2><span class="meta">' + esc(S.catName(p.c)) + ' · ' + esc(p.source) + '</span>' +
       '<p class="price">' + S.fmt(p.mnt) + '</p>' +
-      '<ul><li>Жин ойролцоогоор ' + p.w + ' кг</li><li>Каргоны ойролцоо тооцоо ≈ ' + S.fmt(c.mnt) + '</li><li>Карготой нийт ≈ ' + S.fmt(p.mnt + c.mnt) + '</li></ul>' +
+      '<ul><li>Жин ойролцоогоор ' + p.w + ' кг</li>' + (c.mnt != null ? '<li>Каргоны ойролцоо тооцоо ≈ ' + S.fmt(c.mnt) + '</li><li>Карготой ойролцоогоор ≈ ' + S.fmt(p.mnt + c.mnt) + '</li>' : '<li>Каргоны дүнг эзлэхүүнээр тооцно</li>') + '</ul>' +
       '<div class="feature-act"><button class="btn btn-main" type="button" data-add="' + p.id + '">Сагслах</button><button class="btn btn-line" type="button" data-open="' + p.id + '">Дэлгэрэнгүй</button>' + heartBtn(p) + '</div></div>';
   }
 
@@ -120,68 +111,36 @@
     renderTyped('women'); renderTyped('men');
   }
 
-  /* ---------- Жагсаалт: хайлт, ангилал, «Бүгдийг үзэх» ---------- */
-  var catalog = $('#grid');
-  var state = { q: '', cat: 'all', ids: null, cats: null, title: '', limit: PAGE };
-  function currentList() {
-    if (state.ids) return S.pick(state.ids);
-    return S.query({ q: state.q, cat: state.q ? 'all' : state.cat, cats: state.q ? null : state.cats });
-  }
-  function renderCatalog() {
-    var list = currentList();
-    $('#grid-title').textContent = state.q ? '«' + state.q + '» хайлтын үр дүн' : (state.title || (state.cat === 'all' ? 'Бүх бараа' : S.catName(state.cat)));
-    $('#grid-count').textContent = list.length + ' бараа';
-    $('#products').innerHTML = list.length ? cards(list.slice(0, state.limit)) : '<div class="empty">Олдсонгүй. Өөр үгээр хайх эсвэл ангиллаа сольж үзээрэй.</div>';
-    var rest = list.length - state.limit;
-    $('#more').hidden = rest <= 0;
-    $('#more').textContent = 'Дахин үзүүлэх (' + Math.min(PAGE, rest) + ')';
-    var plain = !state.q && !state.ids && !state.cats;
-    $$('#chips .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(plain && b.getAttribute('data-chip') === state.cat)); });
-  }
-  function setNotice(msg) { var n = $('#notice'); n.hidden = !msg; n.textContent = msg || ''; }
-  function openList(o) {
-    state.q = o.q || ''; state.cat = o.cat || 'all'; state.ids = o.ids || null; state.cats = o.cats || null; state.title = o.title || ''; state.limit = PAGE;
-    if (!state.q) $('#q').value = '';
-    setNotice(o.notice || '');
-    catalog.hidden = false;
-    renderCatalog(); layout(); reveal();
-    catalog.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  }
-  function closeList() {
-    catalog.hidden = true; state.q = ''; $('#q').value = ''; setNotice('');
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-  }
-  $('#grid-close').addEventListener('click', closeList);
-
+  /* ---------- Хайлт: «Бүх бараа» хуудсанд q шүүлтээр нээнэ ---------- */
   $('#hsearch').addEventListener('submit', function (e) {
     e.preventDefault();
     var v = $('#q').value.trim();
     closePops();
-    if (S.isLink(v)) return openList({ notice: 'Холбоосоор хайх боломж одоогоор байхгүй. Барааны нэрээр хайна уу, жишээ нь «гутал».' });
-    openList({ q: v });
+    if (S.isLink(v)) return toast('Холбоосоор хайх боломж одоогоор байхгүй. Барааны нэрээр хайна уу, жишээ нь «гутал».');
+    go(build({ cat: 'all', q: v.slice(0, 80) }));
   });
 
-  /* ---------- E, F. Слайд ---------- */
+  /* ---------- Слайд баннер (нүүр болон ангиллын хуудсанд нийтлэг) ---------- */
   var sliderSvg = {
     prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg>',
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg>',
     toggle: '<svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
   };
-  function slider(el, slides) {
-    slides = slides.map(function (s) { return { s: s, p: S.byId(s.id) }; }).filter(function (x) { return x.p; });
-    if (!slides.length) { el.hidden = true; return; }
-    var n = slides.length, i = 0, timer = 0, userPaused = reduce, hover = false, visible = true;
-    el.setAttribute('role', 'region'); el.setAttribute('aria-roledescription', 'слайд баннер'); el.setAttribute('aria-label', el.getAttribute('data-label'));
-    el.innerHTML = slides.map(function (x, k) {
-      return '<div class="slide" role="group" aria-roledescription="слайд" aria-label="' + (k + 1) + ' / ' + n + '"><b>' + esc(x.s.title) + '</b><span>' + esc(x.s.text) + '</span>' +
-        '<div class="slide-pic"><img src="img/' + esc(x.p.img) + '" alt="' + esc(x.p.n) + '" width="300" height="300" loading="lazy"></div>' +
-        '<button class="btn btn-main" type="button" data-open="' + x.p.id + '">' + 'Бараа үзэх</button></div>';
-    }).join('') +
+  /* htmls: слайд бүрийн дотоод HTML. Тус бүр өөрийн index, timer, удирдлагатай. destroy() буцаана. */
+  function makeSlider(el, htmls, label) {
+    var n = htmls.length;
+    if (!n) { el.hidden = true; el.innerHTML = ''; return { destroy: function () {} }; }
+    el.hidden = false;
+    var i = 0, timer = 0, userPaused = reduce, hover = false, visible = true, dead = false, io = null;
+    el.setAttribute('role', 'region'); el.setAttribute('aria-roledescription', 'слайд баннер'); el.setAttribute('aria-label', label);
+    el.innerHTML = htmls.map(function (h, k) {
+      return '<div class="slide" role="group" aria-roledescription="слайд" aria-label="' + (k + 1) + ' / ' + n + '">' + h + '</div>';
+    }).join('') + (n < 2 ? '' :
       '<div class="slider-ui"><button class="sl-btn" type="button" data-sl="prev" aria-label="Өмнөх слайд">' + sliderSvg.prev + '</button>' +
-      '<div class="sl-dots">' + slides.map(function (x, k) { return '<button class="sl-dot" type="button" data-sl="' + k + '" aria-label="' + (k + 1) + '-р слайд"></button>'; }).join('') + '</div>' +
+      '<div class="sl-dots">' + htmls.map(function (x, k) { return '<button class="sl-dot" type="button" data-sl="' + k + '" aria-label="' + (k + 1) + '-р слайд"></button>'; }).join('') + '</div>' +
       (reduce ? '' : '<button class="sl-btn" type="button" data-sl="toggle" aria-pressed="false" aria-label="Автомат солихыг зогсоох">' + sliderSvg.toggle + '</button>') +
-      '<button class="sl-btn" type="button" data-sl="next" aria-label="Дараах слайд">' + sliderSvg.next + '</button></div>';
-    var els = $$('.slide', el), dots = $$('.sl-dot', el), tog = $('[data-sl="toggle"]', el);
+      '<button class="sl-btn" type="button" data-sl="next" aria-label="Дараах слайд">' + sliderSvg.next + '</button></div>');
+    var els = $$('.slide', el), dots = $$('.sl-dot', el);
     function show(k) {
       i = (k + n) % n;
       els.forEach(function (s, j) { var on = j === i; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); });
@@ -189,10 +148,10 @@
     }
     function play() {
       clearInterval(timer); timer = 0;
-      if (userPaused || hover || !visible || document.hidden || n < 2) return;
+      if (dead || userPaused || hover || !visible || document.hidden || n < 2) return;
       timer = setInterval(function () { show(i + 1); }, 7000);
     }
-    el.addEventListener('click', function (e) {
+    function onClick(e) {
       var b = e.target.closest('[data-sl]'); if (!b) return;
       var a = b.getAttribute('data-sl');
       if (a === 'prev') show(i - 1); else if (a === 'next') show(i + 1);
@@ -202,38 +161,37 @@
         b.setAttribute('aria-label', userPaused ? 'Автомат солихыг үргэлжлүүлэх' : 'Автомат солихыг зогсоох');
       } else show(+a);
       play();
-    });
-    el.addEventListener('mouseenter', function () { hover = true; play(); });
-    el.addEventListener('mouseleave', function () { hover = false; play(); });
-    el.addEventListener('focusin', function () { hover = true; play(); });
-    el.addEventListener('focusout', function (e) { if (!el.contains(e.relatedTarget)) { hover = false; play(); } });
+    }
+    function onEnter() { hover = true; play(); }
+    function onLeave() { hover = false; play(); }
+    function onOut(e) { if (!el.contains(e.relatedTarget)) { hover = false; play(); } }
+    el.addEventListener('click', onClick);
+    el.addEventListener('mouseenter', onEnter); el.addEventListener('mouseleave', onLeave);
+    el.addEventListener('focusin', onEnter); el.addEventListener('focusout', onOut);
     document.addEventListener('visibilitychange', play);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; play(); }).observe(el);
+    if ('IntersectionObserver' in window) { io = new IntersectionObserver(function (en) { visible = en[0].isIntersecting; play(); }); io.observe(el); }
     show(0); play();
-    void tog;
+    return {
+      destroy: function () {
+        dead = true; clearInterval(timer);
+        el.removeEventListener('click', onClick);
+        el.removeEventListener('mouseenter', onEnter); el.removeEventListener('mouseleave', onLeave);
+        el.removeEventListener('focusin', onEnter); el.removeEventListener('focusout', onOut);
+        document.removeEventListener('visibilitychange', play);
+        if (io) io.disconnect();
+      }
+    };
+  }
+  function slider(el, slides) {
+    makeSlider(el, slides.map(function (s) { return { s: s, p: S.byId(s.id) }; }).filter(function (x) { return x.p; }).map(function (x) {
+      return '<b>' + esc(x.s.title) + '</b><span>' + esc(x.s.text) + '</span>' +
+        '<div class="slide-pic"><img src="img/' + esc(x.p.img) + '" alt="' + esc(x.p.n) + '" width="300" height="300" loading="lazy"></div>' +
+        '<button class="btn btn-main" type="button" data-open="' + x.p.id + '">Бараа үзэх</button>';
+    }), el.getAttribute('data-label'));
   }
 
-  /* ---------- I. Карго тооцоолуур (store.js-ийн cargo() дүрэм) ---------- */
-  var CFG = S.CFG;
-  var num = function (v) { v = String(v).trim().replace(',', '.'); return v === '' ? null : (/^\d*\.?\d+$/.test(v) || /^\d+\.$/.test(v) ? parseFloat(v) : NaN); };
-  $('#calc-note').textContent = 'Ойролцоо тооцоо. Тариф нь энэ жишээ хуудсын тохиргоо (0.5 кг тутам ' + S.fmt(CFG.stepMnt) + '; ' + CFG.limitKg + ' кг-аас дээш эсвэл ' + CFG.limitM3 + ' м³-ээс их ачааг тонн, м³-ээр) бөгөөд GoStore-ийн одоогийн албан ёсны тариф гэж баталгаажаагүй.';
-  $('#calc').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var wi = $('#cw'), vi = $('#cv'), out = $('#calc-out'), w = num(wi.value), v = num(vi.value), err = '';
-    wi.removeAttribute('aria-invalid'); vi.removeAttribute('aria-invalid');
-    if (w === null) { err = 'Жингээ оруулна уу.'; wi.setAttribute('aria-invalid', 'true'); }
-    else if (isNaN(w) || w <= 0) { err = 'Жин 0-ээс их тоо байх ёстой, жишээ нь 2.5.'; wi.setAttribute('aria-invalid', 'true'); }
-    else if (w > 30000) { err = 'Жин хэт их байна. 30 000 кг-аас бага утга оруулна уу.'; wi.setAttribute('aria-invalid', 'true'); }
-    else if (v !== null && (isNaN(v) || v < 0 || v > 200)) { err = 'Эзлэхүүн 0–200 м³ хооронд тоо байх ёстой, эсвэл хоосон орхино уу.'; vi.setAttribute('aria-invalid', 'true'); }
-    if (err) { out.innerHTML = '<span class="calc-err">' + esc(err) + '</span>'; (wi.hasAttribute('aria-invalid') ? wi : vi).focus(); return; }
-    var c = S.cargo(w, v || 0), how;
-    if (c.large) how = 'Том ачаа: тонн тутам ' + CFG.tonne + ' ¥ эсвэл м³ тутам ' + CFG.m3 + ' ¥-ийн аль ихээр, 1 ¥ ≈ ' + CFG.rate + ' ₮.';
-    else how = Math.round(c.mnt / CFG.stepMnt) + ' × 0.5 кг, 0.5 кг тутам ' + S.fmt(CFG.stepMnt) + '.';
-    out.innerHTML = '<span class="calc-sum">≈ ' + S.fmt(c.mnt) + '</span><span class="calc-how">' + esc(how) + '</span>';
-  });
-
-  /* ---------- Хадгалсан, сагс, дэлгэрэнгүй ---------- */
-  var panel = $('#panel'), panelBody = $('#panel-body'), modal = $('#modal'), mode = '';
+  /* ---------- Хадгалсан, сагс, сүүлд үзсэн ---------- */
+  var panel = $('#panel'), panelBody = $('#panel-body'), mode = '';
   function lineHtml(p, extra) {
     return '<div class="line"><img src="img/' + esc(p.img) + '" alt="" width="64" height="64"><div><b>' + esc(p.n) + '</b><span class="u">' + S.fmt(p.mnt) + ' · ' + esc(p.source) + '</span>' + extra + '</div></div>';
   }
@@ -248,7 +206,7 @@
       panelBody.innerHTML = lines.map(function (l) {
         return lineHtml(l.p, '<div class="line-act"><div class="qty"><button type="button" data-dec="' + l.p.id + '" aria-label="Хасах">−</button><output aria-label="Тоо">' + l.q + '</output><button type="button" data-inc="' + l.p.id + '" aria-label="Нэмэх">+</button></div><button class="lnk" type="button" data-del="' + l.p.id + '">Устгах</button><span class="line-price">' + S.fmt(l.p.mnt * l.q) + '</span></div>');
       }).join('') +
-        '<div class="sum"><div><span>Барааны дүн</span><span>' + S.fmt(t.goods) + '</span></div><div><span>Каргоны тооцоо (жишиг)</span><span>≈ ' + S.fmt(t.cargo) + '</span></div><div class="tot"><span>Нийт ≈</span><span>' + S.fmt(t.total) + '</span></div><small>Каргоны дүн нь жишиг тарифаар бодсон ойролцоо тооцоо.</small></div>' +
+        '<div class="sum"><div><span>Барааны дүн</span><span>' + S.fmt(t.goods) + '</span></div><div><span>Каргоны ойролцоо тооцоо</span><span>≈ ' + S.fmt(t.cargo) + '</span></div><div class="tot"><span>Нийт ≈</span><span>' + S.fmt(t.total) + '</span></div><small>Карго: Эрээн агуулахаас Монгол хүртэл, эхэлсэн 0.5 кг тутамд 1 000 ₮. Эзлэхүүн мэдэгдээгүй тул ойролцоо; эцсийн дүнг агуулахад хэмжсэн жин, эзлэхүүнээр тогтооно.' + (t.open ? ' ' + t.open + ' барааны каргыг эзлэхүүнээр тооцох тул энэ дүнд ороогүй.' : '') + '</small></div>' +
         '<button class="btn btn-main checkout" type="button" data-checkout>Захиалга баталгаажуулах</button><div id="demo-box"></div>';
     } else if (mode === 'saved') {
       $('#panel-title').textContent = 'Хадгалсан бараа (' + S.saved.count() + ')';
@@ -259,31 +217,151 @@
       panelBody.innerHTML = list.map(function (p) {
         return lineHtml(p, '<div class="line-act"><button class="btn btn-line" type="button" data-add="' + p.id + '">Сагслах</button><button class="lnk" type="button" data-save="' + p.id + '">Хасах</button></div>');
       }).join('');
+    } else if (mode === 'viewed') {
+      $('#panel-title').textContent = 'Сүүлд үзсэн (' + S.viewed.count() + ')';
+      var seen = S.viewed.list();
+      if (!seen.length) {
+        panelBody.innerHTML = '<div class="panel-empty"><p>Үзсэн бараа алга. Барааны дэлгэрэнгүйг нээхэд энд бүртгэгдэнэ.</p><button class="btn btn-main" type="button" data-close data-list="all">Бараа үзэх</button></div>'; return;
+      }
+      panelBody.innerHTML = '<div class="panel-tools"><button class="lnk" type="button" data-viewed-clear>Түүх цэвэрлэх</button></div>' + seen.map(function (p) {
+        return lineHtml(p, '<div class="line-act"><button class="btn btn-line" type="button" data-close data-open="' + p.id + '">Дэлгэрэнгүй</button><button class="lnk" type="button" data-add="' + p.id + '">Сагслах</button></div>');
+      }).join('');
     }
   }
   function openPanel(m) { mode = m; closePops(); renderPanel(); if (!panel.open) panel.showModal(); }
-  function openDetail(id) {
-    var p = S.byId(id); if (!p) return;
-    var c = S.cargo(p.w), saved = S.saved.has(p.id);
-    $('#modal-body').innerHTML = '<div class="detail"><div class="pic"><img src="img/' + esc(p.img) + '" alt="' + esc(p.n) + '" width="400" height="400"></div><div class="info">' +
-      '<span><i class="src">' + esc(p.source) + '</i></span><h2 id="modal-title">' + esc(p.n) + '</h2>' + (p.e ? '<p class="en">' + esc(p.e) + '</p>' : '') +
-      '<p class="price' + (p.sale ? ' sale' : '') + '">' + (p.old ? '<span class="old">' + S.fmt(p.old) + '</span>' : '') + S.fmt(p.mnt) + '</p>' +
-      '<div class="kv"><div><span>Ангилал</span><b>' + esc(S.catName(p.c)) + '</b></div><div><span>Жин</span><b>' + p.w + ' кг</b></div><div><span>Каргоны тооцоо (жишиг)</span><b>≈ ' + S.fmt(c.mnt) + '</b></div><div><span>Карготой ≈</span><b>' + S.fmt(p.mnt + c.mnt) + '</b></div></div>' +
-      '<div class="detail-act"><button class="btn btn-main" type="button" data-add="' + p.id + '">Сагслах</button><button class="btn btn-line" type="button" data-save="' + p.id + '" aria-pressed="' + saved + '">' + (saved ? 'Хадгалсан ✓' : 'Хадгалах') + '</button></div>' +
-      '<small>' + (p.sale ? 'Хямдралын үнэ нь жишээ санал. ' : '') + 'Өнгө, хэмжээ сонгох өгөгдөл энэ жишээнд байхгүй.</small></div></div>';
-    if (!modal.open) modal.showModal();
+  /* Барааны дэлгэрэнгүй нь тусдаа хуудас (#/p/<id>): product.js */
+  function openDetail(id) { if (S.byId(id)) go('#/p/' + id); }
+  panel.addEventListener('click', function (e) { if (e.target === panel) panel.close(); });
+
+  /* ---------- Чиглүүлэлт (hash) ----------
+     #/ нүүр · #/c/<ангилал>?sub=&col=&min=&max=&sale=1&sort=&q= · #/p/<барааны id> · #/cargo */
+  var SORTS = ['price-asc', 'price-desc', 'name'];
+  function build(f) {
+    var qs = [];
+    if (f.q) qs.push('q=' + encodeURIComponent(f.q));
+    if (f.sub) qs.push('sub=' + encodeURIComponent(f.sub));
+    if (f.col && f.col.length) qs.push('col=' + f.col.map(encodeURIComponent).join(','));
+    if (f.min != null) qs.push('min=' + f.min);
+    if (f.max != null) qs.push('max=' + f.max);
+    if (f.sale) qs.push('sale=1');
+    if (f.sort) qs.push('sort=' + f.sort);
+    return '#/c/' + f.cat + (qs.length ? '?' + qs.join('&') : '');
   }
-  [panel, modal].forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); });
+  function parse(hash) {
+    var home = { view: 'home', key: '#/', anchor: '' };
+    if (hash.indexOf('#/') !== 0) { home.anchor = hash.slice(1); return home; }
+    var s = hash.slice(2), qi = s.indexOf('?'), path = qi < 0 ? s : s.slice(0, qi), qs;
+    try { qs = new URLSearchParams(qi < 0 ? '' : s.slice(qi + 1)); } catch (e) { return home; }
+    var int = function (k) { var v = qs.get(k); return v !== null && /^\d{1,9}$/.test(v) ? +v : null; };
+    if (path === 'cargo') return { view: 'cargo', key: '#/cargo', anchor: '' };
+    var pm = /^p\/(\d{1,6})$/.exec(path), pid = pm ? +pm[1] : int('p');   // ?p= нь хуучин холбоосын хэлбэр
+    if (pid !== null && S.byId(pid) && !S.byId(pid).hidden) return { view: 'prod', id: pid, key: '#/p/' + pid, anchor: '', legacy: !pm };
+    var m = /^c\/([\w-]+)$/.exec(path);
+    if (!m || (m[1] !== 'all' && !S.catName(m[1]))) return home;
+    var f = {
+      cat: m[1], q: (qs.get('q') || '').trim().slice(0, 80), sub: qs.get('sub') || '',
+      col: (qs.get('col') || '').split(',').filter(function (k, i, a) { return k && S.collection(k) && a.indexOf(k) === i; }),
+      min: int('min'), max: int('max'), sale: qs.get('sale') === '1', sort: SORTS.indexOf(qs.get('sort')) > -1 ? qs.get('sort') : ''
+    };
+    return { view: 'cat', f: f, key: build(f), anchor: '' };
+  }
+  /* Байрлал, ачаалсан барааны тоог session-д хадгална: буцах, refresh хийхэд сэргээнэ. */
+  var pos = (function () {
+    var K = 'gostore-dark-pos', m = {};
+    try { m = JSON.parse(sessionStorage.getItem(K) || '{}') || {}; } catch (e) { m = {}; }
+    return { get: function (k) { return m[k]; }, set: function (k, v) { m[k] = v; try { sessionStorage.setItem(K, JSON.stringify(m)); } catch (e) {} } };
+  })();
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  var main = $('#top');
+  /* Хуудас бүрийн модуль: show/hide/count. Дараа ачаалагдах файлууд window дээр бүртгэнэ. */
+  var MODS = { cat: 'GoCat', prod: 'GoProd', cargo: 'GoCargoPage' }, PAGE_EL = { cat: $('#catpage'), prod: $('#prodpage'), cargo: $('#cargopage') };
+  var mod = function (view) { return MODS[view] ? window[MODS[view]] : null; };
+  var HOME_TITLE = document.title;
+  var cur = null, linkNav = false, navOpt = null, restoring = false;
+  function go(hash, opt) {
+    var before = location.href;
+    linkNav = true; navOpt = opt || null;
+    location.hash = hash;
+    if (location.href === before) { linkNav = false; navOpt = null; }
+  }
+  function jump(y) { window.scrollTo({ top: y, behavior: 'instant' }); }
+  function route() {
+    var r = parse(location.hash), prev = cur, byLink = linkNav, opt = navOpt || {};
+    linkNav = false; navOpt = null; cur = r;
+    if (r.legacy) { try { history.replaceState(null, '', r.key); } catch (e) {} }
+    if (prev && prev.key === r.key) return;
+    var sameCat = !!prev && prev.view === 'cat' && r.view === 'cat' && prev.f.cat === r.f.cat;
+    var saved = byLink ? null : pos.get(r.key);
+    var done = function () { layout(); if (saved) jump(saved.y); restoring = false; };
+    closePops();
+    if (panel.open) panel.close();
+    if (prev && prev.view !== r.view && mod(prev.view)) mod(prev.view).hide();
+    main.setAttribute('data-view', r.view);
+    Object.keys(PAGE_EL).forEach(function (k) { PAGE_EL[k].hidden = k !== r.view; });
+    $$('.cargo-link').forEach(function (a) { if (r.view === 'cargo') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    restoring = true;
+    $('#q').value = r.view === 'cat' ? r.f.q || '' : '';
+    if (r.view === 'cat') {
+      if (!saved && !sameCat) jump(0);
+      mod('cat').show(r.f, {
+        same: sameCat, want: saved ? saved.n : 0,
+        done: function () { layout(); if (saved) jump(saved.y); else if (sameCat) mod('cat').settle(opt.to); restoring = false; }
+      });
+    } else if (r.view === 'prod') {
+      if (!saved) jump(0);
+      mod('prod').show(r.id, { want: saved ? saved.n : 0, done: done });
+    } else if (r.view === 'cargo') {
+      mod('cargo').show();
+      if (!saved) jump(0);
+      done();
+    } else {
+      document.title = HOME_TITLE;
+      layout(); reveal();
+      var a = r.anchor && document.getElementById(r.anchor);
+      if (a) a.scrollIntoView({ behavior: 'instant', block: 'start' }); else jump(saved ? saved.y : 0);
+      reveal(); restoring = false;
+    }
+  }
+  window.addEventListener('hashchange', route);
+  var saveTick = false;
+  window.addEventListener('scroll', function () {
+    if (saveTick || restoring || !cur) return; saveTick = true;
+    setTimeout(function () {
+      saveTick = false;
+      if (!cur || restoring) return;
+      var m = mod(cur.view);
+      pos.set(cur.key, { y: Math.round(window.scrollY), n: m && m.count ? m.count() : 0 });
+    }, 120);
+  }, { passive: true });
+
+  /* ---------- Light / dark ---------- */
+  var root = document.documentElement, THEME_KEY = 'gostore-demo-theme', themeT;
+  function paintTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    $$('[data-act="theme"]').forEach(function (b) { b.setAttribute('aria-pressed', String(dark)); });
+    var tc = $('#theme-color'); if (tc) tc.setAttribute('content', dark ? '#111925' : '#0D1E49');
+  }
+  function setTheme(t, save) {
+    if (!reduce) { root.classList.add('theming'); clearTimeout(themeT); themeT = setTimeout(function () { root.classList.remove('theming'); }, 300); }
+    root.setAttribute('data-theme', t);
+    if (save) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
+    paintTheme();
+  }
+  /* Сонголт хадгалаагүй үед системийн theme-ийг дагана */
+  var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  if (mq && mq.addEventListener) mq.addEventListener('change', function (e) {
+    var st = null; try { st = localStorage.getItem(THEME_KEY); } catch (er) {}
+    if (st !== 'dark' && st !== 'light') setTheme(e.matches ? 'dark' : 'light', false);
+  });
 
   /* ---------- Үндсэн click удирдлага ---------- */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open],[data-add],[data-save],[data-chip],[data-cat],[data-type],[data-list],[data-act],[data-close],[data-store],[data-dec],[data-inc],[data-del],[data-checkout],#more');
+    var link = e.target.closest('a[href^="#/"]');
+    if (link) { e.preventDefault(); closePops(); return go(link.getAttribute('href')); }
+    var t = e.target.closest('[data-open],[data-add],[data-save],[data-cat],[data-type],[data-list],[data-act],[data-close],[data-store],[data-dec],[data-inc],[data-del],[data-checkout],[data-viewed-clear]');
     if (!t) return;
     if (t.hasAttribute('data-close')) { var d = t.closest('dialog'); if (d) d.close(); }
-    if (t.hasAttribute('data-list')) {
-      var L = LISTS[t.getAttribute('data-list')] || LISTS.all;
-      return openList({ cat: L.cat, ids: L.ids, cats: L.cats, title: L.title });
-    }
+    if (t.hasAttribute('data-list')) { closePops(); return go(LISTS[t.getAttribute('data-list')] || LISTS.all); }
     if (t.hasAttribute('data-open')) return openDetail(+t.getAttribute('data-open'));
     if (t.hasAttribute('data-add')) {
       S.cart.add(+t.getAttribute('data-add'), 1);
@@ -291,8 +369,7 @@
       toast('Сагсанд нэмлээ'); return;
     }
     if (t.hasAttribute('data-save')) { toast(S.saved.toggle(+t.getAttribute('data-save')) ? 'Хадгаллаа' : 'Хадгалснаас хаслаа'); return; }
-    if (t.hasAttribute('data-chip')) { state.q = ''; $('#q').value = ''; state.cat = t.getAttribute('data-chip'); state.ids = state.cats = null; state.title = ''; state.limit = PAGE; setNotice(''); renderCatalog(); return; }
-    if (t.hasAttribute('data-cat')) { closePops(); return openList({ cat: t.getAttribute('data-cat') }); }
+    if (t.hasAttribute('data-cat')) { closePops(); return go('#/c/' + t.getAttribute('data-cat')); }
     if (t.hasAttribute('data-type')) { var k = t.getAttribute('data-sec'); typeState[k] = t.getAttribute('data-type'); renderTyped(k); var pr = $('#' + k + '-types [aria-pressed="true"]'); if (pr) pr.focus(); return; }
     if (t.hasAttribute('data-store')) { closePops(); toast(t.getAttribute('data-store') + ' идэвхтэй эх үүсвэр байна.'); return; }
     if (t.hasAttribute('data-dec')) { var a = +t.getAttribute('data-dec'); S.cart.set(a, S.cart.qty(a) - 1); return; }
@@ -301,17 +378,21 @@
     if (t.hasAttribute('data-checkout')) {
       $('#demo-box').innerHTML = '<div class="demo-box"><b>Энэ бол жишээ дэлгүүр</b>Төлбөр авахгүй, захиалга үүсгэхгүй. QPay холбогдоогүй тул QR код гаргаагүй, төлбөр хийгдсэн гэж харуулахгүй.</div>'; return;
     }
-    if (t.id === 'more') { state.limit += PAGE; renderCatalog(); return; }
+    if (t.hasAttribute('data-viewed-clear')) { S.viewed.clear(); toast('Үзсэн түүхийг цэвэрлэлээ'); return; }
     var act = t.getAttribute('data-act');
+    if (act) closePops();
     if (act === 'cart') openPanel('cart');
     else if (act === 'saved') openPanel('saved');
+    else if (act === 'viewed') openPanel('viewed');
+    else if (act === 'theme') setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     else if (act === 'track') toast('Захиалга хянах хэсэг энэ жишээнд холбогдоогүй байна.');
-    else if (act === 'user') toast('Нэвтрэх хэсэг энэ жишээнд холбогдоогүй байна.');
+    else if (act === 'user') toast('Нэвтрэх хэсэг энэ жишээнд холбогдоогүй байна. Нэвтрэлт хийгдээгүй.');
   });
 
   /* ---------- Тоо, зүрх шинэчлэх ---------- */
   function sync() {
-    var c = S.cart.count(), s = S.saved.count();
+    var c = S.cart.count(), s = S.saved.count(), v = S.viewed.count();
+    $$('[data-count="viewed"]').forEach(function (el) { el.textContent = v; el.hidden = !v; });
     $$('[data-count="cart"]').forEach(function (el) { el.textContent = c; el.hidden = !c; });
     $$('[data-count="saved"]').forEach(function (el) { el.textContent = s; el.hidden = !s; });
     $$('[data-save][aria-pressed]').forEach(function (b) {
@@ -329,6 +410,7 @@
   var rev = $$('main > .sec > .wrap');
   rev.forEach(function (el) { el.classList.add('reveal'); });
   function reveal() {
+    if (main.getAttribute('data-view') !== 'home') return;
     rev.forEach(function (el) {
       if (!el.classList.contains('in') && (reduce || el.getBoundingClientRect().top < window.innerHeight * 0.96)) el.classList.add('in');
     });
@@ -348,8 +430,17 @@
   /* ---------- Эхлүүлэх ---------- */
   bindPop($('#storeBtn'), $('#storePop'));
   bindPop($('#catBtn'), $('#catPop'));
+  bindPop($('#phoneBtn'), $('#phonePop'));
+  bindPop($('#userBtn'), $('#userPop'));
+  bindPop($('#moreBtn'), $('#morePop'));
+  $('.skip').addEventListener('click', function (e) { e.preventDefault(); main.setAttribute('tabindex', '-1'); main.focus(); });
   renderStores(); renderCats(); renderHome();
   slider($('#wear-slider'), C.wearSlides);
   slider($('#shoe-slider'), C.shoeSlides);
-  sync(); layout(); reveal();
+  paintTheme(); sync(); layout();
+
+  /* Ангиллын хуудас (category.js) эдгээрийг дахин ашиглана */
+  window.GoUI = { heartBtn: heartBtn, $: $, $$: $$, esc: esc, reduce: reduce, card: card, cards: cards, makeSlider: makeSlider, go: go, build: build, toast: toast, layout: layout, hdr: hdr };
+  /* category.js ачаалагдсаны дараа эхний чиглүүлэлтийг хийнэ */
+  document.addEventListener('DOMContentLoaded', function () { route(); reveal(); });
 })();

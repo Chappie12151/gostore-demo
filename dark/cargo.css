@@ -1,0 +1,110 @@
+/* GoStore · Dark. «Карго үйлчилгээ» хуудас ба тээврийн үнийн тооцоолуур. Token, товч нь dark.css-ийнх. */
+
+/* ---------- Тооцоолуур (нүүр болон карго хуудсанд ижил) ---------- */
+.calc-card{padding:16px;border-radius:var(--gs-panel-radius);background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.cf{display:grid;gap:4px;min-width:0;font-size:var(--gs-text-sm);font-weight:600;color:var(--text-soft)}
+.cf small,.cf-mode legend small{font-weight:500;color:var(--text-muted)}
+.cf input,.cf select{width:100%;min-height:44px;padding:0 12px;border-radius:var(--gs-btn-radius);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:15px}
+.cf input[aria-invalid=true]{border-color:var(--gs-sale);box-shadow:0 0 0 2px rgba(255,83,94,.3)}
+.cf-mode{grid-column:1/-1;display:grid;gap:10px;margin:0;padding:12px;border:1px solid var(--border);border-radius:var(--gs-btn-radius);min-width:0}
+.cf-mode legend{padding:0 6px;font-size:var(--gs-text-sm);font-weight:700;color:var(--text-soft)}
+.seg{display:inline-flex;justify-self:start;border:1px solid var(--border-strong);border-radius:var(--gs-btn-radius);overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:13px;font-weight:700;color:var(--text-soft)}
+.seg input:checked+span{background:var(--chip-on);color:#fff;box-shadow:inset 0 -3px 0 var(--accent)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:-3px}
+.cf-dims{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:end}
+.cf-dims[hidden],.cf-m3[hidden]{display:none}
+.cf-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cf-vol{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.cform .btn{min-height:46px}
+.cout{margin-top:12px;min-height:76px;padding:12px 14px;border-radius:var(--gs-btn-radius);background:var(--surface-soft);border:1px solid var(--border)}
+.cout-hint{font-size:13px;color:var(--text-muted)}
+.cout-err{font-size:13px;font-weight:700;color:var(--gs-sale)}
+.cout-sum{font-size:26px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.cout-sum.cout-open{font-size:18px;color:var(--tint-text)}
+.cout-rows{display:grid;gap:4px;margin:8px 0 0;font-size:13px}
+.cout-rows div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cout-rows dt{color:var(--text-muted)}
+.cout-rows dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.cout-warn{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--tint);border:1px solid var(--tint-border);color:var(--tint-text);font-size:var(--gs-text-sm);line-height:1.5}
+.cnote{margin-top:10px;font-size:var(--gs-text-xs);line-height:1.5;color:var(--text-muted)}
+
+/* Нүүрний хэсэг */
+.cargo-in{grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:start}
+.cargo-copy{display:grid;gap:12px;justify-items:start}
+.cargo-copy>p{margin-top:0}
+.cargo-points{display:grid;gap:6px;font-size:13px;color:#D2E1F8}
+.cargo-points li{padding-left:14px;position:relative}
+.cargo-points li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* ---------- Карго хуудас ---------- */
+.cg-hero{background:var(--hero-bg);color:#fff}
+.cg-hero-in{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:center;padding:32px 0}
+.cg-hero-copy{display:grid;gap:12px;justify-items:start}
+.cg-hero .eyebrow{color:var(--gs-orange-soft)}
+.cg-hero h1{font-size:34px;line-height:1.18;font-weight:700;letter-spacing:-.01em;max-width:18em}
+.cg-hero p{font-size:15px;line-height:1.55;color:#D2E1F8;max-width:40em}
+.cg-hero-note{padding:10px 12px;border-radius:var(--gs-btn-radius);background:rgba(8,20,51,.45);border:1px solid rgba(169,203,245,.28);font-size:14px!important;color:#fff!important;font-weight:600}
+.cg-hero-art{border-radius:var(--gs-panel-radius);overflow:hidden;border:1px solid rgba(169,203,245,.3)}
+.cg-hero-art img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.cg-sec{margin-top:var(--gs-section-gap)}
+.cg-sec>h2,.cg-help h2{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.cg-lead{margin:-4px 0 12px;font-size:14px;color:var(--text-muted)}
+.cg-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gs-gap)}
+.cg-steps li{display:grid;gap:6px;align-content:start;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--gs-card-radius)}
+.cg-steps i{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-style:normal;font-size:13px;font-weight:800;display:grid;place-items:center}
+.cg-steps b{font-size:14px;line-height:1.35}
+.cg-steps span{font-size:var(--gs-text-sm);line-height:1.5;color:var(--text-muted)}
+.cg-locs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gs-gap)}
+.loc{display:flex;flex-direction:column;gap:6px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--gs-card-radius)}
+.loc-kind{font-size:var(--gs-text-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gs-orange-deep)}
+.loc b{font-size:15px}
+.loc p{font-size:13px;line-height:1.5;color:var(--text-soft)}
+.loc-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.loc-act .btn{padding:0 12px;font-size:13px}
+.loc-map{font-size:var(--gs-text-xs);color:var(--text-muted)}
+.vid{aspect-ratio:16/9;max-width:600px;border-radius:var(--gs-panel-radius);overflow:hidden;background:var(--surface);border:1px solid var(--border)}
+.vid video,.vid iframe{width:100%;height:100%;border:0;display:block}
+.vid-empty{display:grid;place-content:center;justify-items:center;gap:6px;padding:20px;text-align:center;border-style:dashed;border-color:var(--border-strong)}
+.vid-empty b{font-size:15px}
+.vid-empty span{font-size:13px;color:var(--text-muted)}
+.cg-table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--gs-card-radius)}
+.cg-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+.cg-table caption{padding:10px 12px;text-align:left;font-size:14px;font-weight:700;border-bottom:1px solid var(--border)}
+.cg-table caption.sr{padding:0;border:0}
+.cg-table th,.cg-table td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+.cg-table tbody tr:last-child>*{border-bottom:0}
+.cg-table thead th{font-size:var(--gs-text-sm);color:var(--text-muted);font-weight:700;background:var(--surface-soft)}
+.cg-table tbody th{font-weight:700;white-space:nowrap}
+.cg-table td{font-variant-numeric:tabular-nums}
+.cg-notes{display:grid;gap:6px;margin-top:10px;font-size:13px;line-height:1.5;color:var(--text-soft)}
+.cg-notes li{padding-left:14px;position:relative}
+.cg-notes li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+#cg-calc .calc-card{max-width:760px}
+.cg-ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gs-gap);align-items:start}
+.cg-ex>div:last-child{display:grid;gap:var(--gs-gap)}
+.cg-help{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.cg-help .faq{margin-top:24px}
+.cg-contact-note{display:block!important;border-top:0!important;padding-top:0!important;font-size:13px!important;line-height:1.5;color:var(--text-soft)}
+.cg-help .contact .btn{width:100%;min-height:44px;margin-top:10px;color:var(--on-accent)}
+.cg-help .contact:focus{outline:3px solid var(--accent);outline-offset:2px}
+
+@media(max-width:1050px){
+  .cargo-in{grid-template-columns:1fr}
+  .cg-hero-in{grid-template-columns:1fr}.cg-hero-art{display:none}
+  .cg-steps,.cg-locs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cg-help{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .cg-hero h1{font-size:26px}
+  .cg-hero p{font-size:14px}
+  .cg-hero-in{padding:22px 0}
+  .cg-sec>h2,.cg-help h2{font-size:20px}
+  .cg-steps,.cg-locs,.cg-ex{grid-template-columns:1fr}
+  .cform{grid-template-columns:1fr}
+  .cf-dims{grid-template-columns:1fr}
+  .calc-card{padding:12px}
+}
