@@ -12,7 +12,7 @@
   var PRODUCTS = DATA.products.map(function (p, i) {
     p.id = i;
     p.mnt = Math.round(p.y * CFG.rate / 100) * 100;
-    p.source = 'Taobao';
+    p.source = p.sourceLabel || 'Taobao';
     return p;
   });
   /* Нүүрний сонголт (curation.js): нэрийн засвар, жишээ бараа, жишээ хямдрал. */
@@ -25,7 +25,8 @@
     if (o.t) p.t = o.t;
   });
   (CUR.extra || []).forEach(function (x) {
-    var p = { id: PRODUCTS.length, c: x.c, n: x.n, e: x.e || '', img: x.img, w: x.w, t: x.t, mnt: x.mnt, source: 'Taobao', demo: true };
+    var p = { id: PRODUCTS.length, c: x.c, n: x.n, e: x.e || '', img: x.img, w: x.w, t: x.t, mnt: x.mnt, source: x.sourceLabel || 'Taobao', demo: true };
+    if (x.old > x.mnt && x.sale > 0) { p.old = x.old; p.sale = x.sale; }
     PRODUCTS.push(p); KEYED[x.key] = p;
   });
   Object.keys(CUR.demoSales || {}).forEach(function (id) {
