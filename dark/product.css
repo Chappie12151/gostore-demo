@@ -1,0 +1,62 @@
+/* GoStore · Dark. Барааны хуудас: gallery, lightbox, төстэй бараа. Token, товч, карт нь dark.css-ийнх. */
+.prodpage{padding-top:14px}
+.pd{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start;margin-top:6px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--gs-panel-radius)}
+.gal{min-width:0;border-radius:10px}
+.gal-main{position:relative;aspect-ratio:1/1;background:#fff;border:1px solid var(--gs-fixed-line);border-radius:10px;overflow:hidden}
+.gal-zoom{position:absolute;inset:0;width:100%;height:100%;padding:16px;border:0;background:#fff;cursor:zoom-in;touch-action:pan-y}
+.gal-zoom img{width:100%;height:100%;object-fit:contain}
+.gal-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font-size:13px;font-weight:600;color:var(--gs-fixed-muted);background:#F5F7FB}
+.gal-fallback[hidden]{display:none}
+.gal-nav,.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--gs-fixed-line);background:rgba(255,255,255,.94);color:var(--gs-fixed-ink);display:grid;place-items:center}
+.gal-nav svg,.lb-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gal-prev{left:8px}.gal-next{right:8px}
+.gal-nav:hover,.lb-nav:hover{background:#fff;border-color:var(--gs-fixed-muted)}
+.gal-count{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(19,35,66,.78);color:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
+.gal-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:thin;padding:2px}
+.gal-thumb{flex:none;width:72px;height:72px;padding:4px;border-radius:8px;border:1px solid var(--gs-fixed-line);background:#fff}
+.gal-thumb img{width:100%;height:100%;object-fit:contain}
+.gal-thumb[aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.gal-thumb.broken{background:#F5F7FB}
+.gal-thumb.broken img{visibility:hidden}
+
+.pd-info{display:grid;gap:10px;align-content:start;min-width:0}
+.pd-info h1{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.pd-info .en{font-size:var(--gs-text-sm);color:var(--text-muted);line-height:1.45}
+.pd-info .old{font-size:14px;color:var(--text-muted);text-decoration:line-through;margin-right:8px;font-weight:500}
+.pd-info .price{font-size:28px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums}
+.pd-info .price.sale{color:var(--gs-sale)}
+.pd-info .kv{background:var(--surface-soft)}
+.pd-info .kv b{text-align:right}
+.pd-info .detail-act .btn{flex:1 1 160px}
+.pd-notes{display:grid;gap:4px;font-size:var(--gs-text-sm);line-height:1.5;color:var(--text-muted)}
+.pd-notes li{padding-left:12px;position:relative}
+.pd-notes li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--text-muted)}
+.pd-notes a{color:var(--link);font-weight:700;text-decoration:underline}
+
+.pd-rel{margin-top:32px}
+.pd-rel .sec-head h2{font-size:22px}
+.pd-rel-sub{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:16px;font-weight:700}
+.pd-rel-sub::after{content:"";flex:1;height:1px;background:var(--border)}
+.pd-rel-none{margin-bottom:6px;font-size:13px;color:var(--text-muted)}
+#pd-sentinel{height:1px}
+
+/* Lightbox */
+.lightbox{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;background:rgba(8,12,20,.94);color:#fff}
+.lightbox[open]{display:grid;place-items:center}
+.lightbox::backdrop{background:rgba(8,12,20,.6)}
+.lb-fig{display:grid;gap:10px;justify-items:center;margin:0;max-width:min(92vw,900px)}
+.lb-fig img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 120px);object-fit:contain;background:#fff;border-radius:10px}
+.lb-fig figcaption{font-size:13px;font-weight:600;color:#D7DFEA;text-align:center}
+.lb-x{position:absolute;right:12px;top:12px;z-index:2;color:#fff;background:rgba(255,255,255,.12)}
+.lb-prev{left:12px}.lb-next{right:12px}
+
+@media(max-width:1050px){
+  .pd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:14px}
+}
+@media(max-width:700px){
+  .pd{grid-template-columns:1fr;padding:12px}
+  .pd-info h1{font-size:20px}
+  .pd-info .price{font-size:24px}
+  .gal-thumb{width:60px;height:60px}
+  .lb-nav{top:auto;bottom:14px;transform:none}
+}
