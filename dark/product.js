@@ -77,14 +77,15 @@
   function infoHtml(p) {
     var c = S.cargo(p.w), saved = S.saved.has(p.id), rows = '<div><span>Ангилал</span><b>' + esc(S.catName(p.c)) + '</b></div>';
     if (p.t) rows += '<div><span>Төрөл</span><b>' + esc(p.t) + '</b></div>';
-    rows += '<div><span>Жин (ойролцоо)</span><b>' + p.w + ' кг</b></div>';
+    rows += '<div><span>Жин (ойролцоо)</span><b>' + (p.w > 0 ? p.w + ' кг' : 'Агуулахад хэмжинэ') + '</b></div>';
     if (c.mnt != null) rows += '<div><span>Каргоны ойролцоо тооцоо</span><b>≈ ' + S.fmt(c.mnt) + '</b></div><div><span>Бараа + карго, ойролцоогоор</span><b>≈ ' + S.fmt(p.mnt + c.mnt) + '</b></div>';
-    else rows += '<div><span>Карго</span><b>Том ачаа: эзлэхүүнээр тооцно</b></div>';
+    else rows += '<div><span>Карго</span><b>' + (p.w > 0 ? 'Том ачаа: эзлэхүүнээр тооцно' : 'Жин, эзлэхүүн тодорхой болоход тооцно') + '</b></div>';
     return '<div class="pd-info"><span><i class="src">' + esc(p.source) + '</i></span><h1 id="pd-title">' + esc(p.n) + '</h1>' + (p.e ? '<p class="en">' + esc(p.e) + '</p>' : '') +
       '<p class="price' + (p.sale ? ' sale' : '') + '">' + (p.old ? '<span class="old">' + S.fmt(p.old) + '</span>' : '') + S.fmt(p.mnt) + '</p>' +
       '<div class="kv">' + rows + '</div>' +
       '<div class="detail-act"><button class="btn btn-main" type="button" data-add="' + p.id + '">Сагслах</button><button class="btn btn-line" type="button" data-save="' + p.id + '" aria-pressed="' + saved + '">' + (saved ? 'Хадгалсан ✓' : 'Хадгалах') + '</button></div>' +
       '<ul class="pd-notes"><li>Карго нь Эрээн агуулахаас Монгол хүртэлх тээвэр. Бараанд эзлэхүүний мэдээлэл байхгүй тул дүн нь ойролцоо; эцсийн төлбөрийг агуулахад хэмжсэн жин, эзлэхүүнээр тогтооно. <a href="#/cargo">Тарифыг үзэх</a></li>' +
+      (p.demo ? '<li>Зураг, үнэ нь дэлгүүрийн загвар турших жишээ каталог. Бодит GoStore/Taobao борлуулалтын санал биш.</li>' : '') +
       (p.sale ? '<li>Хямдралын үнэ нь загвар харуулах жишээ санал.</li>' : '') +
       '<li>Өнгө, хэмжээ сонгох өгөгдөл энэ жишээнд байхгүй.</li></ul></div>';
   }

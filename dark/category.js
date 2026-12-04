@@ -6,7 +6,7 @@
   'use strict';
   var S = window.GoStore, U = window.GoUI, C = S.curation;
   var $ = U.$, $$ = U.$$, esc = U.esc, reduce = U.reduce;
-  var PAGES = C.pages || {}, PAGE = 24;
+  var PAGES = C.pages || {}, PAGE = 24, MEDIA = window.GO_CATEGORY_MEDIA;
   var el = $('#catpage'), drawer = $('#fdrawer'), fdBody = $('#fd-body');
   var F = null, draft = null, banner = null, cars = [], io = null;
   var acc = { sub: true, price: true, col: true, sale: true };
@@ -39,7 +39,7 @@
     el.innerHTML = '<div class="wrap">' +
       '<nav class="crumbs" aria-label="Байршил"><button class="cp-back" type="button" data-back>Буцах</button><ol><li><a href="#/">Нүүр</a></li>' +
       (cat !== 'all' ? '<li><a href="#/c/all">Бүх бараа</a></li>' : '') + '<li aria-current="page">' + esc(t) + '</li></ol></nav>' +
-      '<div class="cp-headline"><h1 id="cp-h1">' + esc(t) + '</h1>' + (c.lead ? '<p>' + esc(c.lead) + '</p>' : '') + '</div>' +
+      '<h1 class="sr" id="cp-h1">' + esc(t) + '</h1>' +
       '<div class="slider cp-banner" id="cp-banner" hidden></div>' +
       '<section class="cp-block" id="cp-subs" aria-labelledby="cp-subs-t" hidden><div class="sec-head"><h2 id="cp-subs-t">' + (cat === 'all' ? 'Ангилал' : 'Онцлох дэд ангилал') + '</h2></div><div class="cp-subs" id="cp-subs-list" role="group" aria-labelledby="cp-subs-t"></div></section>' +
       carBlock('cp-cols', 'Онцлох цуглуулга', 'Онцлох цуглуулгын жагсаалт') +
@@ -55,9 +55,15 @@
       '<div class="more"><button class="btn btn-line" id="cp-more" type="button" hidden>Цааш үзэх</button></div><div id="cp-sentinel" aria-hidden="true"></div>' +
       '</div></section></div>';
 
-    /* Баннер: lifestyle зураг repo-д байхгүй тул тухайн ангиллын барааны зургийг цагаан дэвсгэр дээр харуулна */
+    /* Өргөн фото баннер; бүтээгдэхүүний жижиг зургийг poster болгон томруулахгүй. */
     var slides = [];
     (c.slides || []).forEach(function (s, i) {
+      if (s.image) {
+        slides.push('<img class="bn-photo" src="img/' + esc(s.image) + '" alt="' + esc(s.imageAlt || t) + '" width="1600" height="600" style="object-position:' + esc(s.position || 'center') + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>' +
+          '<div class="bn-shade" aria-hidden="true"></div><div class="bn-copy"><span class="bn-eyebrow">GOSTORE / ' + esc(t) + '</span><b>' + esc(s.title) + '</b><span class="bn-text">' + esc(s.text) + '</span>' +
+          '<button class="btn btn-main" type="button" data-go="' + i + '">' + esc(s.cta || 'Үзэх') + ' <span aria-hidden="true">↗</span></button></div>');
+        return;
+      }
       var pics = S.pick(s.pics).slice(0, 3);
       if (!pics.length) return;
       slides.push('<div class="bn-copy"><span class="bn-eyebrow">' + esc(t) + '</span><b>' + esc(s.title) + '</b><span class="bn-text">' + esc(s.text) + '</span>' +
@@ -71,7 +77,8 @@
     var subs = S.facets(bare(cat)).subs;
     $('#cp-subs').hidden = subs.length < 2;
     $('#cp-subs-list').innerHTML = subs.map(function (s) {
-      return '<button class="sub-tile" type="button" data-f-sub="' + esc(s.key) + '" aria-pressed="false"><span class="sub-pic">' + pic(cat === 'all' ? catImg(s.key) || s.img : s.img, '', 72) + '</span><span class="sub-n">' + esc(s.n) + '</span></button>';
+      var image = MEDIA && MEDIA.subPhoto(cat, s.n) || (cat === 'all' ? catImg(s.key) || s.img : s.img);
+      return '<button class="sub-tile" type="button" data-f-sub="' + esc(s.key) + '" aria-pressed="false"><span class="sub-pic">' + pic(image, '', 96) + '</span><span class="sub-n">' + esc(s.n) + '</span></button>';
     }).join('');
 
     /* Цуглуулга (баталгаажсан брэндийн өгөгдөл байхгүй тул брэндийн оронд) */
@@ -80,7 +87,8 @@
     $('#cp-cols .car-track').innerHTML = keys.map(function (k) {
       var col = S.collection(k), q = bare(cat); q.col = [k];
       var list = S.find(q);
-      return '<button class="col-card" type="button" data-f-colcard="' + esc(k) + '" aria-pressed="false"><span class="col-pic">' + pic(list[0].img, '', 200) + '</span>' +
+      var cover = MEDIA ? MEDIA.collectionPhoto(cat, k) : list[0].img;
+      return '<button class="col-card" type="button" data-f-colcard="' + esc(k) + '" aria-pressed="false"><span class="col-pic">' + pic(cover, col.n + ': цуглуулгын зураг', 400) + '<span class="col-mark" aria-hidden="true">↗</span></span>' +
         '<span class="col-body"><b>' + esc(col.n) + '</b><small>' + esc(col.d) + '</small><span class="col-foot"><span class="col-thumbs">' +
         list.slice(1, 4).map(function (p) { return pic(p.img, '', 32); }).join('') + '</span><em>' + list.length + ' бараа</em></span></span></button>';
     }).join('');
@@ -262,8 +270,8 @@
       var s = (cfg(F.cat).slides || [])[+t.getAttribute('data-go')];
       if (!s) return;
       var nf = bare(F.cat); nf.sort = F.sort;
-      if (s.go.sub) nf.sub = s.go.sub;
-      if (s.go.col) nf.col = s.go.col.slice();
+      if (s.go && s.go.sub) nf.sub = s.go.sub;
+      if (s.go && s.go.col) nf.col = s.go.col.slice();
       return U.go(U.build(nf), { to: 'results' });
     }
     var top = !!t.closest('#cp-subs, #cp-cols') ? { to: 'results' } : null;

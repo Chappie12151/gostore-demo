@@ -1,0 +1,7 @@
+{
+  "count": 157,
+  "weight": "Unknown: no weight or final cargo amount is fabricated.",
+  "purpose": "Supplemental demo data only; not GoStore/Taobao inventory",
+  "source": "https://dummyjson.com/products?limit=0",
+  "pricing": "Mock USD to CNY multiplier 7.2; existing demo CNY rate then applies"
+}
