@@ -1,0 +1,51 @@
+/* Brand introduction, then editorial collections, then the daily product. */
+.hero .hero-in{grid-template-columns:minmax(0,1fr) 380px;gap:64px;min-height:420px;padding:38px 0}
+.hero h1{font-size:clamp(34px,3.2vw,44px);line-height:1.13}
+.hero .hero-greeting{font-size:10px;letter-spacing:.15em;font-weight:700;color:#DDEEE7;display:flex;gap:12px;align-items:center}
+.hero .hero-greeting span{color:var(--accent)}
+.hero .hero-art{height:320px;border-radius:22px}
+.hero .hero-art img{object-position:50% 33%}
+.hero-details{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:#DDEEE7}
+.hero-details li{display:flex;align-items:center;gap:7px}
+.hero-details li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.hero-frame{position:relative;padding-top:8px}
+.hero-gallery{height:360px;min-height:0;border-radius:18px;background:#10261F;box-shadow:0 18px 48px -30px rgba(0,0,0,.5);overflow:hidden}
+.hero-gallery .slide{display:block;padding:0}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:72% 42%;transform:scale(1.035);transition:transform 8s ease-out}
+.hero-gallery .slide.on .hero-photo{transform:scale(1)}
+.hero-photo-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,36,27,.94) 0%,rgba(6,36,27,.84) 25%,rgba(6,36,27,.4) 48%,rgba(6,36,27,.02) 78%);pointer-events:none}
+.hero-message{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:48%;display:grid;gap:14px;justify-items:start;color:#fff}
+.hero-gallery .hero-label{font-size:10px;line-height:1.5;letter-spacing:.16em;font-weight:700;color:#FFBD87}
+.hero-message h2{font-size:clamp(32px,3.5vw,46px);font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+.hero-message p{font-size:14px;line-height:1.7;color:#DDEEE7;max-width:27em}
+.hero-gallery .hero-message .btn{margin-top:6px;min-height:46px;padding:0 22px;font-size:13px;gap:24px;align-self:auto}
+.hero-gallery .hero-message .btn span{color:inherit;font-size:19px}
+.hero-gallery .slider-ui{left:6%;right:6%;bottom:15px;justify-content:flex-start;gap:4px}
+.hero-gallery .sl-dots{flex:none;margin-right:auto;order:-1}
+.hero-gallery .sl-btn{width:38px;height:38px;background:rgba(6,36,27,.3);border:1px solid rgba(255,255,255,.3)}
+.hero-gallery .sl-btn:hover{background:rgba(6,36,27,.65)}
+.hero-welcome{position:absolute;right:42px;top:42px;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:14px;background:rgba(6,36,27,.72);color:#fff;pointer-events:none}
+.hero-welcome img{width:45px;height:43px;object-fit:contain}
+.hero-welcome span{font-size:10px;line-height:1.5;color:#DDEEE7}
+.hero-welcome b{color:#fff;font-weight:600}
+@media(max-width:1050px){.hero .hero-in{grid-template-columns:minmax(0,1fr) 300px;gap:28px;min-height:390px}.hero .hero-art{height:285px}.hero-gallery{height:340px}.hero-message{max-width:55%}.hero-welcome{right:32px}}
+@media(max-width:700px){
+  .hero .hero-in{grid-template-columns:1fr;gap:12px;min-height:0;padding:26px 0 20px}
+  .hero .hero-copy{padding:0}
+  .hero h1{font-size:34px}
+  .hero .hero-art{height:210px;width:100%;max-width:380px;justify-self:center}
+  .hero-details{font-size:10px;gap:8px 12px}
+  .hero-frame{padding-top:10px}
+  .hero-gallery{height:350px;border-radius:14px}
+  .hero-photo{object-position:65% 35%!important}
+  .hero-photo-shade{background:linear-gradient(0deg,rgba(6,36,27,.96) 0%,rgba(6,36,27,.82) 35%,rgba(6,36,27,.18) 75%)}
+  .hero-message{top:auto;bottom:76px;left:22px;right:22px;max-width:none;transform:none;gap:10px}
+  .hero-message h2{font-size:34px;line-height:1.1}
+  .hero-message p{font-size:13px;max-width:25em}
+  .hero-gallery .hero-message .btn{min-height:44px}
+  .hero-gallery .slider-ui{left:18px;right:18px;bottom:13px}
+  .hero-welcome{right:26px;top:26px;padding:4px 8px 4px 4px}
+  .hero-welcome img{width:34px;height:34px}
+  .hero-welcome span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.hero-photo{transform:none;transition:none}}
