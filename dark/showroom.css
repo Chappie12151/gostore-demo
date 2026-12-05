@@ -1,0 +1,289 @@
+/* GoStore · Dark. Үзэсгэлэнгийн хуудас (#/fashion, #/perfume) ба толгойн «Fashion» товч.
+   Хуудас өдөр, шөнийн горимд хоёуланд нь харанхуй танхим хэвээр байна. */
+
+/* ---------- Толгойн «Fashion» товч ---------- */
+.fx-fashion{position:relative;order:3;display:inline-flex;align-items:center;gap:7px;padding:8px 15px 8px 12px;border-radius:999px;
+  border:1px solid #ffffff2e;background:#ffffff0f;text-decoration:none;overflow:hidden;white-space:nowrap;
+  font:italic 600 17px/1 Georgia,'Times New Roman',serif;letter-spacing:.03em;transition:border-color .3s,background .3s,transform .3s}
+.fx-fashion span{background:linear-gradient(100deg,#fff 0 38%,#ff9a4d 50%,#fff 62% 100%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fx-sheen 3.4s linear infinite}
+.fx-fashion i{width:7px;height:7px;border-radius:50%;background:#ff8a3c;animation:fx-pulse 1.9s ease-out infinite}
+.fx-fashion::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:34%;background:linear-gradient(100deg,transparent,#ffffff3d,transparent);transform:skewX(-18deg);animation:fx-sweep 3.4s ease-in-out infinite;pointer-events:none}
+.fx-fashion:hover,.fx-fashion:focus-visible{border-color:#ff8a3c;background:#ff8a3c24;transform:translateY(-1px)}
+.fx-fashion[aria-current]{border-color:#ff8a3c;background:#ff8a3c1f}
+@keyframes fx-sheen{to{background-position:-160% 0}}
+@keyframes fx-pulse{0%{box-shadow:0 0 0 0 #ff8a3ccc}100%{box-shadow:0 0 0 9px #ff8a3c00}}
+@keyframes fx-sweep{0%,55%{left:-40%}100%{left:130%}}
+@media(min-width:1700px){
+  .logo-box{position:relative}
+  .fx-fashion{position:absolute;right:calc(100% + 26px);top:50%;margin-top:-20px;font-size:20px;padding:10px 20px 10px 16px}
+  .fx-fashion:hover,.fx-fashion:focus-visible{transform:translateY(-1px)}
+}
+@media(max-width:620px){.fx-fashion{font-size:14px;padding:6px 11px 6px 9px;gap:5px}}
+
+/* ---------- Танхим ---------- */
+.showpage{background:#04060b;color:#fff}
+.shw{--tint:#ff8a3c;--stone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='r' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .019' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23aeb8d0' surfaceScale='11'%3E%3CfeDistantLight azimuth='240' elevation='34'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+  position:relative;height:calc(100svh - var(--hh,68px));min-height:580px;overflow:hidden;isolation:isolate;font-family:Manrope,'Segoe UI',Arial,sans-serif}
+.sr-bg{position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(180deg,#04060be6 0,#04060b8c 26%,#04060bb3 60%,#04060b 76%),radial-gradient(ellipse 75% 46% at 50% 38%,#24304f 0,transparent 72%),var(--stone) #0a0e18;
+  background-size:auto,auto,700px 700px}
+.sr-floor{position:absolute;left:0;right:0;bottom:0;height:27%;z-index:-1;background:linear-gradient(180deg,#0b0f1a 0,#05070c 30%,#020305 100%);box-shadow:0 -1px 0 #ffffff12}
+
+.sr-top{position:absolute;z-index:3;top:22px;left:clamp(20px,5vw,84px);display:flex;align-items:center;gap:18px;transition:opacity .5s}
+.sr-eyebrow{margin:0;font:700 11px/1 Manrope,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#ffffffa6}
+.sr-back{display:inline-flex;align-items:center;gap:4px;padding:7px 13px 7px 8px;border:1px solid #ffffff33;border-radius:999px;color:#fff;text-decoration:none;font:600 12px/1 Manrope,sans-serif}
+.sr-back:hover{border-color:#ff8a3c;color:#ffb27a}
+.sr-back svg,.sr-return svg{width:15px;height:15px}
+
+.sr-wall{position:absolute;left:0;right:0;top:11.5%;display:flex;justify-content:center;align-items:flex-start;gap:clamp(18px,3.6vw,64px);transform-origin:0 0;transition:transform 1.05s cubic-bezier(.72,0,.18,1);will-change:transform}
+.sr-n{position:relative;display:grid;justify-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent}
+.sr-n:focus{outline:0}
+.sr-in .sr-n{animation:sr-lit 1.15s ease-out backwards;animation-delay:calc(var(--i)*.17s + .12s)}
+@keyframes sr-lit{0%{opacity:0;filter:brightness(.15)}34%{opacity:.95;filter:brightness(1.25)}44%{opacity:.35;filter:brightness(.5)}60%{opacity:1;filter:brightness(1.12)}100%{opacity:1;filter:none}}
+
+.sr-lamp{position:relative;z-index:2;width:38px;height:7px;margin-bottom:-2px;border-radius:2px 2px 5px 5px;background:linear-gradient(180deg,#2b303d,#11141b);transition:box-shadow .5s}
+.sr-lamp::after{content:'';position:absolute;left:8px;right:8px;bottom:-2px;height:3px;border-radius:50%;background:var(--tint);opacity:.75;filter:blur(1px);transition:opacity .5s}
+.sr-pic{position:relative;display:block;width:min(calc(52svh*var(--r)),calc(80vw/var(--n)));aspect-ratio:var(--r);overflow:hidden;border-radius:3px;
+  background:radial-gradient(ellipse 80% 46% at 50% 20%,color-mix(in srgb,var(--tint) 46%,#ffffff 8%) 0,transparent 72%),linear-gradient(#0a0d1499,#0a0d1499),var(--stone) #1a2030;background-size:auto,auto,420px 420px;
+  -webkit-box-reflect:below 30px linear-gradient(transparent 60%,#00000059)}
+.sr-pic>img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.6) saturate(.82);transition:filter .55s ease,transform 1.1s ease}
+.sr-pic>img.sr-ph{filter:brightness(.56) saturate(.7) contrast(1.06)}
+.sr-pic>img.sr-real{position:absolute;inset:0}
+.sr-pic::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 85% 70% at 50% 36%,transparent 34%,#000000c7 100%);
+  box-shadow:inset 0 0 0 1px #ffffff17,inset 16px 0 30px -10px #000,inset -16px 0 30px -10px #000,inset 0 -44px 50px -18px #000}
+.sr-beam{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.34;transition:opacity .55s ease;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 62%,#fff 20%) 0,color-mix(in srgb,var(--tint) 20%,transparent) 42%,transparent 78%);clip-path:polygon(40% 0,60% 0,104% 100%,-4% 100%);filter:blur(7px)}
+.sr-bottle{position:absolute;left:50%;bottom:5%;width:76%;transform:translateX(-50%);filter:brightness(.66) drop-shadow(0 0 22px color-mix(in srgb,var(--tint) 45%,transparent));transition:filter .55s ease,transform 1.1s ease}
+.sr-shelf{width:112%;height:3px;margin-top:0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--tint) 18%,var(--tint) 82%,transparent);opacity:.2;transition:opacity .45s,box-shadow .45s}
+.sr-cap{position:relative;z-index:2;display:grid;gap:3px;margin-top:15px;text-align:center;opacity:.55;transform:translateY(5px);transition:opacity .45s,transform .45s}
+.sr-cap i{font:700 10px/1 Manrope,sans-serif;font-style:normal;letter-spacing:.24em;color:var(--tint)}
+.sr-cap b{font:600 16px/1.25 Manrope,sans-serif;letter-spacing:.01em}
+.sr-cap small{font:500 11.5px/1.3 Manrope,sans-serif;color:#ffffff99}
+
+/* Гэрэл асах: хулгана очих, товчлуураар сонгох, ойртсон төлөв */
+.shw:not(.sr-open) .sr-wall:hover .sr-n:not(:hover){opacity:.5}
+.sr-n:hover .sr-pic>img,.sr-n:focus-visible .sr-pic>img,.sr-on .sr-pic>img{filter:brightness(1.06) saturate(1.04);transform:scale(1.035)}
+.sr-n:hover .sr-bottle,.sr-n:focus-visible .sr-bottle,.sr-on .sr-bottle{filter:brightness(1.08) drop-shadow(0 0 34px color-mix(in srgb,var(--tint) 75%,transparent));transform:translateX(-50%) scale(1.04)}
+.sr-n:hover .sr-beam,.sr-n:focus-visible .sr-beam,.sr-on .sr-beam{opacity:.95}
+.sr-n:hover .sr-lamp,.sr-n:focus-visible .sr-lamp,.sr-on .sr-lamp{box-shadow:0 8px 26px 4px color-mix(in srgb,var(--tint) 70%,transparent)}
+.sr-n:hover .sr-lamp::after,.sr-on .sr-lamp::after{opacity:1}
+.sr-n:hover .sr-shelf,.sr-n:focus-visible .sr-shelf,.sr-on .sr-shelf{opacity:1;box-shadow:0 0 20px 3px color-mix(in srgb,var(--tint) 75%,transparent),0 10px 40px 6px color-mix(in srgb,var(--tint) 30%,transparent)}
+.sr-n:hover .sr-cap,.sr-n:focus-visible .sr-cap{opacity:1;transform:none}
+.sr-n:focus-visible .sr-pic{outline:2px solid var(--tint);outline-offset:4px}
+
+.sr-title{position:absolute;z-index:3;left:clamp(20px,5vw,84px);bottom:5.5%;transition:opacity .5s}
+.sr-title h1{margin:0;font:400 clamp(27px,3.1vw,46px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.01em;color:#fff}
+.sr-title h1 em{font-style:italic;color:#ffa45c}
+.sr-title p{margin:9px 0 0;font:500 13px/1.5 Manrope,sans-serif;color:#ffffffa6}
+.sr-hint{position:absolute;z-index:3;right:clamp(20px,5vw,84px);bottom:6.5%;margin:0;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffffff73;transition:opacity .5s}
+
+/* ---------- Ойртсон төлөв ---------- */
+.sr-open .sr-n{cursor:default}
+.sr-open .sr-n:not(.sr-on){opacity:0;pointer-events:none}
+.sr-open .sr-cap{opacity:0!important}
+.sr-open .sr-title,.sr-open .sr-hint,.sr-open .sr-top{opacity:0;pointer-events:none}
+.sr-info{position:absolute;z-index:4;left:clamp(22px,8vw,150px);top:50%;width:min(370px,31vw);transform:translateY(-44%);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .7s ease}
+.sr-open .sr-info{opacity:1;transform:translateY(-50%);pointer-events:auto;transition-delay:.5s}
+.sr-kicker{margin:0 0 14px;font:700 11px/1 Manrope,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--tint)}
+.sr-info h2{margin:0;font:400 clamp(36px,4.3vw,62px)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.015em;color:#fff}
+.sr-desc{margin:16px 0 20px;font:500 14.5px/1.65 Manrope,sans-serif;color:#ffffffc7}
+.sr-info dl{margin:0 0 22px;border-top:1px solid #ffffff24}
+.sr-info dl div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff24;font:500 13px/1.4 Manrope,sans-serif}
+.sr-info dt{color:#ffffff80;letter-spacing:.04em}
+.sr-info dd{margin:0;color:#fff}
+.sr-price{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}
+.sr-price b{font:700 24px/1 Manrope,sans-serif}
+.sr-price span{font:500 12px/1 Manrope,sans-serif;color:#ffffff8c}
+.sr-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.sr-act .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px}
+.sr-act .btn svg{width:16px;height:16px}
+.sr-link{font:600 13px/1.3 Manrope,sans-serif;color:#ffffffc2;text-underline-offset:3px}
+.sr-link:hover{color:#ffb27a}
+.sr-return{display:inline-flex;align-items:center;gap:4px;margin-top:24px;padding:6px 0;border:0;background:none;color:#ffffff99;font:600 12.5px/1 Manrope,sans-serif;cursor:pointer}
+.sr-return:hover{color:#fff}
+.sr-close{position:absolute;z-index:5;top:20px;right:clamp(18px,3vw,44px);width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff3d;background:#0000004d;color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,border-color .3s,transform .3s}
+.sr-close svg{width:20px;height:20px}
+.sr-open .sr-close{opacity:1;pointer-events:auto;transition-delay:.5s}
+.sr-close:hover{border-color:#ff8a3c;transform:rotate(90deg)}
+.sr-snap .sr-wall,.sr-snap .sr-info,.sr-snap .sr-n{transition:none!important;animation:none!important}
+
+/* ---------- Утас, жижиг дэлгэц ---------- */
+@media(max-width:759px){
+  .shw{height:auto;min-height:calc(100svh - var(--hh,68px))}
+  .sr-open{height:calc(100svh - var(--hh,68px));min-height:600px}
+  .sr-wall{position:relative;top:auto;display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:26px 22px;padding:62px 0 150px}
+  .shw[data-wall=perfume] .sr-wall{grid-template-columns:repeat(3,auto);gap:24px 14px}
+  .sr-open .sr-wall{position:absolute;left:0;right:0;top:0}
+  .sr-pic{width:min(calc(31svh*var(--r)),39vw);-webkit-box-reflect:unset}
+  .shw[data-wall=perfume] .sr-pic{width:min(calc(30svh*var(--r)),27vw)}
+  .sr-cap{margin-top:10px;opacity:.9;transform:none}
+  .sr-cap b{font-size:14px}
+  .sr-title{bottom:22px}.sr-title h1{font-size:26px}.sr-title p{font-size:12px}
+  .sr-hint{display:none}
+  .sr-info{left:20px;right:20px;top:auto;bottom:18px;width:auto;transform:translateY(14px)}
+  .sr-open .sr-info{transform:none}
+  .sr-info h2{font-size:32px}
+  .sr-kicker{margin-bottom:8px}
+  .sr-desc{margin:8px 0 12px;font-size:13px;line-height:1.5}
+  .sr-info dl{margin-bottom:14px}
+  .sr-info dl div{padding:7px 0;font-size:12.5px;grid-template-columns:84px 1fr}
+  .sr-return{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fx-fashion span,.fx-fashion i,.fx-fashion::after,.sr-in .sr-n{animation:none}
+  .sr-wall,.sr-info,.sr-pic>img,.sr-bottle{transition:none}
+}
+
+/* ---------- Бүтэн ханын зурагтай горим (scene) ----------
+   Нэг бодит зураг тайзыг бүрхэнэ. Тавиур бүр дээр тухайн хэсгийн гэрэлтсэн хуулбар давхарлаж «гэрэл асах» эффект гаргана. */
+.shw-scene{background:#000}
+.shw-scene .sr-wall{position:absolute;display:block;gap:0;right:auto}
+.sc-img{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 90%,transparent 100%);filter:brightness(.74) saturate(.92);transition:opacity 1.2s ease;opacity:0}
+.sr-in .sc-img{opacity:1}
+.sc-dim{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.shw-scene .sr-n{position:absolute;display:block;animation:none}
+.shw-scene:not(.sr-open) .sr-wall:hover .sr-n:not(:hover){opacity:1}
+.sc-lit{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s ease;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 78% 74% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 78% 74% at 50% 52%,#000 62%,transparent 100%)}
+.sc-lit img{position:absolute;display:block;max-width:none;filter:brightness(1.38) saturate(1.22) contrast(1.04)}
+.sc-lit::after{content:'';position:absolute;inset:0;mix-blend-mode:screen;background:radial-gradient(ellipse 60% 46% at 50% 62%,color-mix(in srgb,var(--tint) 34%,transparent),transparent 72%)}
+.sc-spot:hover .sc-lit,.sc-spot:focus-visible .sc-lit,.sc-spot.sr-on .sc-lit{opacity:1}
+.shw-scene.sr-in .sc-lit{animation:sc-flash 1.5s ease-out backwards;animation-delay:calc(var(--i)*.19s + .5s)}
+@keyframes sc-flash{0%{opacity:0}22%{opacity:1}34%{opacity:.15}52%{opacity:.95}100%{opacity:0}}
+.shw-scene:not(.sr-open) .sr-wall:has(.sc-spot:hover) .sc-dim{opacity:.34}
+.shw-scene .sr-cap{position:absolute;left:50%;top:100%;width:max-content;margin-top:12px;opacity:0;transform:translate(-50%,6px)}
+.shw-scene .sr-n:hover .sr-cap,.shw-scene .sr-n:focus-visible .sr-cap{opacity:1;transform:translate(-50%,0)}
+.sc-spot:focus-visible{outline:1px solid var(--tint);outline-offset:3px}
+.shw-scene.sr-open .sc-dim{opacity:.7}
+.sc-shade{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .7s ease;background:linear-gradient(90deg,#000 0,#000000e6 24%,#00000073 40%,transparent 56%)}
+.shw-scene::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,#000000b3);transition:opacity .5s}
+.shw-scene.sr-open .sc-shade{opacity:1}
+.shw-scene.sr-open::after{opacity:0}
+.shw-scene .sr-title h1 em{color:#f3c9d6}
+.sr-snap .sc-img,.sr-snap .sc-lit{transition:none!important;animation:none!important}
+
+/* Ханын зургаас хайчилсан тавиур (утасны дэлгэц) */
+.sr-crop{position:absolute;inset:0;background-repeat:no-repeat;filter:brightness(.8);transition:filter .5s}
+.sr-n-crop:hover .sr-crop,.sr-n-crop.sr-on .sr-crop{filter:brightness(1.3) saturate(1.15)}
+.sr-n-crop .sr-lamp,.sr-n-crop .sr-beam,.sr-n-crop .sr-shelf{display:none}
+.sr-n-crop .sr-pic::after{background:none;box-shadow:inset 0 0 0 1px #ffffff14}
+
+/* Ойртсон төлөвийн доод мөр: буцах + өмнөх / дараах */
+.sr-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.sr-foot .sr-return{margin-top:0}
+.sr-step{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 Manrope,sans-serif;letter-spacing:.14em;color:#ffffffa6}
+.sr-step button{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff33;background:none;color:#fff;cursor:pointer;transition:border-color .3s,background .3s}
+.sr-step button:hover{border-color:var(--tint);background:#ffffff14}
+.sr-step svg{width:15px;height:15px}
+@media(max-width:759px){.sr-foot{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.shw-scene.sr-in .sc-lit{animation:none}.sc-img,.sc-lit,.sc-dim{transition:none}}
+.shw:has(.sr-n-crop) .sr-bg{background:#000}.shw:has(.sr-n-crop) .sr-floor{display:none}
+
+/* ================= Fashion: самбарын горим =================
+   Дэлгэц дүүрэн дөрвөн зураг. Амралтын төлөвт бүгд нэг өнгөнд (хар хөх саарал) нэгдэж, хулгана очсон нь тэлж өөрийн өнгөөр гэрэлтэнэ.
+   Дарахад тэр самбар бүтэн нээгдэж, бусад нь нарийн зурвас болж үлдэнэ. */
+.fp{--ease:cubic-bezier(.16,1,.3,1);--mx:50%;--my:40%;background:#05080f;height:calc(100svh - var(--hh,68px));min-height:560px}
+.fp ::selection{background:#f26c26;color:#fff}
+.fp-stage{position:absolute;inset:0;display:flex;gap:1px;background:#ffffff14}
+.fp-p{position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;background:#0a0f1c;outline:0;
+  transition:flex-grow .95s var(--ease);-webkit-tap-highlight-color:transparent}
+.fp .fp-p{animation:none}
+.fp-p>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  filter:grayscale(1) brightness(.5) contrast(1.12);transform:scale(1.06);
+  transition:filter .9s var(--ease),transform 1.4s var(--ease)}
+.fp-veil{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#05080f8c 0,transparent 26%,transparent 46%,#05080fe6 100%),linear-gradient(#0f2a66,#0f2a66);
+  background-blend-mode:normal,normal;mix-blend-mode:normal;opacity:1;transition:opacity .9s var(--ease)}
+.fp-veil{background:linear-gradient(180deg,#05080f99 0,transparent 28%,transparent 44%,#05080ff2 100%)}
+.fp-p::before{content:'';position:absolute;inset:0;z-index:1;background:#12306e;mix-blend-mode:color;opacity:.85;pointer-events:none;transition:opacity .9s var(--ease)}
+.fp-tag{position:absolute;z-index:2;left:clamp(18px,2.2vw,36px);right:16px;bottom:clamp(22px,4.5vh,48px);display:grid;gap:6px;transition:opacity .45s ease,transform .7s var(--ease)}
+.fp-tag b{font:500 clamp(30px,3.3vw,54px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.fp-tag small{font:600 12.5px/1.3 Manrope,sans-serif;letter-spacing:.02em;color:#c9d6f0}
+.fp-body{position:absolute;z-index:2;left:clamp(22px,5vw,84px);bottom:clamp(28px,7vh,76px);width:min(470px,calc(100% - 44px));display:grid;gap:16px;opacity:0;visibility:hidden;transform:translateY(22px);
+  transition:opacity .5s ease,transform .9s var(--ease),visibility 0s .5s}
+.fp-body strong{font:500 clamp(54px,6.4vw,96px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;color:#fff}
+.fp-desc{font:500 16px/1.6 Manrope,sans-serif;color:#e3eaf7;max-width:44ch}
+.fp-act{display:flex;align-items:center;gap:14px;margin-top:6px}
+.fp-act .btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 26px;font-size:15px}
+.fp-act .btn svg{width:17px;height:17px}
+.fp-step{display:inline-flex;gap:8px}
+.fp-step button,.fp .sr-close{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff59;background:#05080f66;color:#fff;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s,border-color .3s,transform .5s var(--ease)}
+.fp-step button:hover,.fp .sr-close:hover{background:#fff;color:#05080f;border-color:#fff}
+.fp-step svg{width:18px;height:18px}
+
+/* Хулгана очих / товчлуураар сонгох */
+@media(hover:hover){
+  .fp:not(.sr-open) .fp-p:hover{flex-grow:1.75}
+  .fp:not(.sr-open) .fp-p:hover>img{filter:none;transform:scale(1)}
+  .fp:not(.sr-open) .fp-p:hover::before{opacity:0}
+}
+.fp-p:focus-visible{box-shadow:inset 0 0 0 2px #f26c26}
+.fp:not(.sr-open) .fp-p:focus-visible{flex-grow:1.75}
+.fp:not(.sr-open) .fp-p:focus-visible>img{filter:none;transform:scale(1)}
+.fp:not(.sr-open) .fp-p:focus-visible::before{opacity:0}
+
+/* Хулганыг дагах гэрэл */
+.fp-light{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(420px circle at var(--mx) var(--my),#ffffff8c,transparent 70%);opacity:.9;transition:opacity .6s}
+.fp.sr-open .fp-light{opacity:.35}
+
+/* Гарчиг */
+.fp-head{position:absolute;z-index:3;left:clamp(18px,2.2vw,36px);top:clamp(20px,4vh,44px);pointer-events:none;transition:opacity .5s ease,transform .8s var(--ease)}
+.fp-head h1{margin:0;font:500 clamp(40px,5.2vw,84px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;color:#fff}
+.fp-head h1 em{font-style:italic;font-weight:500}
+.fp-head p{margin:12px 0 0;max-width:40ch;font:500 15px/1.55 Manrope,sans-serif;color:#dbe4f5}
+.fp.sr-open .fp-head{opacity:0;transform:translateY(-14px)}
+
+/* Нээгдсэн төлөв */
+.fp.sr-open .fp-p{flex-grow:.2;cursor:pointer}
+.fp.sr-open .fp-p.sr-on{flex-grow:7;cursor:default}
+.fp.sr-open .fp-p:not(.sr-on){opacity:1;pointer-events:auto}
+.fp.sr-open .fp-p.sr-on>img{filter:none;transform:scale(1)}
+.fp.sr-open .fp-p.sr-on::before{opacity:0}
+.fp.sr-open .fp-p.sr-on .fp-veil{background:linear-gradient(90deg,#05080fd9 0,#05080f8c 34%,transparent 62%),linear-gradient(180deg,transparent 50%,#05080fbf 100%)}
+.fp.sr-open .fp-tag{opacity:0;transform:translateY(10px)}
+.fp.sr-open .fp-p.sr-on .fp-body{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease .35s,transform 1s var(--ease) .3s,visibility 0s}
+@media(hover:hover){.fp.sr-open .fp-p:not(.sr-on):hover{flex-grow:.42}.fp.sr-open .fp-p:not(.sr-on):hover>img{filter:grayscale(.2) brightness(.85)}}
+.fp .sr-close{position:absolute;z-index:5;top:20px;right:clamp(18px,2.2vw,36px);opacity:0;pointer-events:none}
+.fp.sr-open .sr-close{opacity:1;pointer-events:auto;transition-delay:.4s}
+.fp .sr-close:hover{transform:rotate(90deg)}
+
+/* Орох хөдөлгөөн: самбарууд доороос ээлжлэн нээгдэнэ */
+.fp-p{clip-path:inset(100% 0 0 0)}
+.fp.sr-in .fp-p{clip-path:inset(0);transition:flex-grow .95s var(--ease),clip-path 1.1s var(--ease) calc(var(--i)*.09s)}
+.fp-head,.fp-tag{opacity:0}
+.fp.sr-in .fp-head{opacity:1;transition:opacity .9s ease .45s,transform .8s var(--ease)}
+.fp.sr-in:not(.sr-open) .fp-tag{opacity:1;transition:opacity .8s ease calc(var(--i)*.09s + .5s),transform .7s var(--ease)}
+.fp.sr-snap *{transition:none!important}
+
+/* Утас: самбарууд босоо эгнэнэ */
+@media(max-width:759px){
+  .fp{height:calc(100svh - var(--hh,68px));min-height:600px}
+  .fp-stage{flex-direction:column}
+  .fp-head{position:absolute;top:16px}
+  .fp-head h1{font-size:40px}.fp-head p{display:none}
+  .fp-tag{bottom:14px}.fp-tag b{font-size:30px}
+  .fp-p>img{filter:grayscale(.55) brightness(.62) contrast(1.08)}
+  .fp-p::before{opacity:.45}
+  .fp.sr-open .fp-p{flex-grow:.16}
+  .fp.sr-open .fp-p.sr-on{flex-grow:6}
+  .fp.sr-open .fp-p.sr-on .fp-veil{background:linear-gradient(180deg,transparent 30%,#05080ff2 78%)}
+  .fp-body{left:20px;bottom:22px;gap:10px}
+  .fp-body strong{font-size:50px}
+  .fp-desc{font-size:14.5px}
+  .fp-light{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .fp-p,.fp-p>img,.fp-p::before,.fp-body,.fp-tag,.fp-head{transition-duration:.01s!important;transition-delay:0s!important}
+  .fp-p{clip-path:none}.fp-p>img{transform:none}
+}
+
+/* Толгойн «Fashion» товч: градиент бичиг, лугших цэггүй. Хөдөлгөөн нь гэрлийн нэг зурвас. */
+.fp-none{display:none}
+.fx-fashion span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;animation:none;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.18em;letter-spacing:.01em}
+.fx-fashion i{display:none}
+.fx-fashion{padding-left:16px;padding-right:16px}
+.fp-p>img{object-position:var(--pos,50% 50%);transform-origin:var(--oo,50% 50%);transition:filter .9s var(--ease),transform 1.4s var(--ease),object-position 1.1s var(--ease)}
+.fp.sr-open .fp-p.sr-on>img{object-position:var(--op,50% 20%);transform:scale(var(--oz,1))}
+.fp.sr-in.sr-open .fp-head{opacity:0;transform:translateY(-14px);transition:opacity .4s ease,transform .8s var(--ease)}

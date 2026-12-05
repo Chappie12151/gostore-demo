@@ -8,6 +8,8 @@
   C.collections.audio = { n: 'Дуу хөгжим', d: 'Чихэвчийн сонголт', ids: [8, 'feature'] };
   C.collections.wearables = { n: 'Ухаалаг хэрэгсэл', d: 'Өдөр тутмын жижиг технологи', ids: [13] };
   C.collections.basics = { n: 'Суурь хувцас', d: 'Өдөр бүр өмсөх эвтэйхэн загвар', ids: [46, 53, 54, 56, 58, 60] };
+  C.collections.newyear = { n: 'Шинэ жилийн баярын сонголт', d: 'Гэр бүл, дотны хүмүүстээ баярын бэлэг', cats: ['toys', 'decor', 'lighting', 'accessories', 'beauty'] };
+  C.collections.perfume = { n: 'Үнэртэй усны сонголт', d: 'Эрэгтэй, эмэгтэй үнэртэн', match: function (p) { return p.t === 'Үнэртэн'; } };
   pages.tech.collections = ['desk', 'phone', 'audio', 'wearables', 'gift'];
   pages.women.collections = ['winter', 'daily', 'sport', 'inner', 'basics'];
   pages.men.collections = ['winter', 'daily', 'sport', 'inner', 'basics'];
@@ -35,7 +37,7 @@
     });
   });
   window.GO_CATEGORY_MEDIA = {
-    collections: { winter: 'wardrobe', daily: 'women', sport: 'men', inner: 'wardrobe', desk: 'workspace', phone: 'phone', gift: 'watch', shoes: 'wardrobe', audio: 'headphones', wearables: 'watch', basics: 'wardrobe' },
+    collections: { winter: 'wardrobe', daily: 'women', sport: 'men', inner: 'wardrobe', desk: 'workspace', phone: 'phone', gift: 'watch', shoes: 'wardrobe', audio: 'headphones', wearables: 'watch', basics: 'wardrobe', newyear: 'newyear', perfume: 'perfume' },
     collectionOverrides: { men: { daily: 'men' }, tech: { gift: 'headphones' } },
     subPhoto: function (cat, name) {
       if (cat !== 'tech') return '';

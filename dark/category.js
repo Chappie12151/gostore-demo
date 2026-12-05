@@ -23,7 +23,7 @@
   /* Тухайн ангилалд бараатай цуглуулгууд */
   function pageCols(cat) {
     var fac = S.facets(bare(cat));
-    return (cfg(cat).collections || Object.keys(C.collections || {})).filter(function (k) { return fac.cols[k] > 0; });
+    return (C.featured || cfg(cat).collections || Object.keys(C.collections || {})).filter(function (k) { return fac.cols[k] > 0; });
   }
   var arrow = { prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg>' };
 
@@ -42,18 +42,23 @@
       '<h1 class="sr" id="cp-h1">' + esc(t) + '</h1>' +
       '<div class="slider cp-banner" id="cp-banner" hidden></div>' +
       '<section class="cp-block" id="cp-subs" aria-labelledby="cp-subs-t" hidden><div class="sec-head"><h2 id="cp-subs-t">' + (cat === 'all' ? 'Ангилал' : 'Онцлох дэд ангилал') + '</h2></div><div class="cp-subs" id="cp-subs-list" role="group" aria-labelledby="cp-subs-t"></div></section>' +
-      carBlock('cp-cols', 'Онцлох цуглуулга', 'Онцлох цуглуулгын жагсаалт') +
-      carBlock('cp-sale', 'Онцлох хямдралтай бараа', 'Хямдралтай барааны жагсаалт', 'Хямдралын үнэ нь загвар харуулах жишээ санал.') +
+      '<div class="cp-mist"><div class="cp-mist-head"><span class="cp-mist-wave" aria-hidden="true"></span><img src="img/bot-hi-cut.png" alt="" width="520" height="520"><p><b>' + (cat === 'all' ? 'Сонголт нэг дор' : esc(t)) + '</b><i aria-hidden="true"></i></p></div>' +
       '<section class="cp-all" id="cp-all" aria-labelledby="cp-all-t"><aside class="cp-side cp-filters" id="cp-side" aria-label="Ангилал ба шүүлтүүр"></aside><div class="cp-main">' +
       '<div class="cp-top"><h2 id="cp-all-t"></h2><span class="grid-count" id="cp-count" role="status" aria-live="polite"></span>' +
       '<button class="btn btn-line cp-fbtn" type="button" id="cp-fbtn" aria-haspopup="dialog">Шүүх</button>' +
       '<label class="cp-sort"><span>Эрэмбэлэх</span><select id="cp-sort"><option value="">Онцлох</option><option value="price-asc">Үнэ өсөхөөр</option><option value="price-desc">Үнэ буурахаар</option><option value="name">Нэрээр</option></select></label></div>' +
+      '<form class="cp-search" id="cp-search" role="search" novalidate><input id="cp-q" type="search" autocomplete="off" maxlength="80" aria-label="' + esc(t) + ' дотроос хайх" placeholder="«' + esc(t) + '» дотроос хайх…"><button class="btn btn-main" type="submit">Хайх</button></form>' +
       '<div class="cp-colchips" id="cp-colchips" role="group" aria-label="Цуглуулгаар шүүх"></div>' +
       '<div class="cp-active" id="cp-active"></div>' +
       '<div class="product-grid g4" id="cp-grid"></div>' +
       '<div class="cp-status" id="cp-status" role="status" aria-live="polite"></div>' +
       '<div class="more"><button class="btn btn-line" id="cp-more" type="button" hidden>Цааш үзэх</button></div><div id="cp-sentinel" aria-hidden="true"></div>' +
-      '</div></section></div>';
+      '</div></section></div>' +
+      /* Цуглуулга, хямдралын эгнээ жагсаалтын доор: бараа эхний дэлгэцэд гарна (шүүлтүүрт хоёулаа бий). */
+      carBlock('cp-cols', cat === 'all' ? 'Онцлох сонголтууд' : 'Онцлох цуглуулга', 'Онцлох цуглуулгын жагсаалт') +
+      carBlock('cp-sale', 'Онцлох хямдралтай бараа', 'Хямдралтай барааны жагсаалт', 'Хямдралын үнэ нь загвар харуулах жишээ санал.') +
+      '</div>';
+    el.classList.toggle('cp-allpage', cat === 'all'); el.classList.add('cp-uni');
 
     /* Өргөн фото баннер; бүтээгдэхүүний жижиг зургийг poster болгон томруулахгүй. */
     var slides = [];
@@ -71,13 +76,19 @@
         '<div class="bn-pics n' + pics.length + '" data-go="' + i + '">' + pics.map(function (p) { return '<span class="bn-pic">' + pic(p.img, p.n, 300, slides.length > 0) + '</span>'; }).join('') + '</div>');
     });
     if (banner) banner.destroy();
-    banner = U.makeSlider($('#cp-banner'), slides, t + ': баннер');
+    /* Бүх ангиллын хуудас нүүрний баннерын загвартай: ангиллын өөрийн слайд + нүүрний 5 слайд, 3 секунд тутам. */
+    var heroMode = !!U.heroSlides, hs = (U.heroSlides || []).slice();
+    var WIDE = { home: 'editorial/interior', tech: 'editorial/headphones', accessories: 'editorial/watch', beauty: 'editorial/perfume', men: 'editorial/men', women: 'editorial/women', office: 'editorial/workspace' };
+    if (cat !== 'all') hs.unshift('<img class="hero-photo" src="img/' + (WIDE[cat] || 'cats/wide/' + esc(cat)) + '.jpg" alt="" width="1600" height="640" fetchpriority="high" onerror="this.onerror=null;this.src=&quot;img/cats/' + esc(cat) + '.jpg&quot;"><div class="hero-photo-shade" aria-hidden="true"></div><div class="hero-message"><span class="hero-label"><b class="hl-go">Go</b><b class="hl-store">store</b> · ' + esc(t.toUpperCase()) + '</span><h2>' + esc(t) + '</h2><p>' + esc(c.lead || 'Энэ ангиллын бүх бараа нэг дор.') + '</p><button class="btn btn-main" type="button" data-cp-results>Бараа үзэх <span aria-hidden="true">↗</span></button></div>');
+    $('#cp-banner').classList.toggle('hero-gallery', !!heroMode); $('#cp-banner').classList.toggle('cp-hero', !!heroMode);
+    banner = heroMode ? U.makeSlider($('#cp-banner'), hs, 'GoStore: цуглуулгын баннер', { interval: 3000, slide: true }) : U.makeSlider($('#cp-banner'), slides, t + ': баннер');
 
     /* Дэд ангилал */
     var subs = S.facets(bare(cat)).subs;
     $('#cp-subs').hidden = subs.length < 2;
     $('#cp-subs-list').innerHTML = subs.map(function (s) {
       var image = MEDIA && MEDIA.subPhoto(cat, s.n) || (cat === 'all' ? catImg(s.key) || s.img : s.img);
+      if (cat !== 'none') return '<button class="sub-tile cat-tile" type="button" data-f-sub="' + esc(s.key) + '" aria-pressed="false"><img src="img/' + (cat === 'all' ? 'cats/' + esc(s.key) + '.jpg' : esc(image)) + '" alt="" width="280" height="160" loading="lazy" onerror="this.onerror=null;this.src=&quot;img/' + esc(image) + '&quot;"><span class="sub-n">' + esc(s.n) + '</span></button>';
       return '<button class="sub-tile" type="button" data-f-sub="' + esc(s.key) + '" aria-pressed="false"><span class="sub-pic">' + pic(image, '', 96) + '</span><span class="sub-n">' + esc(s.n) + '</span></button>';
     }).join('');
 
@@ -88,6 +99,7 @@
       var col = S.collection(k), q = bare(cat); q.col = [k];
       var list = S.find(q);
       var cover = MEDIA ? MEDIA.collectionPhoto(cat, k) : list[0].img;
+      if (cat === 'all') return '<button class="col-card pick-tile" type="button" data-f-colcard="' + esc(k) + '" aria-pressed="false">' + pic(cover, '', 400) + '<span class="pt-copy"><b>' + esc(col.n) + '</b><em>' + list.length + ' бараа</em></span></button>';
       return '<button class="col-card" type="button" data-f-colcard="' + esc(k) + '" aria-pressed="false"><span class="col-pic">' + pic(cover, col.n + ': цуглуулгын зураг', 400) + '<span class="col-mark" aria-hidden="true">↗</span></span>' +
         '<span class="col-body"><b>' + esc(col.n) + '</b><small>' + esc(col.d) + '</small><span class="col-foot"><span class="col-thumbs">' +
         list.slice(1, 4).map(function (p) { return pic(p.img, '', 32); }).join('') + '</span><em>' + list.length + ' бараа</em></span></span></button>';
@@ -159,8 +171,8 @@
     h += group('price', 'Үнэ (₮)', '<form class="f-price" data-f-price novalidate><label><span>Доод</span><input name="min" type="text" inputmode="numeric" autocomplete="off" value="' + (f.min != null ? f.min : '') + '"' + (fac.lo != null ? ' placeholder="' + fac.lo + '"' : '') + '></label>' +
       '<label><span>Дээд</span><input name="max" type="text" inputmode="numeric" autocomplete="off" value="' + (f.max != null ? f.max : '') + '"' + (fac.hi != null ? ' placeholder="' + fac.hi + '"' : '') + '></label>' +
       '<button class="btn btn-line" type="submit">Үнээр шүүх</button><p class="f-err" role="alert" hidden></p></form>');
-    var keys = Object.keys(C.collections || {}).filter(function (k) { return fac.cols[k] > 0 || f.col.indexOf(k) > -1; });
-    if (keys.length) h += group('col', 'Цуглуулга', keys.map(function (k) {
+    var keys = (C.featured || Object.keys(C.collections || {})).filter(function (k) { return fac.cols[k] > 0; }); f.col.forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+    if (keys.length) h += group('col', 'Онцлох сонголт', keys.map(function (k) {
       return '<label class="f-check"><input type="checkbox" data-f-col="' + esc(k) + '"' + (f.col.indexOf(k) > -1 ? ' checked' : '') + '><span>' + esc(S.collection(k).n) + '</span><i>' + (fac.cols[k] || 0) + '</i></label>';
     }).join(''));
     h += group('sale', 'Хямдрал', '<label class="f-check"><input type="checkbox" data-f-sale' + (f.sale ? ' checked' : '') + (!fac.sale && !f.sale ? ' disabled' : '') + '><span>Хямдралтай бараа</span><i>' + fac.sale + '</i></label>' +
@@ -179,10 +191,20 @@
   }
   /* Шүүлт солигдоход: гарчиг, тоо, sidebar, chips, идэвхтэй төлөв */
   function update() {
-    var f = F, t = title(f.cat);
-    document.title = (f.q ? '«' + f.q + '» · ' : '') + t + ' · GoStore';
-    $('#cp-all-t').textContent = f.q ? '«' + f.q + '» хайлтын үр дүн' : (f.cat === 'all' ? 'Бүх бараа' : t + ': бүх бараа');
+    var f = F, ct = f.cat === 'all' && f.col.length === 1 && !f.q ? S.collection(f.col[0]).n : '', t = ct || title(f.cat);
+    var h1 = $('#cp-h1'), ol = el.querySelector('.crumbs ol'); if (h1) h1.textContent = t; if (ol) ol.innerHTML = '<li><a href="#/">Нүүр</a></li>' + (f.cat !== 'all' || ct ? '<li><a href="#/c/all">Бүх бараа</a></li>' : '') + '<li aria-current="page">' + esc(t) + '</li>';
+    var ch = $('#cp-colhead'), allEl = $('#cp-all');
+    if (!ch && allEl) { ch = document.createElement('div'); ch.id = 'cp-colhead'; ch.className = 'cp-colhead'; allEl.parentNode.insertBefore(ch, allEl); }
+    if (ch) {
+      ch.hidden = !ct; el.classList.toggle('cp-col-mode', !!ct); ch.setAttribute('data-col', ct ? f.col[0] : '');
+      if (ct) { var MD = window.GO_CATEGORY_MEDIA, im = MD && MD.collections && MD.collections[f.col[0]];
+        ch.innerHTML = (im ? '<img src="img/' + esc(MD.collectionPhoto('all', f.col[0])) + '" alt="">' : '') + '<div class="cp-colhead-shade" aria-hidden="true"></div><div class="cp-colhead-copy"><span><b class="hl-go">Go</b><b class="hl-store">store</b> · ОНЦЛОХ СОНГОЛТ</span><h2>' + esc(ct) + '</h2><p>' + esc(S.collection(f.col[0]).d || '') + '</p></div>'; }
+    }
+    el.classList.toggle('cp-q-mode', !!f.q); cars.forEach(function (u) { u(); });   // хайлтын үед үр дүн шууд дээр гарна
+    document.title = (f.q ?'«' + f.q + '» · ' : '') + t + ' · GoStore';
+    $('#cp-all-t').textContent = f.q ? '«' + f.q + '» хайлтын үр дүн' : (ct || (f.cat === 'all' ? 'Бүх бараа' : t + ': бүх бараа'));
     $('#cp-sort').value = f.sort;
+    var cq = $('#cp-q'); if (cq && document.activeElement !== cq) cq.value = f.q;
     $('#cp-side').innerHTML = filtersHtml(f, true);
     var chips = activeHtml(f), act = $('#cp-active');
     act.innerHTML = chips; act.hidden = !chips;
@@ -263,9 +285,10 @@
   var scope = function (t) { return t.closest('#catpage, #fdrawer'); };
 
   document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cp-results]') && scope(e.target) && F) return window.GoCat.settle('results');
     var t = e.target.closest('[data-back],[data-go],[data-f-sub],[data-f-colcard],[data-f-chipcol],[data-rm],[data-clear],[data-retry],#cp-more,#cp-fbtn,[data-fd-apply],[data-fd-clear]');
     if (!t || !scope(t) || !F) return;
-    if (t.hasAttribute('data-back')) { if (history.length > 1) history.back(); else U.go('#/'); return; }
+    if (t.hasAttribute('data-back')) { if (el.classList.contains('cp-col-mode')) U.go('#/c/all'); else if (history.length > 1) history.back(); else U.go('#/'); return; }
     if (t.hasAttribute('data-go')) {
       var s = (cfg(F.cat).slides || [])[+t.getAttribute('data-go')];
       if (!s) return;
@@ -293,6 +316,7 @@
     if (t.id === 'cp-sort') { var nf = clone(F); nf.sort = t.value; focusSel = '#cp-sort'; focusIn = '#cp-all'; U.go(U.build(nf)); }
   });
   document.addEventListener('submit', function (e) {
+    if (e.target.id === 'cp-search' && F) { e.preventDefault(); var sf = clone(F); sf.q = $('#cp-q').value.trim().slice(0, 80); return U.go(U.build(sf)); }
     var form = e.target.closest ? e.target.closest('[data-f-price]') : null;
     if (!form || !F) return;
     e.preventDefault();
@@ -336,7 +360,9 @@
     },
     count: function () { return F ? L.items.length : 0; },
     /* Шүүлт солигдсоны дараа үр дүнгийн эхийг харуулна */
-    settle: function (to) {
+    settle: function (to, instant) {
+      var m = el.querySelector('.cp-mist');
+      if (instant && m) { window.scrollTo({ top: m.getBoundingClientRect().top + window.scrollY - 86, behavior: 'instant' }); return; }
       var r = $('#cp-all'); if (!r) return;
       if (to === 'results' || r.getBoundingClientRect().top < 0) r.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }

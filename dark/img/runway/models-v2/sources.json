@@ -1,0 +1,67 @@
+{
+  "generator": "Built-in ImageGen",
+  "created": "2026-12-05",
+  "prompt": "Use case: photorealistic-natural. Asset: individual GoStore Fashion model cutout for a premium clothing website. Create ONE fictional adult fashion model photographed full length in a professional editorial studio, facing camera, natural relaxed standing pose, entire head, hair, arms, hands, outfit and both shoes clearly inside frame. Subject centered with modest 5% safety margins, body occupies 90% of canvas height, portrait 2:3 composition. Realistic anatomy, skin pores, sophisticated believable clothing textures, soft neutral key light from upper front-left and gentle rim light, calm warm expression, editorial ecommerce photography, no dramatic foreshortening. GENUINELY TRANSPARENT background with clean alpha around hair and between limbs, no opaque white background, no floor, no cast shadow baked in, no text, no logo, no frame, no other people. Create a distinct, memorable person with the specified face and hairstyle, fully realistic, not illustration. This set represents six different men and six different women, avoid generic identical beauty-model faces. ",
+  "assets": [
+    {
+      "file": "men-1.webp",
+      "source": "exec-1c39080a-c644-42e0-bb2b-5a491ef74113.png",
+      "description": "Adult Mongolian man age26, broad round face, dark narrow eyes, buzz-cut black hair, clean shaven, stocky athletic build. Charcoal relaxed sweatshirt over white tee visible at hem, deep indigo straight jeans, gray unbranded sneakers. Arms comfortably crossed without hiding outfit. Confident approachable expression."
+    },
+    {
+      "file": "men-2.webp",
+      "source": "exec-497e105a-afe4-47b1-a8b1-33eabf6bb972.png",
+      "description": "Adult East Asian man age32, long angular face and pronounced cheekbones, side-parted medium black hair, thin rectangular eyeglasses, lean build. Taupe unstructured blazer, cream fine knit shirt, charcoal tapered tailored trousers, black leather loafers. One hand in trouser pocket, other loose at side."
+    },
+    {
+      "file": "men-3.webp",
+      "source": "exec-127e02de-45bd-48d4-b723-ff4615a59a9a.png",
+      "description": "Adult Mongolian man age23, heart-shaped face, light freckles on nose, medium wavy chestnut-brown hair with fringe, slim build. Light gray oversized crewneck sweatshirt, light washed-blue straight jeans, white leather low-top sneakers. Relaxed slight contrapposto, arms loose at sides. Small natural smile."
+    },
+    {
+      "file": "men-4.webp",
+      "source": "exec-c541d8b9-0042-4b28-8e00-ef98d6f6dada.png",
+      "description": "Adult East Asian man age28, square jaw, tan skin, black textured curly undercut, faint short mustache, athletic build. Black bomber jacket open over white T-shirt, olive cargo trousers, black-and-white unbranded low sneakers. Hands near jacket pockets, relaxed streetwear pose."
+    },
+    {
+      "file": "men-5.webp",
+      "source": "exec-d063c203-83cb-444b-89d7-17afac060d31.png",
+      "description": "Adult Mongolian man age35, oval face, subtly crooked distinctive nose, swept-back shoulder-length black hair tied into small low bun, short neat beard, medium build. Muted burgundy cardigan over ivory T-shirt, gray pleated loose trousers, dark brown leather loafers. One elbow relaxed with hand in pocket, mature calm smile."
+    },
+    {
+      "file": "men-6.webp",
+      "source": "exec-4e967242-4b42-4259-9842-688341296514.png",
+      "description": "Adult Mongolian man age29, wide face with high cheekbones, straight black hair styled short side-swept, clean shaven, tall sturdy build. Olive field jacket open over oatmeal cable knit, warm brown straight-leg trousers, beige unbranded hiking sneakers. Both arms relaxed at sides, friendly subtle smile."
+    },
+    {
+      "file": "women-1.webp",
+      "source": "exec-e7b5efc6-d3c9-4455-afcb-36447060cdf5.png",
+      "description": "Adult Mongolian woman age25, round face, soft cheeks, short chin-length black bob haircut, petite build. Charcoal cropped knit sweater, high waist dark indigo wide-leg jeans, cream low-top sneakers. Relaxed arms comfortably crossed, small friendly smile."
+    },
+    {
+      "file": "women-2.webp",
+      "source": "exec-0c95734c-6496-488a-837f-8858e116a4ec.png",
+      "description": "Adult East Asian woman age32, angular face, long nose, pronounced cheekbones, straight black hair in high ponytail, thin understated eyeglasses, tall lean build. Taupe tailored blazer over ivory top, black straight tailored trousers, black leather loafers. One hand in pocket, polished composed expression."
+    },
+    {
+      "file": "women-3.webp",
+      "source": "exec-1e5f27c2-0395-4579-8b84-089002f3579e.png",
+      "description": "Adult Mongolian woman age24, oval face, visible light freckles across nose, shoulder-length wavy dark brown hair with soft fringe, medium natural build. Oatmeal cardigan over plain white tank, light blue relaxed straight jeans, white low-top sneakers. Relaxed arms at sides with one thumb near pocket, warm open smile."
+    },
+    {
+      "file": "women-4.webp",
+      "source": "exec-b9d9646f-07bf-40e8-8915-91a41bd9270d.png",
+      "description": "Adult East Asian woman age28, heart-shaped face, distinct full lips, long straight chestnut hair with blunt fringe, slender build. Ivory silk long-sleeve blouse tucked into chocolate brown midi A-line skirt, black ankle boots. Hands gently relaxed at sides, subtle elegant three-quarter stance, serene expression."
+    },
+    {
+      "file": "women-5.webp",
+      "source": "exec-e282e1f5-c050-42cc-a122-a12b47c9c85b.png",
+      "description": "Adult Mongolian woman age30, broader square face, strong eyebrows, short textured black pixie haircut, athletic medium build. Black leather bomber jacket open over plain white T-shirt, gray pleated relaxed trousers, black and white unbranded platform sneakers. Confident casual stance, hands near jacket pockets, gentle half smile."
+    },
+    {
+      "file": "women-6.webp",
+      "source": "exec-0b82d797-3d02-4966-ba96-57afe9cf6f50.png",
+      "description": "Adult East Asian woman age34, long face, prominent cheekbones, distinct nose, long loosely waved auburn-brown hair, medium build. Olive trench coat worn open over ivory cable-knit sweater, beige cropped tailored trousers, beige leather ankle boots, small tan structured handbag held close beside leg entirely in frame. Warm mature expression."
+    }
+  ]
+}

@@ -60,3 +60,6 @@
   .gal-thumb{width:60px;height:60px}
   .lb-nav{top:auto;bottom:14px;transform:none}
 }
+.pd-desc{display:grid;gap:6px;padding:14px 16px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border)}
+.pd-desc h2{font-size:15px;font-weight:700}
+.pd-desc p{font-size:14px;line-height:1.6;color:var(--text-soft)}

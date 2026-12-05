@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F5C45" id="theme-color">
+<meta name="theme-color" content="#0D1E49" id="theme-color">
 <title>GoStore · Дэлхийн сонголт. GoStore-оор.</title>
 <script>(function(){var d=document.documentElement,t=null;d.classList.add("js");try{t=localStorage.getItem("gostore-demo-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="dark.css">
 <link rel="stylesheet" href="category.css">
 <link rel="stylesheet" href="product.css">
 <link rel="stylesheet" href="cargo.css">
 <link rel="stylesheet" href="robot.css">
 <link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="robot-welcome.css">
+<link rel="stylesheet" href="showroom.css">
+<link rel="stylesheet" href="runway.css">
 </head>
 <body>
 <a class="skip" href="#top">Үндсэн хэсэг рүү шилжих</a>
@@ -24,13 +27,14 @@
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <div class="logo-box">
+      <a class="fx-fashion" href="#/fashion" aria-label="Fashion үзэсгэлэн рүү орох"><i aria-hidden="true"></i><span>Fashion</span></a>
       <a class="logo" href="#/" aria-label="GoStore.mn, нүүр хуудас"><img src="logo.svg" alt="GoStore.mn" width="132" height="20"></a>
       <span class="bot-slot" id="bot-slot" title="GoStore туслах"><span class="bot" id="bot"><img src="img/rb-front.webp" alt="GoStore туслах" width="460" height="417"></span></span>
     </div>
 
     <div class="pop-wrap hdr-store">
       <button class="hbtn" id="storeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="storePop">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 9h-3.1a15.6 15.6 0 0 0-1.4-5.6A8 8 0 0 1 18.9 11ZM12 4c.8 1 1.7 3.1 1.8 7h-3.6C10.3 7.100 11.200 5 12 4ZM4.100 13h3.100c.1 2.100.6 4 1.400 5.600A8 8 0 0 1 4.100 13Zm3.100-2H4.100a8 8 0 0 1 4.500-5.600C7.800 7 7.300 8.900 7.200 11ZM12 20c-.8-1-1.700-3.100-1.800-7h3.600c-.1 3.900-1 6-1.800 7Zm3.400-1.400c.8-1.600 1.300-3.500 1.400-5.600h3.100a8 8 0 0 1-4.500 5.600Z"/></svg>
+        <i class="hbtn-emoji" aria-hidden="true">🌏</i>
         <span><small>Дэлгүүр</small><b id="storeLabel">Taobao</b></span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -119,20 +123,31 @@
         <p class="hero-greeting">GOSTORE.MN <span aria-hidden="true">·</span> СОНГОЛТ НЭГ ДОР</p>
         <h1 id="h1"><span class="h1-float">Дэлхийн сонголт.<br><span class="hl" data-text="GoStore-оор."><span class="hl-go">Go</span><span class="hl-store">Store</span><span class="hl-oor">-оор.</span></span></span></h1>
         <p>Өөрт хэрэгтэйгээ сонго. Өөрийнхөөрөө захиал.</p>
-        <div class="hero-act"><button class="btn btn-main" type="button" data-list="all">Бараа үзэх <span aria-hidden="true">↗</span></button><a class="btn btn-ghost" href="#/cargo">Карго үйлчилгээ</a></div>
+        <div class="hero-act"><button class="btn btn-main hero-main" type="button" data-list="all">Бараа үзэх <span aria-hidden="true">↗</span></button></div>
         <ul class="hero-details" aria-label="GoStore-ийн үйлчилгээ"><li>Өөрийн карго</li><li>Эрээн дэх агуулах</li><li>QPay төлбөр</li></ul>
       </div>
-      <figure class="hero-art hero-robot"><div class="robot-stage" id="hero-robot"><img src="img/bot-hi.webp" alt="GoStore-ийн робот мэндчилж байна" width="520" height="520" fetchpriority="high"></div><figcaption>GoStore-ийн гэр бүлд тавтай морил.</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- Танилцуулгын дараах цуглуулгын баннерууд -->
-  <section class="home-collections" aria-label="GoStore-ийн цуглуулгууд">
-    <div class="wrap hero-frame">
+      <figure class="hero-art hero-robot hero-robot-video">
+        <div id="hero-robot" data-robot-welcome role="img" aria-label="GoStore робот мэндчилж байна">
+          <div class="rw-media">
+            <span class="rw-shadow" aria-hidden="true"></span>
+            <img class="rw-poster" src="img/robot-welcome/poster.png" alt="" width="768" height="648">
+            <video data-rw-intro muted playsinline preload="auto" aria-hidden="true"><source src="img/robot-welcome/welcome-alpha.webm" type="video/webm"></video>
+            <video data-rw-idle muted playsinline preload="auto" loop aria-hidden="true"><source src="img/robot-welcome/idle-alpha.webm" type="video/webm"></video>
+          </div>
+          <span class="rw-bubble" aria-hidden="true"></span>
+        </div>
+      </figure>
+      <a class="hero-cargo" href="#/cargo" aria-label="Карго үйлчилгээний хуудас руу орох">
+        <span class="hc-tag">Карго үйлчилгээ</span>
+        <strong class="hc-title">Өөрөө захиалаад,<br>манай каргогоор татуул.</strong>
+        <span class="hc-text">Манай Эрээн агуулахын хаягаар илгээмжээ хүлээн авхуулаарай.</span>
+        <span class="hc-btn">Карго үйлчилгээ үзэх <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></span>
+        <img class="hc-box" src="img/cargo-boxes.png" alt="" width="700" height="372" loading="lazy">
+      </a>
       <div class="slider hero-gallery" id="hero-gallery">
         <img class="hero-photo" src="img/editorial/women.jpg" alt="Өвлийн пальтотой эмэгтэй" width="1600" height="1067" fetchpriority="high">
         <div class="hero-photo-shade" aria-hidden="true"></div>
-        <div class="hero-message"><span class="hero-label">GOSTORE · ӨВЛИЙН СОНГОЛТ</span><h2>Өвлийн<br>шинэ төрх.</h2><p>Дулаахан өдрүүдийг өөрийн хэв маягаар.</p><a class="btn btn-main" href="#/c/women?col=winter">Цуглуулга үзэх <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-message"><span class="hero-label"><b class="hl-go">Go</b><b class="hl-store">store</b> · ӨВЛИЙН СОНГОЛТ</span><h2>Өвлийн<br>шинэ төрх.</h2><p>Дулаахан өдрүүдийг өөрийн хэв маягаар.</p><a class="btn btn-main" href="#/c/women?col=winter">Цуглуулга үзэх <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
   </section>
@@ -144,6 +159,10 @@
   <section class="page prodpage" id="prodpage" hidden></section>
   <!-- Карго үйлчилгээ: cargo-page.js. -->
   <section class="page cargopage" id="cargopage" hidden></section>
+  <!-- Fashion үзэсгэлэн (#/fashion, #/perfume): showroom.js. -->
+  <section class="page showpage" id="showpage" hidden></section>
+  <!-- Төрхийн тайз (#/look/men): runway.js. -->
+  <section class="page lookpage" id="lookpage" hidden></section>
 
   <!-- C. Өнөөдрийн онцлох + ангиллын sidebar -->
   <section class="sec today" aria-labelledby="today-title">
@@ -161,9 +180,10 @@
   <!-- D. 7 хоногийн онцлох -->
   <section class="sec" aria-labelledby="week-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="week-title">7 хоногийн онцлох</h2><button class="sec-link" type="button" data-list="all">Бүгдийг үзэх</button></div>
+      <div class="sec-head"><h2 id="week-title">Энэ 7 хоногийн эрэлттэй бараа</h2><button class="sec-link" type="button" data-list="week">Бүгдийг үзэх</button></div>
+      <p class="wk-lead">Бусад үйлчлүүлэгчид сүүлийн 7 хоногт GoStore-оор хамгийн их авсан бараа, авсан үнэтэй нь.</p>
       <div class="product-grid" id="week"></div>
-      <p class="sec-note">Хямдралын үнэ нь загвар харуулах жишээ санал.</p>
+      <p class="sec-note">Захиалгын тоо, хямдралын үнэ нь загвар харуулах жишээ өгөгдөл.</p>
     </div>
   </section>
 
@@ -176,43 +196,47 @@
     </div>
   </section>
 
-  <!-- E. Өвлийн сонголт: зүүн талд баннер -->
-  <section class="sec" aria-labelledby="wear-title">
+  <!-- E. Өвлийн сонголт: зүүн талд баннер, 5 эрэгтэй + 5 эмэгтэй -->
+  <section class="sec pick" aria-labelledby="wear-title">
     <div class="wrap">
       <div class="sec-head"><h2 id="wear-title">Өвлийн сонголт</h2><button class="sec-link" type="button" data-list="wear">Бүгдийг үзэх</button></div>
       <div class="combo">
-        <div class="slider" id="wear-slider" data-label="Өвлийн сонголтын баннер"></div>
+        <div class="slider pick-banner" id="wear-slider" data-label="Өвлийн сонголтын баннер"></div>
         <div class="product-grid g5" id="wear"></div>
       </div>
     </div>
   </section>
 
-  <!-- F. Өвлийн гутал: баруун талд баннер -->
-  <section class="sec" aria-labelledby="shoe-title">
+  <!-- F. Өвлийн гутлын сонголт: баруун талд баннер -->
+  <section class="sec pick" aria-labelledby="shoe-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="shoe-title">Өвлийн гутал</h2><button class="sec-link" type="button" data-list="shoes">Бүгдийг үзэх</button></div>
+      <div class="sec-head"><h2 id="shoe-title">Өвлийн гутлын сонголт</h2><button class="sec-link" type="button" data-list="shoes">Бүгдийг үзэх</button></div>
       <div class="combo rev">
         <div class="product-grid g5" id="shoes"></div>
-        <div class="slider" id="shoe-slider" data-label="Өвлийн гутлын баннер"></div>
+        <div class="slider pick-banner" id="shoe-slider" data-label="Өвлийн гутлын сонголтын баннер"></div>
       </div>
     </div>
   </section>
 
-  <!-- G. Эмэгтэй хувцас -->
-  <section class="sec" aria-labelledby="women-title">
+  <!-- G. Эмэгтэй хувцасны сонголт: зүүн талд баннер -->
+  <section class="sec pick" aria-labelledby="women-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="women-title">Эмэгтэй хувцас</h2><button class="sec-link" type="button" data-list="women">Бүгдийг үзэх</button></div>
-      <div class="types" id="women-types" role="group" aria-label="Эмэгтэй хувцасны төрөл"></div>
-      <div class="product-grid" id="women"></div>
+      <div class="sec-head"><h2 id="women-title">Эмэгтэй хувцасны сонголт</h2><button class="sec-link" type="button" data-list="women">Бүгдийг үзэх</button></div>
+      <div class="combo">
+        <div class="slider pick-banner" id="women-slider" data-label="Эмэгтэй хувцасны сонголтын баннер"></div>
+        <div class="product-grid g5" id="women"></div>
+      </div>
     </div>
   </section>
 
-  <!-- H. Эрэгтэй хувцас -->
-  <section class="sec" aria-labelledby="men-title">
+  <!-- H. Эрэгтэй хувцасны сонголт: баруун талд баннер -->
+  <section class="sec pick" aria-labelledby="men-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="men-title">Эрэгтэй хувцас</h2><button class="sec-link" type="button" data-list="men">Бүгдийг үзэх</button></div>
-      <div class="types" id="men-types" role="group" aria-label="Эрэгтэй хувцасны төрөл"></div>
-      <div class="product-grid" id="men"></div>
+      <div class="sec-head"><h2 id="men-title">Эрэгтэй хувцасны сонголт</h2><button class="sec-link" type="button" data-list="men">Бүгдийг үзэх</button></div>
+      <div class="combo rev">
+        <div class="product-grid g5" id="men"></div>
+        <div class="slider pick-banner" id="men-slider" data-label="Эрэгтэй хувцасны сонголтын баннер"></div>
+      </div>
     </div>
   </section>
 
@@ -314,12 +338,18 @@
 <script src="curation.js"></script>
 <script src="category-media.js"></script>
 <script src="catalog-extra.js"></script>
+<script src="catalog-demo.js"></script>
 <script src="cargo.js"></script>
 <script src="store.js"></script>
+<script src="describe.js"></script>
+<script src="variants-demo.js"></script>
 <script src="dark.js"></script>
 <script src="hero.js"></script>
 <script src="category.js"></script>
 <script src="product.js"></script>
 <script src="cargo-page.js"></script>
+<script src="showroom.js"></script>
+<script src="runway.js"></script>
+<script src="robot-welcome.js"></script>
 </body>
 </html>

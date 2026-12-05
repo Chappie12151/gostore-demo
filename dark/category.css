@@ -172,3 +172,15 @@
   .col-card,.col-card:hover{transition:none;transform:none}
   .cp-loading::before{animation:none}
 }
+/* Нэг цуглуулгын хуудас (#/c/all?col=...): ерөнхий баннерын оронд цуглуулгын толгой */
+.cp-col-mode #cp-banner,.cp-col-mode #cp-subs,.cp-col-mode #cp-cols,.cp-col-mode #cp-sale{display:none!important}
+.cp-colhead{position:relative;margin:20px 0 24px;height:clamp(200px,28vw,340px);border-radius:14px;overflow:hidden;background:#0D1E49;color:#fff}
+.cp-colhead[hidden]{display:none}
+.cp-colhead img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:60% 45%}
+.cp-colhead-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,34,84,.94) 0%,rgba(13,34,84,.82) 26%,rgba(13,34,84,.35) 52%,rgba(13,34,84,0) 80%)}
+.cp-colhead-copy{position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:54%;display:grid;gap:10px}
+.cp-colhead-copy span{font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--accent)}
+.cp-colhead-copy span b{font-size:13px;letter-spacing:.04em;font-weight:800}
+.cp-colhead-copy h2{font-size:clamp(24px,3vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.cp-colhead-copy p{font-size:14px;color:#DCE8FA}
+@media(max-width:700px){.cp-colhead-copy{max-width:80%}.cp-colhead-shade{background:linear-gradient(90deg,rgba(13,34,84,.92) 0%,rgba(13,34,84,.6) 60%,rgba(13,34,84,.2) 100%)}}

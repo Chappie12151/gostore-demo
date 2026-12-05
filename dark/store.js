@@ -55,7 +55,7 @@
   var COLS = {};
   Object.keys(CUR.collections || {}).forEach(function (k) {
     var c = CUR.collections[k];
-    var list = c.cats ? PRODUCTS.filter(function (p) { return c.cats.indexOf(p.c) > -1; }) : pick(c.ids);
+    var list = c.match ? PRODUCTS.filter(c.match) : c.cats ? PRODUCTS.filter(function (p) { return c.cats.indexOf(p.c) > -1; }) : pick(c.ids);
     COLS[k] = { key: k, n: c.n, d: c.d || '', has: {} };
     list.forEach(function (p) { if (!p.hidden) COLS[k].has[p.id] = true; });
   });
@@ -112,7 +112,7 @@
   function match(f, p, skip) {
     if (p.hidden) return false;
     if (f.cat && f.cat !== 'all' && p.c !== f.cat) return false;
-    if (f.q) { var q = norm(f.q); if (norm(p.n).indexOf(q) < 0 && norm(p.e).indexOf(q) < 0 && norm(catName(p.c)).indexOf(q) < 0) return false; }
+    if (f.q) { var q = norm(f.q); if (norm(p.n).indexOf(q) < 0 && norm(p.e).indexOf(q) < 0 && norm(p.t || '').indexOf(q) < 0 && norm(catName(p.c)).indexOf(q) < 0) return false; }
     if (skip !== 'sub' && f.sub && subOf(f, p) !== f.sub) return false;
     if (skip !== 'col' && f.col && f.col.length && !f.col.some(function (k) { return COLS[k] && COLS[k].has[p.id]; })) return false;
     if (skip !== 'price') { if (f.min != null && p.mnt < f.min) return false; if (f.max != null && p.mnt > f.max) return false; }
@@ -175,14 +175,18 @@
   };
 
   /* ---------- Сагс ---------- */
+  var NOTE_KEY = 'gostore-dark-cart-variants', notes = (function () { var n = read(NOTE_KEY); return n && typeof n === 'object' && !Array.isArray(n) ? n : {}; })();
+  var dropNote = function (id) { if (notes[id] != null) { delete notes[id]; write(NOTE_KEY, notes); } };
   var count = function () { return Object.keys(cart).reduce(function (a, k) { return a + cart[k]; }, 0); };
   var Cart = {
     add: function (id, q) { cart[id] = Math.min(99, (cart[id] || 0) + (q || 1)); write(KEY.cart, cart); emit(); },
-    set: function (id, q) { if (q <= 0) delete cart[id]; else cart[id] = Math.min(99, q); write(KEY.cart, cart); emit(); },
-    remove: function (id) { delete cart[id]; write(KEY.cart, cart); emit(); },
+    set: function (id, q) { if (q <= 0) { delete cart[id]; dropNote(id); } else cart[id] = Math.min(99, q); write(KEY.cart, cart); emit(); },
+    remove: function (id) { delete cart[id]; dropNote(id); write(KEY.cart, cart); emit(); },
+    /* Сонгосон хувилбар (өнгө, размер). Сагсны түлхүүр бусад загвартай нийтлэг тул тусад нь хадгална. */
+    note: function (id, label) { notes[id] = String(label).slice(0, 80); write(NOTE_KEY, notes); emit(); },
     qty: function (id) { return cart[id] || 0; },
     count: count,
-    lines: function () { return Object.keys(cart).map(function (id) { return { p: byId(id), q: cart[id] }; }).filter(function (l) { return l.p; }); },
+    lines: function () { return Object.keys(cart).map(function (id) { return { p: byId(id), q: cart[id], v: notes[id] || '' }; }).filter(function (l) { return l.p; }); },
     totals: function () {
       var goods = 0, cg = 0;
       var open = 0;   // каргоны дүн гаргах боломжгүй мөрийн тоо (том ачаа, эзлэхүүн мэдэгдээгүй)

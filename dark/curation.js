@@ -26,7 +26,7 @@ window.GO_CURATION = {
   /* Нүүрний онцлох бараа. Зураг нь repo-ийн sky загварын тунгалаг фонтой asset;
      data.json-д байхгүй тул жишээ бараа болгон энд бүртгэв. */
   extra: [
-    { key: 'feature', c: 'tech', n: 'Утасгүй чихэвч', e: 'Wireless over-ear headphones', img: 'feature-headphones.webp', mnt: 90900, w: 0.4, t: 'Чихэвч' }
+    { key: 'feature', c: 'tech', n: 'Утасгүй чихэвч', e: 'Wireless over-ear headphones', img: 'feature-headphones.webp', mnt: 90900, old: 129900, sale: 30, w: 0.4, t: 'Чихэвч' }
   ],
 
   /* Жишээ хямдрал (хувь). Бодит хямдралын өгөгдөл байхгүй тул зөвхөн загвар харуулах зорилготой. */

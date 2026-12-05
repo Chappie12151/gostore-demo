@@ -110,3 +110,5 @@
   .cf-dims{grid-template-columns:1fr}
   .calc-card{padding:12px}
 }
+/* Тэмдэглэл нь хуудасны хар хөх дэвсгэр дээр шууд суудаг тул өөрийн гадаргуутай */
+.cg-notes{padding:12px 14px;border-radius:10px;background:var(--surface);color:var(--text)}
