@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D1E49" id="theme-color">
+<meta name="theme-color" content="#0F5C45" id="theme-color">
 <title>GoStore · Дэлхийн сонголт. GoStore-оор.</title>
 <script>(function(){var d=document.documentElement,t=null;d.classList.add("js");try{t=localStorage.getItem("gostore-demo-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,18 +14,18 @@
 <link rel="stylesheet" href="product.css">
 <link rel="stylesheet" href="cargo.css">
 <link rel="stylesheet" href="robot.css">
+<link rel="stylesheet" href="hero.css">
 </head>
 <body>
 <a class="skip" href="#top">Үндсэн хэсэг рүү шилжих</a>
 
 <!-- Сул байрлалд дагадаг GoStore робот. Чимэглэл, дарагдахгүй. -->
-<div class="bot" id="bot" aria-hidden="true"><div class="robot-body"><span class="robot-thrust"></span><img src="img/rb-front.webp" alt="" width="460" height="417"><span class="robot-sleep"><i>z</i><i>z</i><i>z</i></span></div></div>
 
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <div class="logo-box">
       <a class="logo" href="#/" aria-label="GoStore.mn, нүүр хуудас"><img src="logo.svg" alt="GoStore.mn" width="132" height="20"></a>
-      <span class="bot-slot" id="bot-slot" aria-hidden="true"></span>
+      <span class="bot-slot" id="bot-slot" title="GoStore туслах"><span class="bot" id="bot"><img src="img/rb-front.webp" alt="GoStore туслах" width="460" height="417"></span></span>
     </div>
 
     <div class="pop-wrap hdr-store">
@@ -112,22 +112,28 @@
 </header>
 
 <main id="top">
-  <!-- B. Компакт hero -->
+  <!-- B. GoStore танилцуулга -->
   <section class="hero" id="hero" aria-labelledby="h1">
-    <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <h1 id="h1"><span class="h1-float">Дэлхийн сонголт. <span class="hl" data-text="GoStore-оор."><span class="hl-go">Go</span><span class="hl-store">Store</span><span class="hl-oor">-оор.</span></span></span></h1>
-        <p>Taobao-оос бараагаа сонгоод, захиалгаа нэг дор хянаарай.</p>
-        <div class="hero-act">
-          <button class="btn btn-main" type="button" data-list="all">Бараа үзэх</button>
-          <a class="btn btn-ghost" href="#/cargo">Карго үйлчилгээ</a>
-        </div>
+        <p class="hero-greeting">GOSTORE.MN <span aria-hidden="true">·</span> СОНГОЛТ НЭГ ДОР</p>
+        <h1 id="h1"><span class="h1-float">Дэлхийн сонголт.<br><span class="hl" data-text="GoStore-оор."><span class="hl-go">Go</span><span class="hl-store">Store</span><span class="hl-oor">-оор.</span></span></span></h1>
+        <p>Өөрт хэрэгтэйгээ сонго. Өөрийнхөөрөө захиал.</p>
+        <div class="hero-act"><button class="btn btn-main" type="button" data-list="all">Бараа үзэх <span aria-hidden="true">↗</span></button><a class="btn btn-ghost" href="#/cargo">Карго үйлчилгээ</a></div>
+        <ul class="hero-details" aria-label="GoStore-ийн үйлчилгээ"><li>Өөрийн карго</li><li>Эрээн дэх агуулах</li><li>QPay төлбөр</li></ul>
       </div>
-      <figure class="hero-art">
-        <img src="img/bot-hi.webp" alt="GoStore-ийн робот даллаж байна" width="520" height="520">
-        <figcaption>GoStore-ийн гэр бүлд тавтай морил.</figcaption>
-      </figure>
+      <figure class="hero-art hero-robot"><div class="robot-stage" id="hero-robot"><img src="img/bot-hi.webp" alt="GoStore-ийн робот мэндчилж байна" width="520" height="520" fetchpriority="high"></div><figcaption>GoStore-ийн гэр бүлд тавтай морил.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Танилцуулгын дараах цуглуулгын баннерууд -->
+  <section class="home-collections" aria-label="GoStore-ийн цуглуулгууд">
+    <div class="wrap hero-frame">
+      <div class="slider hero-gallery" id="hero-gallery">
+        <img class="hero-photo" src="img/editorial/women.jpg" alt="Өвлийн пальтотой эмэгтэй" width="1600" height="1067" fetchpriority="high">
+        <div class="hero-photo-shade" aria-hidden="true"></div>
+        <div class="hero-message"><span class="hero-label">GOSTORE · ӨВЛИЙН СОНГОЛТ</span><h2>Өвлийн<br>шинэ төрх.</h2><p>Дулаахан өдрүүдийг өөрийн хэв маягаар.</p><a class="btn btn-main" href="#/c/women?col=winter">Цуглуулга үзэх <span aria-hidden="true">↗</span></a></div>
+      </div>
     </div>
   </section>
 
@@ -158,6 +164,15 @@
       <div class="sec-head"><h2 id="week-title">7 хоногийн онцлох</h2><button class="sec-link" type="button" data-list="all">Бүгдийг үзэх</button></div>
       <div class="product-grid" id="week"></div>
       <p class="sec-note">Хямдралын үнэ нь загвар харуулах жишээ санал.</p>
+    </div>
+  </section>
+
+  <!-- Айл бүрт хэрэгтэй: гэрийн ангиллуудын бүх хямдралтай бараа -->
+  <section class="sec" id="household-section" aria-labelledby="household-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="household-title">Айл бүрт хэрэгтэй</h2><span class="grid-count" id="household-count"></span><button class="sec-link" type="button" data-list="household">Бүгдийг үзэх</button></div>
+      <div class="product-grid" id="household"></div>
+      <p class="sec-note">Гэр ахуй, гал тогоо, тавилга, гэрийн чимэглэлийн хямдралтай сонголт. Хямдралын үнэ нь жишээ санал.</p>
     </div>
   </section>
 
@@ -302,9 +317,9 @@
 <script src="cargo.js"></script>
 <script src="store.js"></script>
 <script src="dark.js"></script>
+<script src="hero.js"></script>
 <script src="category.js"></script>
 <script src="product.js"></script>
 <script src="cargo-page.js"></script>
-<script src="robot.js"></script>
 </body>
 </html>

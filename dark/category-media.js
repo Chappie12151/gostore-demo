@@ -4,6 +4,7 @@
   'use strict';
   var C = window.GO_CURATION;
   var pages = C.pages;
+  C.collections.household = { n: 'Айл бүрт хэрэгтэй', d: 'Гэр ахуй, гал тогоо, тавилга, гэрийн чимэглэл', cats: ['home', 'kitchen', 'furniture', 'decor', 'appliances', 'lighting'] };
   C.collections.audio = { n: 'Дуу хөгжим', d: 'Чихэвчийн сонголт', ids: [8, 'feature'] };
   C.collections.wearables = { n: 'Ухаалаг хэрэгсэл', d: 'Өдөр тутмын жижиг технологи', ids: [13] };
   C.collections.basics = { n: 'Суурь хувцас', d: 'Өдөр бүр өмсөх эвтэйхэн загвар', ids: [46, 53, 54, 56, 58, 60] };

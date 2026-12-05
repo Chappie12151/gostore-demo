@@ -69,6 +69,11 @@
   Object.keys(cart).forEach(function (id) { if (!byId(id) || !(cart[id] > 0)) delete cart[id]; });
   saved = saved.filter(function (id) { return !!byId(id); });
   var viewed = (function () { var v = read(KEY.viewed); return Array.isArray(v) ? v.filter(function (id) { return !!byId(id); }) : []; })();
+  var viewedUnreadKey = KEY.viewed + '-unread';
+  var viewedUnread = (function () {
+    var ids = read(viewedUnreadKey);
+    return (Array.isArray(ids) ? ids : viewed).filter(function (id) { return viewed.indexOf(id) !== -1; });
+  })();
 
   var subs = [];
   function emit() { subs.forEach(function (f) { f(); }); }
@@ -135,17 +140,17 @@
   }
   /* Өгөгдлийн adapter. Одоогоор зөвхөн repo-ийн локал өгөгдөл; гадны API холбогдоогүй.
      Promise буцаадаг тул дараа нь бодит feed-ээр сольж болно. failNext: алдааны төлөв шалгах туршилтын тохиргоо. */
-  /* Төстэй бараа: эхлээд ижил ангилал (ижил төрөл нь түрүүнд), дараа нь бусад ангилал («Бусад санал»).
-     Нээсэн бараа болон давхардал орохгүй. Брэндийн өгөгдөл байхгүй тул брэндээр эрэмбэлэхгүй. */
+  /* Ижил төстэй бараа: ижил ангилал, төрөлтэй бараа л харуулна.
+     Төрөл тодорхойгүй үед ижил ангиллаар хязгаарлана. */
   function related(id) {
     var p = byId(id); if (!p) return [];
-    var same = [], other = [];
+    var same = [];
     PRODUCTS.forEach(function (x) {
       if (x.hidden || x.id === p.id || (x.img === p.img && x.c === p.c)) return;
-      if (x.c === p.c) same.push(x); else other.push(x);
+      if (x.c === p.c && (!p.t || x.t === p.t)) same.push(x);
     });
     same.sort(function (a, b) { return (b.t && b.t === p.t ? 1 : 0) - (a.t && a.t === p.t ? 1 : 0) || a.id - b.id; });
-    return same.map(function (x) { return { p: x, group: 'same' }; }).concat(other.map(function (x) { return { p: x, group: 'other' }; }));
+    return same.map(function (x) { return { p: x, group: 'same' }; });
   }
   var source = {
     kind: 'local', failNext: false,
@@ -201,11 +206,15 @@
     add: function (id) {
       if (!byId(id)) return;
       viewed = [id].concat(viewed.filter(function (x) { return x !== id; })).slice(0, 50);
+      viewedUnread = [id].concat(viewedUnread.filter(function (x) { return x !== id && viewed.indexOf(x) !== -1; }));
+      write(viewedUnreadKey, viewedUnread);
       write(KEY.viewed, viewed); emit();
     },
     list: function () { return viewed.map(byId).filter(Boolean); },
     count: function () { return viewed.length; },
-    clear: function () { viewed = []; write(KEY.viewed, viewed); emit(); }
+    unreadCount: function () { return viewedUnread.length; },
+    markRead: function () { viewedUnread = []; write(viewedUnreadKey, viewedUnread); emit(); },
+    clear: function () { viewed = []; viewedUnread = []; write(KEY.viewed, viewed); write(viewedUnreadKey, viewedUnread); emit(); }
   };
 
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US').replace(/,/g, ' ') + ' ₮'; };

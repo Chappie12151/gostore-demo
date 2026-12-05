@@ -96,7 +96,7 @@
     el.innerHTML = '<div class="wrap">' +
       '<nav class="crumbs" aria-label="Байршил"><button class="cp-back" type="button" data-pd-back>Буцах</button><ol><li><a href="#/">Нүүр</a></li><li><a href="#/c/' + esc(p.c) + '">' + esc(cat) + '</a></li><li aria-current="page">' + esc(p.n) + '</li></ol></nav>' +
       '<article class="pd">' + galleryHtml() + infoHtml(p) + '</article>' +
-      '<section class="pd-rel" aria-labelledby="pd-rel-t"><div class="sec-head"><h2 id="pd-rel-t">Танд таалагдаж магадгүй</h2></div>' +
+      '<section class="pd-rel" aria-labelledby="pd-rel-t"><div class="sec-head"><h2 id="pd-rel-t">Ижил төстэй бараа</h2></div>' +
       '<p class="pd-rel-none" id="pd-none" hidden>Ижил ангилалд өөр бараа алга.</p>' +
       '<div class="product-grid" id="pd-same"></div>' +
       '<h3 class="pd-rel-sub" id="pd-other-t" hidden>Бусад санал</h3>' +
@@ -110,9 +110,9 @@
   function status() {
     var st = $('#pd-status'), more = $('#pd-more'); if (!st) return;
     if (L.loading) st.innerHTML = '<span class="cp-loading">Ачаалж байна…</span>';
-    else if (L.error) st.innerHTML = '<span class="cp-err">Санал болгох барааг ачаалж чадсангүй.</span><button class="btn btn-line" type="button" data-pd-retry>Дахин үзэх</button>';
-    else if (!L.total) st.innerHTML = '<div class="empty">Санал болгох бараа одоогоор алга.</div>';
-    else if (L.done) st.innerHTML = '<span class="cp-end">Бүх санал болгох барааг үзлээ · ' + L.n + ' бараа</span>';
+    else if (L.error) st.innerHTML = '<span class="cp-err">Ижил төстэй барааг ачаалж чадсангүй.</span><button class="btn btn-line" type="button" data-pd-retry>Дахин үзэх</button>';
+    else if (!L.total) st.innerHTML = '<div class="empty">Ижил төстэй бараа одоогоор алга.</div>';
+    else if (L.done) st.innerHTML = '<span class="cp-end">Бүх ижил төстэй барааг үзлээ · ' + L.n + ' бараа</span>';
     else st.innerHTML = '';
     more.hidden = L.loading || L.error || L.done || !L.total;
     more.textContent = 'Цааш үзэх (' + Math.min(BATCH, L.total - L.offset) + ')';

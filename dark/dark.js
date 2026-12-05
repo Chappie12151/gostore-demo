@@ -16,7 +16,7 @@
     { country: 'Япон', items: [{ n: 'Amazon Japan' }] }
   ];
   /* «Бүгдийг үзэх»-ийн жагсаалтууд */
-  var LISTS = { all: '#/c/all', wear: '#/c/all?col=winter', shoes: '#/c/all?col=shoes', women: '#/c/women', men: '#/c/men' };
+  var LISTS = { all: '#/c/all', household: '#/c/all?col=household&sale=1', wear: '#/c/all?col=winter', shoes: '#/c/all?col=shoes', women: '#/c/women', men: '#/c/men' };
 
   /* ---------- Мэдэгдэл ---------- */
   var toastEl = $('#toast'), toastT;
@@ -105,6 +105,10 @@
   function renderHome() {
     renderFeature();
     $('#week').innerHTML = cards(S.pick(C.weekly));
+    var household = S.find({ cat: 'all', col: ['household'], sale: true });
+    $('#household').innerHTML = cards(household);
+    $('#household-count').textContent = household.length + ' хямдралтай бараа';
+    $('#household-section').hidden = !household.length;
     $('#wear').innerHTML = cards(S.pick(C.winterWear));
     var other = S.pick(C.otherShoes);
     $('#shoes').innerHTML = cards(S.pick(C.winterShoes)) + (other.length ? '<p class="grid-sub">Бусад гутал</p>' + cards(other) : '');
@@ -143,7 +147,7 @@
     var els = $$('.slide', el), dots = $$('.sl-dot', el);
     function show(k) {
       i = (k + n) % n;
-      els.forEach(function (s, j) { var on = j === i; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); });
+      els.forEach(function (s, j) { var on = j === i; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); s.inert = !on; });
       dots.forEach(function (d, j) { if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     }
     function play() {
@@ -228,7 +232,11 @@
       }).join('');
     }
   }
-  function openPanel(m) { mode = m; closePops(); renderPanel(); if (!panel.open) panel.showModal(); }
+  function openPanel(m) {
+    mode = m; closePops(); renderPanel();
+    if (!panel.open) panel.showModal();
+    if (m === 'viewed') S.viewed.markRead();
+  }
   /* Барааны дэлгэрэнгүй нь тусдаа хуудас (#/p/<id>): product.js */
   function openDetail(id) { if (S.byId(id)) go('#/p/' + id); }
   panel.addEventListener('click', function (e) { if (e.target === panel) panel.close(); });
@@ -339,7 +347,7 @@
   function paintTheme() {
     var dark = root.getAttribute('data-theme') === 'dark';
     $$('[data-act="theme"]').forEach(function (b) { b.setAttribute('aria-pressed', String(dark)); });
-    var tc = $('#theme-color'); if (tc) tc.setAttribute('content', dark ? '#111925' : '#0D1E49');
+    var tc = $('#theme-color'); if (tc) tc.setAttribute('content', dark ? '#111925' : '#0F5C45');
   }
   function setTheme(t, save) {
     if (!reduce) { root.classList.add('theming'); clearTimeout(themeT); themeT = setTimeout(function () { root.classList.remove('theming'); }, 300); }
@@ -391,7 +399,7 @@
 
   /* ---------- Тоо, зүрх шинэчлэх ---------- */
   function sync() {
-    var c = S.cart.count(), s = S.saved.count(), v = S.viewed.count();
+    var c = S.cart.count(), s = S.saved.count(), v = S.viewed.unreadCount();
     $$('[data-count="viewed"]').forEach(function (el) { el.textContent = v; el.hidden = !v; });
     $$('[data-count="cart"]').forEach(function (el) { el.textContent = c; el.hidden = !c; });
     $$('[data-count="saved"]').forEach(function (el) { el.textContent = s; el.hidden = !s; });
