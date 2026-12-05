@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoStore — роботын тусдаа туршилт</title>
+<link rel="stylesheet" href="welcome.css">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 15%,#264d83,transparent 60%),#101c34;color:#fff;font:16px/1.6 'Segoe UI',sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.logo{font-size:25px;font-weight:800;font-style:italic}.logo em{color:#ff7a20;font-style:inherit}.preview{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;min-height:540px}h1{font-size:40px;line-height:1.2;margin:0 0 20px}.lead{max-width:470px;color:#c2d4ee}button{font:inherit;font-weight:600;min-height:44px;border-radius:10px;border:1px solid #8da6cd66;background:#ffffff10;color:inherit;padding:8px 16px;cursor:pointer}.primary{background:#ff7a20;color:#18110c;border-color:transparent}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.note{font-size:13px;color:#b6c7e0;max-width:680px}.timing{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid #8da6cd33;padding-top:20px}.timing span{font-size:13px;color:#b8cce9;padding:8px 12px;border-radius:8px;background:#ffffff08}body.light{background:radial-gradient(ellipse at 80% 10%,#8caee1,transparent 65%),#dce9f7;color:#162c4c}body.light .lead,body.light .note,body.light .timing span{color:#3d5576}body.light button:not(.primary){background:#ffffff80;border-color:#7b93b855}@media(max-width:700px){.preview{grid-template-columns:1fr;gap:14px;padding:40px 0;min-height:0}h1{font-size:30px}.preview>div:last-child{grid-row:1}.controls{margin-top:16px}}
+</style>
+<main><header><span class="logo"><em>Go</em>store<em>.mn</em></span><span>Роботын тусдаа preview · үндсэн сайт өөрчлөгдөөгүй</span></header>
+<section class="preview"><div><h1>Дэлхийн сонголт.<br><span style="color:#ff8a36">GoStore-оор.</span></h1><p class="lead">Асах → мэндлэх → тайван хөвөх. Дуугүй, хоёр богино мэндчилгээтэй туршилт.</p><div class="controls"><button class="primary" id="replay">Дахин үзэх</button><button id="theme">Цайвар / бараан фон</button><button id="pause">Түр зогсоох</button></div><p class="note">Текст видеоны хугацааг дагана. Нүд асахад эхний мэндчилгээ, гар буухад хоёр дахь өгүүлбэр гарна. Фон, ирмэг, улбар шар гэрлийн чанарыг хоёр өнгөн дээр харьцуулж үзээрэй.</p></div>
+<!-- Copyable component. On the real site remove data-rw-demo. -->
+<div data-robot-welcome data-rw-demo role="img" aria-label="GoStore робот мэндчилж байна">
+  <div class="rw-media">
+    <span class="rw-shadow" aria-hidden="true"></span>
+    <img class="rw-poster" src="assets/poster.png" alt="" width="768" height="648">
+    <video data-rw-intro muted playsinline preload="auto" aria-hidden="true"><source src="assets/welcome-alpha.webm" type="video/webm"></video>
+    <video data-rw-idle muted playsinline preload="auto" loop aria-hidden="true"><source src="assets/idle-alpha.webm" type="video/webm"></video>
+  </div>
+  <span class="rw-bubble" aria-hidden="true"></span>
+</div></section>
+<div class="timing"><span>2.15–5.65 сек · GoStore-ийн гэр бүлд тавтай морил!</span><span>6.05–10.05 сек · Танд таалагдах сонголтоо олоорой.</span><span>Дараа нь · дуугүй хөвөх</span></div>
+</main><script src="welcome.js"></script><script>
+document.getElementById('theme').onclick=()=>document.body.classList.toggle('light');
+document.getElementById('replay').onclick=()=>{document.querySelector('[data-robot-welcome]').dispatchEvent(new Event('robot-replay'));document.getElementById('pause').textContent='Түр зогсоох'};
+document.getElementById('pause').onclick=function(){const videos=[...document.querySelectorAll('video')],active=videos.find(v=>v.classList.contains('rw-active'));if(!active)return;active.paused?active.play():active.pause();this.textContent=active.paused?'Үргэлжлүүлэх':'Түр зогсоох'};
+</script></html>

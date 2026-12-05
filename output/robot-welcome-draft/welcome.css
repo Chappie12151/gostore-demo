@@ -1,0 +1,14 @@
+/* Entirely scoped: loading this stylesheet cannot animate the header mascot. */
+[data-robot-welcome]{position:relative;width:100%;max-width:390px;margin:0 auto;padding-top:58px;isolation:isolate}
+.hero .hero-art.hero-robot-video{display:block;height:auto;aspect-ratio:auto;overflow:visible;background:transparent;border:0;box-shadow:none}
+[data-robot-welcome] .rw-media{position:relative;aspect-ratio:32/27;width:100%}
+[data-robot-welcome] .rw-media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+[data-robot-welcome] .rw-media>.rw-shadow{inset:auto 32% 7%;width:36%;height:5%;border-radius:50%;background:radial-gradient(ellipse,#050d2040,transparent 70%);filter:blur(4px);pointer-events:none}
+[data-robot-welcome] video{opacity:0;pointer-events:none}
+[data-robot-welcome] video.rw-active{opacity:1}
+[data-robot-welcome] .rw-poster{opacity:1}
+[data-robot-welcome].rw-playing .rw-poster{opacity:0}
+[data-robot-welcome] .rw-bubble{position:absolute;z-index:2;top:0;left:50%;transform:translate(-50%,7px);opacity:0;max-width:calc(100% - 8px);width:max-content;background:#fff;color:#102448;border-radius:18px;padding:12px 18px;font:700 13px/1.5 'Segoe UI',Arial,sans-serif;text-align:center;box-shadow:0 10px 28px #08152926;transition:opacity .36s ease,transform .36s ease;pointer-events:none}
+[data-robot-welcome] .rw-bubble::after{content:'';position:absolute;bottom:-7px;left:calc(50% - 7px);border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+[data-robot-welcome] .rw-bubble.rw-show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){[data-robot-welcome] .rw-bubble{transition:none}}

@@ -1,0 +1,23 @@
+<!-- PREPARED ONLY. Do not paste until the user approves integration.
+1. Copy assets/ to dark/img/robot-welcome/.
+2. Copy welcome.css -> dark/robot-welcome.css.
+3. Copy welcome.js -> dark/robot-welcome.js.
+4. Load robot-welcome.css AFTER hero.css.
+5. Replace ONLY the existing hero robot <figure> with the figure below.
+6. Load <script src="robot-welcome.js"></script> near the end of <body>.
+The small header robot must stay unchanged. -->
+<figure class="hero-art hero-robot hero-robot-video">
+  <div data-robot-welcome role="img" aria-label="GoStore робот мэндчилж байна">
+    <div class="rw-media">
+      <span class="rw-shadow" aria-hidden="true"></span>
+      <img class="rw-poster" src="img/robot-welcome/poster.png" alt="" width="768" height="648">
+      <video data-rw-intro muted playsinline preload="auto" aria-hidden="true">
+        <source src="img/robot-welcome/welcome-alpha.webm" type="video/webm">
+      </video>
+      <video data-rw-idle muted playsinline preload="auto" loop aria-hidden="true">
+        <source src="img/robot-welcome/idle-alpha.webm" type="video/webm">
+      </video>
+    </div>
+    <span class="rw-bubble" aria-hidden="true"></span>
+  </div>
+</figure>

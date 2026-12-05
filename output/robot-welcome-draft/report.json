@@ -1,0 +1,15 @@
+{
+  "source": "C:\\Users\\User\\Pictures\\Gostore product photo\\Video staff\\hf_20261205_100739_3ccd6ebd-f548-4eb0-aae5-58466ef79acc.mp4",
+  "size": [
+    768,
+    648
+  ],
+  "fps": 25,
+  "introFrames": 202,
+  "introSeconds": 8.08,
+  "idleSeconds": 4.0,
+  "introEndMatchesIdleStart": true,
+  "idleBoundaryMaxPixelDifference": 5,
+  "themeReview": "matte-review.jpg",
+  "status": "draft - browser review required"
+}
